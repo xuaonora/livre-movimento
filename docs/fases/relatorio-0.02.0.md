@@ -35,7 +35,7 @@ O projeto agora diz por escrito como contribuir, como se comportar e quem decide
 - `python -m reuse lint`: passa, com 55 de 55 arquivos com licença.
 - Barreira em modo `tudo`: nenhum áudio, contato real ou chave no git.
 - Testes: 25 de 25 passam (15 da barreira e 10 do DCO).
-- `dco.py faixa main..HEAD`: todos os commits desta versão estão assinados (15, contando o deste relatório).
+- `dco.py faixa main..HEAD`: todos os commits desta versão estão assinados (o conferidor conta cada um; nenhum sem assinatura).
 - Links de todos os `.md`: nenhum quebrado. Só os dois do modelo de relatório, que são exemplos de propósito.
 - Evidências em [evidencias-0.02.0/](evidencias-0.02.0/):
   - [pr-sem-assinatura-bloqueado.txt](evidencias-0.02.0/pr-sem-assinatura-bloqueado.txt)
