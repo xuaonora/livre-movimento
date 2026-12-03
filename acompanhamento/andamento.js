@@ -20,10 +20,10 @@
 
 window.ANDAMENTO = {
  "atualizado": "2026-12-03",
- "versao_atual": "0.01.0",
+ "versao_atual": "0.02.0",
  "proxima": {
-  "subfase": "A2",
-  "versao": "0.02.0",
+  "subfase": "A3",
+  "versao": "0.03.0",
   "prompt": "entregue no chat; cópia em docs/metodo/proxima-sessao.md"
  },
  "subfases": {
@@ -45,7 +45,7 @@ window.ANDAMENTO = {
    "tag": "v0.01.0"
   },
   "A2": {
-   "situacao": "em revisão",
+   "situacao": "feito",
    "versao": "0.02.0",
    "inicio": "2026-12-03",
    "branch": "fase/0.02.0-a2",
@@ -57,7 +57,9 @@ window.ANDAMENTO = {
     4,
     5
    ],
-   "relatorio": "docs/fases/relatorio-0.02.0.md"
+   "relatorio": "docs/fases/relatorio-0.02.0.md",
+   "fim": "2026-12-03",
+   "tag": "v0.02.0"
   }
  },
  "decisoes_abertas": [
@@ -82,6 +84,11 @@ window.ANDAMENTO = {
   {
    "id": "Nomes dos PDFs",
    "texto": "Em originais/impressao/, \"1 - Documento de Projeto.pdf\" e \"3 - Checklist de execução.pdf\" estão com os nomes trocados: o conteúdo de um está no outro. Trocar os nomes?",
+   "trava": []
+  },
+  {
+   "id": "Contato da Buritelo",
+   "texto": "O canal de contato público da Buritelo, para denúncias do código de conduta, falhas de segurança, a licença comercial e o CLA. Decidido em 03/12/2026: fica 'a definir' até lá.",
    "trava": []
   }
  ],
@@ -229,6 +236,26 @@ window.ANDAMENTO = {
    "verificacao": "Respostas do dono na conversa. O CODE_OF_CONDUCT.md difere do texto baixado só na linha do contato; reuse lint passa.",
    "pendente": "O canal de contato da Buritelo (para o código de conduta, a licença comercial e o CLA).",
    "proximo": "Atualizar o CLAUDE.md, revisar e escrever o relatório."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.02.0",
+   "subfase": "A2",
+   "tipo": "entrega",
+   "titulo": "Regras de contribuição",
+   "feito": [
+    "CONTRIBUTING.md em português: o que nunca entra, issue, PR, assinatura, cessão de direitos, preparar a máquina e a verificação.",
+    "CODE_OF_CONDUCT.md: Contributor Covenant 2.1 oficial em português (baixado com o ok do dono), contato 'a definir'; licença CC-BY-4.0 em LICENSES/.",
+    "Assinatura de origem (DCO): DCO.txt, o conferidor tools/ganchos/dco.py e os ganchos commit-msg e pre-merge-commit, que recusam commit e merge sem Signed-off-by; workflow .github/workflows/dco.yml pronto para quando houver serviço de PR.",
+    "Modelos de issue (erro, ideia, ensaio) e de PR em .github/, com itens de privacidade.",
+    "GOVERNANCE.md: o dono decide comportamento, dados, escopo, regras de confirmação, licença e o que sai do computador; quem revisa o quê.",
+    "CLA.md: rascunho do acordo de cessão de direitos (Q-19), para revisão jurídica.",
+    "Corrigido o instalar-ganchos.ps1 da A1, que falhava em pasta com acento e ainda dizia que tinha dado certo.",
+    "Commits assinados e com o nome João Pedro Nora Bueno (só neste repositório). Merge no main aprovado pelo dono e tag v0.02.0."
+   ],
+   "verificacao": "Pronto quando medido: um branch com commit sem assinatura teve o commit recusado e, forçado, o conferidor saiu com 1 e o merge foi recusado; um branch assinado passou no commit, no conferidor e no merge (numa cópia temporária). 25 de 25 testes passam; reuse lint 55 de 55; barreira em modo 'tudo' limpa; todos os commits da versão assinados; conferir.py passa; nenhum link quebrado. O merge no main passou pelo gancho do DCO. Evidências em docs/fases/evidencias-0.02.0/.",
+   "pendente": "Contato da Buritelo (a definir). CLA precisa de advogado (U3). O workflow do DCO só roda quando o repositório for publicado; a A3 fixa a versão da action. No meio da sessão, um teste errado entrou no main e foi desfeito (main voltou para 8abc50f antes do merge).",
+   "proximo": "0.03.0 · A3 · Integração contínua e qualidade"
   }
  ]
 };

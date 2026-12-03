@@ -10,7 +10,7 @@ O **Livre Movimento** é uma assistente de voz que roda inteira no celular Andro
 - **Primeiro recorte:** WhatsApp, SMS, telefone, câmera, alarme, cronômetro e abrir os apps do aparelho.
 - **Restrições fixas do dono:** toda a IA é feita pelo projeto, do zero (oito modelos próprios, M1 a M8); bibliotecas só como ferramenta, nunca modelo ou peso pronto. Roda no aparelho, inclusive com 4 GB. Código aberto. Prazo não é restrição: cada fase só termina quando passa no seu portão.
 - **Linguagens (Q-17):** Kotlin no app, Rust no runtime e no que for nativo (no lugar de C++), Python no treino.
-- **Versão atual:** **0.01.0** (A1 · Repositório e licença, 03/12/2026). Há git **só local** (sem push: o gancho barra), licença dupla registrada, as pastas do código vazias e a barreira de commit. **Ainda não há código do app.** A próxima é a **0.02.0 · A2 · Regras de contribuição**.
+- **Versão atual:** **0.02.0** (A2 · Regras de contribuição, 03/12/2026). Há git **só local** (sem push: o gancho barra), licença dupla registrada, as pastas do código vazias, a barreira de commit, as regras de contribuição (CONTRIBUTING, código de conduta, governança, CLA em rascunho) e a assinatura DCO obrigatória em todo commit. **Ainda não há código do app.** A próxima é a **0.03.0 · A3 · Integração contínua e qualidade**.
 - **Pasta do projeto:** `B:\buritelo - livre movimento` (desde 03/12/2026; antes era `B:\ia celular`). Tudo do projeto fica aqui dentro, organizado pela [organização da pasta](docs/metodo/organizacao.md).
 - **Estado ao vivo:** [acompanhamento/checklist.html](acompanhamento/checklist.html) (abre no navegador, direto do disco).
 
@@ -63,7 +63,7 @@ Cada subfase entregue é uma versão. A ordem está no catálogo e respeita toda
 | `X.YY.1`, `X.YY.2`… | Correção de uma versão já entregue, sem subfase nova |
 
 - **Portões:** 0 (`0.23.0`, D5), 1 (`0.46.0`, I5), 2 (`0.76.0`, K6), 3 (`0.87.0`, P5), 4 (`0.94.0`, R6), lançamento (`1.00.0`, U6) e 5 (`1.05.0`, S5). As limitações de cada portão voltam ao dono antes da etapa seguinte.
-- **Tag:** `v0.01.0`. **Branch da fase:** `fase/0.01.0-a1`. No app, `versionName` = a versão e `versionCode` = maior × 10000 + meio × 100 + correção (0.23.0 → 2300).
+- **Tag:** `v0.02.0`. **Branch da fase:** `fase/0.02.0-a2`. No app, `versionName` = a versão e `versionCode` = maior × 10000 + meio × 100 + correção (0.23.0 → 2300).
 - Subfases sem dependência entre si poderiam correr em paralelo, mas aqui **uma de cada vez**, na ordem do catálogo. Pular a ordem só com o dono.
 
 ## 6. Ciclo de uma sessão
