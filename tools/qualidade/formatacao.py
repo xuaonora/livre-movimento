@@ -14,7 +14,8 @@ do .editorconfig da raiz:
 - nenhuma linha termina com espaço ou tabulação.
 
 Arquivos binários (com o byte zero) são pulados. Os textos oficiais copiados como estão (licenças,
-DCO, código de conduta) só passam pelas duas primeiras regras. Sai com código 1 se achar problema.
+DCO, código de conduta) e as evidências das versões (saída de comando gravada como saiu) só passam
+pelas duas primeiras regras. Sai com código 1 se achar problema.
 """
 
 import subprocess
@@ -23,7 +24,7 @@ import sys
 CRLF_PERMITIDO = (".bat", ".cmd")
 # Textos oficiais, copiados sem mudar: não se mexe nos espaços deles.
 TEXTOS_OFICIAIS = ("LICENSE", "DCO.txt", "CODE_OF_CONDUCT.md")
-PASTAS_OFICIAIS = ("LICENSES/",)
+PASTAS_OFICIAIS = ("LICENSES/", "docs/fases/evidencias-")
 
 
 def git(*args, entrada=None):

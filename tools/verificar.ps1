@@ -6,6 +6,9 @@
 #   pwsh tools/verificar.ps1                       verificação completa
 #   pwsh tools/verificar.ps1 -Emulador             também os testes instrumentados do app num emulador ligado
 #   pwsh tools/verificar.ps1 -Relatorio <arquivo>  grava o resumo e a saída de cada parte num arquivo
+#   pwsh tools/verificar.ps1 -Partes python,ruff   só algumas partes (o CI usa um job por grupo de partes)
+#   pwsh tools/verificar.ps1 -Base origin/main     de onde conferir a assinatura DCO (padrão: main)
+#   Partes: organizacao, licencas, barreira, dco, formatacao, ruff, python, app, emulador, rust
 #   (a variável de ambiente LM_RELATORIO faz o mesmo que -Relatorio; útil no gancho de merge)
 #
 # O gancho pre-merge-commit roda este script com -Gancho: se algo falhar, o merge é recusado.
@@ -16,6 +19,8 @@
 param(
     [switch]$Emulador,
     [string]$Relatorio = $env:LM_RELATORIO,
+    [string[]]$Partes,
+    [string]$Base = 'main',
     [switch]$Gancho
 )
 
@@ -82,10 +87,10 @@ function Parte-Dco {
         return Parte-Comandos @(, @('python', @('tools/ganchos/dco.py', 'pre-merge-commit')))
     }
     $ramo = (git rev-parse --abbrev-ref HEAD).Trim()
-    if ($ramo -eq 'main') {
-        return @{ Estado = 'pulado'; Detalhe = 'no main não há branch para conferir (a assinatura de cada commit já é conferida ao entrar)'; Saida = '' }
+    if ($ramo -eq $Base) {
+        return @{ Estado = 'pulado'; Detalhe = "no $Base não há branch para conferir (cada commit já foi conferido ao entrar)"; Saida = '' }
     }
-    return Parte-Comandos @(, @('python', @('tools/ganchos/dco.py', 'faixa', 'main..HEAD')))
+    return Parte-Comandos @(, @('python', @('tools/ganchos/dco.py', 'faixa', "$Base..HEAD")))
 }
 
 function Parte-TestesPython {
@@ -129,17 +134,29 @@ function Parte-Rust {
     return Sem-VariaveisDoGit { Parte-Comandos $comandos }
 }
 
-$Partes = [ordered]@{
-    'Organização e acompanhamento' = { Parte-Comandos @(, @('python', @('acompanhamento/conferir.py'))) }
-    'Licenças (REUSE)'             = { Parte-Comandos @(, @('python', @('-m', 'reuse', 'lint'))) }
-    'Barreira (áudio, contatos, chaves)' = { Parte-Comandos @(, @('python', @('tools/ganchos/barreira.py', 'tudo'))) }
-    'Assinatura de origem (DCO)'   = { Parte-Dco }
-    'Formatação dos textos'        = { Parte-Comandos @(, @('python', @('tools/qualidade/formatacao.py'))) }
-    'Python: lint e formatação (ruff)' = { Parte-Comandos @(@('python', ($Ruff + @('check', '.'))), @('python', ($Ruff + @('format', '--check', '.')))) }
-    'Python: testes'               = { Parte-TestesPython }
-    'App: lint, formatação e testes (Gradle)' = { Parte-App }
-    'App: testes no emulador'      = { Parte-Emulador }
-    'Runtime: formatação, lint e testes (Rust)' = { Parte-Rust }
+$Todas = [ordered]@{
+    organizacao = @('Organização e acompanhamento', { Parte-Comandos @(, @('python', @('acompanhamento/conferir.py'))) })
+    licencas    = @('Licenças (REUSE)', { Parte-Comandos @(, @('python', @('-m', 'reuse', 'lint'))) })
+    barreira    = @('Barreira (áudio, contatos, chaves)', { Parte-Comandos @(, @('python', @('tools/ganchos/barreira.py', 'tudo'))) })
+    dco         = @('Assinatura de origem (DCO)', { Parte-Dco })
+    formatacao  = @('Formatação dos textos', { Parte-Comandos @(, @('python', @('tools/qualidade/formatacao.py'))) })
+    ruff        = @('Python: lint e formatação (ruff)', { Parte-Comandos @(@('python', ($Ruff + @('check', '.'))), @('python', ($Ruff + @('format', '--check', '.')))) })
+    python      = @('Python: testes', { Parte-TestesPython })
+    app         = @('App: lint, formatação e testes (Gradle)', { Parte-App })
+    emulador    = @('App: testes no emulador', { Parte-Emulador })
+    rust        = @('Runtime: formatação, lint e testes (Rust)', { Parte-Rust })
+}
+if ($Partes) {
+    $Partes = @($Partes | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    $desconhecidas = @($Partes | Where-Object { -not $Todas.Contains($_) })
+    if ($desconhecidas) {
+        Write-Output "Parte desconhecida: $($desconhecidas -join ', '). Use: $($Todas.Keys -join ', ')."
+        exit 2
+    }
+}
+$Escolhidas = [ordered]@{}
+foreach ($chave in $Todas.Keys) {
+    if (-not $Partes -or $Partes -contains $chave) { $Escolhidas[$Todas[$chave][0]] = $Todas[$chave][1] }
 }
 
 # --- Rodar ---
@@ -156,9 +173,9 @@ try {
     Write-Output ''
 
     $resultados = @()
-    foreach ($nome in $Partes.Keys) {
+    foreach ($nome in $Escolhidas.Keys) {
         $t0 = Get-Date
-        try { $r = & $Partes[$nome] } catch { $r = @{ Estado = 'falhou'; Detalhe = "erro no script: $_"; Saida = "$_" } }
+        try { $r = & $Escolhidas[$nome] } catch { $r = @{ Estado = 'falhou'; Detalhe = "erro no script: $_"; Saida = "$_" } }
         $seg = [math]::Round(((Get-Date) - $t0).TotalSeconds, 1)
         $marca = @{ passou = '[ok]   '; falhou = '[FALHOU]'; pulado = '[pulado]' }[$r.Estado]
         $linha = "$marca $nome ($seg s)"
