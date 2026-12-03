@@ -2,8 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Certificação de origem (DCO) em todo PR (A2): recusa o PR se algum commit não tiver
 # "Signed-off-by" com o nome e o e-mail do autor. Roda o mesmo conferidor dos ganchos locais.
-# Ainda não roda em lugar nenhum: o repositório é só local até o dono decidir onde publicar.
-# A A3 fixa a versão da action pelo código (SHA), junto com o resto do CI.
+# A versão da action está fixa pelo código (SHA), como em todo o CI (A3).
 name: DCO
 
 on:
@@ -16,8 +15,9 @@ jobs:
   dco:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Conferir a assinatura de cada commit do PR
         run: python3 tools/ganchos/dco.py faixa "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"

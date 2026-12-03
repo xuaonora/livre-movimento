@@ -8,7 +8,7 @@
 #   pwsh tools/verificar.ps1 -Relatorio <arquivo>  grava o resumo e a saída de cada parte num arquivo
 #   pwsh tools/verificar.ps1 -Partes python,ruff   só algumas partes (o CI usa um job por grupo de partes)
 #   pwsh tools/verificar.ps1 -Base origin/main     de onde conferir a assinatura DCO (padrão: main)
-#   Partes: organizacao, licencas, barreira, dco, formatacao, ruff, python, app, emulador, rust
+#   Partes: organizacao, licencas, barreira, dco, formatacao, workflows, ruff, python, app, emulador, rust
 #   (a variável de ambiente LM_RELATORIO faz o mesmo que -Relatorio; útil no gancho de merge)
 #
 # O gancho pre-merge-commit roda este script com -Gancho: se algo falhar, o merge é recusado.
@@ -141,6 +141,7 @@ $Todas = [ordered]@{
     barreira    = @('Barreira (áudio, contatos, chaves)', { Parte-Comandos @(, @('python', @('tools/ganchos/barreira.py', 'tudo'))) })
     dco         = @('Assinatura de origem (DCO)', { Parte-Dco })
     formatacao  = @('Formatação dos textos', { Parte-Comandos @(, @('python', @('tools/qualidade/formatacao.py'))) })
+    workflows   = @('Workflows do GitHub (versões fixas)', { Parte-Comandos @(, @('python', @('tools/qualidade/workflows.py'))) })
     ruff        = @('Python: lint e formatação (ruff)', { Parte-Comandos @(@('python', ($Ruff + @('check', '.'))), @('python', ($Ruff + @('format', '--check', '.')))) })
     python      = @('Python: testes', { Parte-TestesPython })
     app         = @('App: lint, formatação e testes (Gradle)', { Parte-App })
