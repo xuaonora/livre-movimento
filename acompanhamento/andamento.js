@@ -35,7 +35,8 @@ window.ANDAMENTO = {
    "plano": "docs/fases/plano-0.01.0-A1-repositorio.md",
    "tarefas": [
     2,
-    3
+    3,
+    4
    ]
   }
  },
