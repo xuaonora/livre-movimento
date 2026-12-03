@@ -1,4 +1,23 @@
-# Os ganchos do git são scripts de shell: precisam de fim de linha LF em qualquer máquina.
+# Fim de linha (A3): todo texto fica com LF no git e na cópia de trabalho, em qualquer máquina.
+# Vale mais que o core.autocrlf de cada um. Veja o .editorconfig e tools/qualidade/formatacao.py.
+* text=auto eol=lf
+
+# Só os scripts do prompt do Windows precisam de CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binários: o git não mexe no conteúdo.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.jar binary
+*.pdf binary
+*.docx binary
+
+# Os ganchos do git são scripts de shell: precisam de fim de linha LF em qualquer máquina (A1).
 tools/ganchos/pre-commit text eol=lf
 tools/ganchos/pre-push text eol=lf
 tools/ganchos/commit-msg text eol=lf

@@ -8,6 +8,7 @@ Cada teste cria um repositório git descartável na pasta temporária do sistema
 liga os ganchos de tools/ganchos/ e tenta fazer commit e push de verdade.
 Os "segredos" de teste são montados aqui na hora, em pedaços, para este arquivo não barrar a si mesmo.
 """
+
 import pathlib
 import shutil
 import subprocess

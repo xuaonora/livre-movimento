@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Buritelo
+# SPDX-License-Identifier: GPL-3.0-only
+# Configuração do ruff (lint e formatação de Python), usada pela verificação (tools/verificar.ps1).
+# Ferramenta: não aprende nem decide (Q-18). Versão instalada em 03/12/2026: ruff 0.17.6.
+line-length = 130
+target-version = "py312"
+
+[lint]
+# E/W: estilo; F: erros (nome não definido, import sobrando); I: ordem dos imports;
+# B: armadilhas comuns; UP: Python moderno.
+select = ["E", "W", "F", "I", "B", "UP"]
+
+[format]
+line-ending = "lf"

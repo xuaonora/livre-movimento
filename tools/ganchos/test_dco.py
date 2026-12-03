@@ -7,6 +7,7 @@ Uso:  python -m unittest tools/ganchos/test_dco.py -v
 Cada teste cria um repositório git descartável na pasta temporária do sistema (nunca dentro do projeto),
 liga os ganchos de tools/ganchos/ e faz commits e merges de verdade.
 """
+
 import pathlib
 import shutil
 import subprocess
@@ -26,12 +27,12 @@ def rodar(pasta, *args):
 
 class Mensagem(unittest.TestCase):
     def test_assinatura_do_autor(self):
-        self.assertIsNone(dco.problema("título\n\nSigned-off-by: Ana Teste <ana@exemplo.invalid>\n",
-                                       "Ana Teste", "ana@exemplo.invalid"))
+        self.assertIsNone(
+            dco.problema("título\n\nSigned-off-by: Ana Teste <ana@exemplo.invalid>\n", "Ana Teste", "ana@exemplo.invalid")
+        )
 
     def test_email_sem_diferenca_de_maiusculas(self):
-        self.assertIsNone(dco.problema("t\n\nSigned-off-by: Ana Teste <Ana@Exemplo.invalid>", "Ana Teste",
-                                       "ana@exemplo.invalid"))
+        self.assertIsNone(dco.problema("t\n\nSigned-off-by: Ana Teste <Ana@Exemplo.invalid>", "Ana Teste", "ana@exemplo.invalid"))
 
     def test_sem_assinatura(self):
         self.assertIn("falta", dco.problema("título\n", "Ana Teste", "ana@exemplo.invalid"))
@@ -41,8 +42,9 @@ class Mensagem(unittest.TestCase):
         self.assertIn("não é do autor", achado)
 
     def test_assinatura_em_comentario_nao_vale(self):
-        self.assertIsNotNone(dco.problema("t\n# Signed-off-by: Ana Teste <ana@exemplo.invalid>", "Ana Teste",
-                                          "ana@exemplo.invalid"))
+        self.assertIsNotNone(
+            dco.problema("t\n# Signed-off-by: Ana Teste <ana@exemplo.invalid>", "Ana Teste", "ana@exemplo.invalid")
+        )
 
 
 class RepositorioDeTeste(unittest.TestCase):
@@ -68,8 +70,14 @@ class RepositorioDeTeste(unittest.TestCase):
         return rodar(self.pasta, "commit", *opcoes, "-m", f"muda {nome}")
 
     def faixa(self, intervalo):
-        return subprocess.run([sys.executable, str(GANCHOS / "dco.py"), "faixa", intervalo], cwd=self.pasta,
-                              capture_output=True, text=True, encoding="utf-8", errors="replace")
+        return subprocess.run(
+            [sys.executable, str(GANCHOS / "dco.py"), "faixa", intervalo],
+            cwd=self.pasta,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
 
     def test_commit_sem_assinatura_recusado(self):
         r = self.commit("a.md")

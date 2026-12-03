@@ -1,8 +1,8 @@
 $ python acompanhamento/conferir.py
-Cat�logo: 20 etapas, 109 subfases.
-Andamento: vers�o atual 0.01.0, 1 de 109 subfases feitas, 9 entradas no di�rio. Pr�xima: A2.
+Catálogo: 20 etapas, 109 subfases.
+Andamento: versão atual 0.01.0, 1 de 109 subfases feitas, 9 entradas no diário. Próxima: A2.
 Tudo certo.
-(saída 0)
+(saÃ­da 0)
 
 $ python -m reuse lint
 # SUMMARY
@@ -19,12 +19,12 @@ $ python -m reuse lint
 * Files with license information: 56 / 56
 
 Congratulations! Your project is compliant with version 3.3 of the REUSE Specification :-)
-(saída 0)
+(saÃ­da 0)
 
 $ python tools/ganchos/barreira.py tudo
-Barreira: nenhum áudio, contato real ou chave nos arquivos do git.
-(saída 0)
+Barreira: nenhum Ã¡udio, contato real ou chave nos arquivos do git.
+(saÃ­da 0)
 
 $ python tools/ganchos/dco.py faixa main..HEAD
-Certificação de origem (DCO): 14 commit(s) em main..HEAD, todos assinados.
-(saída 0)
+CertificaÃ§Ã£o de origem (DCO): 14 commit(s) em main..HEAD, todos assinados.
+(saÃ­da 0)

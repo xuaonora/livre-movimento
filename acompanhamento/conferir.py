@@ -7,6 +7,7 @@ Uso:  python acompanhamento/conferir.py
 Lê catalogo.js e andamento.js, confere o formato e as regras do CLAUDE.md (seção 7)
 e mostra um resumo curto. Sai com código 1 se achar erro.
 """
+
 import json
 import pathlib
 import re
@@ -24,7 +25,7 @@ def ler(nome, variavel):
     achou = re.search(rf"^window\.{variavel}\s*=", texto, re.M)
     if not achou:
         sys.exit(f"ERRO: {nome} não tem uma linha começando com '{marca}'.")
-    corpo = texto[achou.end():].strip()
+    corpo = texto[achou.end() :].strip()
     if corpo.endswith(";"):
         corpo = corpo[:-1]
     try:
@@ -36,10 +37,30 @@ def ler(nome, variavel):
 # Organização da pasta (docs/metodo/organizacao.md): o que pode ficar solto na raiz
 # e quais pastas de topo não precisam de LEIA-ME (geradas por ferramenta).
 RAIZ_PERMITIDOS = {
-    "CLAUDE.md", "LEIA-ME.md", "README.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "GOVERNANCE.md", "CLA.md", "DCO.txt",
-    "SECURITY.md", "CHANGELOG.md", "NOTICE", "REUSE.toml", ".gitignore", ".gitattributes", ".editorconfig",
-    "settings.gradle.kts", "build.gradle.kts", "gradle.properties", "gradlew", "gradlew.bat",
-    "Cargo.toml", "Cargo.lock", "pyproject.toml", "local.properties",
+    "CLAUDE.md",
+    "LEIA-ME.md",
+    "README.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "GOVERNANCE.md",
+    "CLA.md",
+    "DCO.txt",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "NOTICE",
+    "REUSE.toml",
+    ".gitignore",
+    ".gitattributes",
+    ".editorconfig",
+    "settings.gradle.kts",
+    "build.gradle.kts",
+    "gradle.properties",
+    "gradlew",
+    "gradlew.bat",
+    "Cargo.toml",
+    "Cargo.lock",
+    "pyproject.toml",
+    "local.properties",
 }
 PASTAS_SEM_LEIAME = {"gradle", "build", "target", "node_modules", "LICENSES"}
 
@@ -82,8 +103,7 @@ def main():
             if not isinstance(n, int) or not 1 <= n <= total:
                 erros.append(f"{sid}: tarefa {n} não existe (a subfase tem {total})")
         if estado.get("situacao") == "feito":
-            faltam = [d for d in subfases[sid]["depende"]
-                      if andamento["subfases"].get(d, {}).get("situacao") != "feito"]
+            faltam = [d for d in subfases[sid]["depende"] if andamento["subfases"].get(d, {}).get("situacao") != "feito"]
             if faltam:
                 erros.append(f"{sid} está 'feito', mas depende de {faltam}, que não estão feitas")
         if estado.get("situacao") == "bloqueado" and not estado.get("motivo"):
@@ -109,8 +129,10 @@ def main():
 
     feitas = sum(1 for e in andamento.get("subfases", {}).values() if e.get("situacao") == "feito")
     print(f"Catálogo: {len(catalogo['etapas'])} etapas, {len(subfases)} subfases.")
-    print(f"Andamento: versão atual {andamento.get('versao_atual')}, {feitas} de {len(subfases)} subfases feitas, "
-          f"{len(andamento.get('diario', []))} entradas no diário. Próxima: {prox}.")
+    print(
+        f"Andamento: versão atual {andamento.get('versao_atual')}, {feitas} de {len(subfases)} subfases feitas, "
+        f"{len(andamento.get('diario', []))} entradas no diário. Próxima: {prox}."
+    )
     if erros:
         print("\nProblemas:")
         for e in erros:
@@ -120,4 +142,7 @@ def main():
 
 
 if __name__ == "__main__":
+    # No Windows a tela não usa UTF-8 por padrão: sem isto, os acentos saem trocados (achado na A3).
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     main()
