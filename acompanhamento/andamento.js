@@ -20,10 +20,10 @@
 
 window.ANDAMENTO = {
  "atualizado": "2026-12-03",
- "versao_atual": "0.02.1",
+ "versao_atual": "0.03.0",
  "proxima": {
-  "subfase": "A3",
-  "versao": "0.03.0",
+  "subfase": "A4",
+  "versao": "0.04.0",
   "prompt": "entregue no chat; cópia em docs/metodo/proxima-sessao.md"
  },
  "subfases": {
@@ -62,7 +62,7 @@ window.ANDAMENTO = {
    "tag": "v0.02.0"
   },
   "A3": {
-   "situacao": "em revisão",
+   "situacao": "feito",
    "versao": "0.03.0",
    "inicio": "2026-12-03",
    "branch": "fase/0.03.0-a3",
@@ -72,7 +72,9 @@ window.ANDAMENTO = {
     5,
     6
    ],
-   "relatorio": "docs/fases/relatorio-0.03.0.md"
+   "relatorio": "docs/fases/relatorio-0.03.0.md",
+   "fim": "2026-12-03",
+   "tag": "v0.03.0"
   }
  },
  "decisoes_abertas": [
@@ -371,6 +373,25 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido: 10 merges seguidos (PR 01 a 10) passaram pela verificação completa no gancho, com o relatório de cada um; um teste quebrado de propósito teve o merge recusado (código 1) e o branch da fase não mudou. verificar.ps1: 8 partes passam, 3 puladas; 52 testes; 20 commits assinados; conferir.py passa; nenhum link quebrado. Evidências em docs/fases/evidencias-0.03.0/.",
    "pendente": "Tarefas 1 a 3 só se medem na C1 (ainda não há app). O CI e o Scorecard só rodam no GitHub depois do push do main, que espera o dono. Os alertas do Dependabot e a proteção do main são configurações do GitHub, com o dono.",
    "proximo": "Aprovação do dono para o merge, a tag v0.03.0 e o push."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.03.0",
+   "subfase": "A3",
+   "tipo": "entrega",
+   "titulo": "Integração contínua e qualidade",
+   "feito": [
+    "Verificação completa num comando (pwsh tools/verificar.ps1): organização, licenças, barreira, DCO, formatação, workflows, Python (ruff e testes), app (Gradle), emulador e Rust; o que ainda não existe aparece como 'pulado'.",
+    "O gancho de merge roda a verificação e recusa o merge se algo falhar; cada merge pode gravar o seu relatório.",
+    "Formatação: .editorconfig, LF para todo texto, conferidor próprio e ruff 0.17.6 (instalado com o ok do dono).",
+    "Workflows do GitHub com versões fixas pelo código: CI com jobs separados (verificação, Python, app com setup-gradle e validação do wrapper, emulador no Android 10, Rust), dco.yml, OpenSSF Scorecard e Dependabot; conferidor que barra action sem versão fixa.",
+    "README com as insígnias do CI e do Scorecard; CLAUDE.md, CONTRIBUTING, tools/LEIA-ME e organização atualizados.",
+    "Corrigidos no caminho: conferir.py em Latin-1 no Windows, reuse só visível para o Bash do agente, gancho de merge que barrava a si mesmo. docs/captacao/ fora do git, por decisão do dono.",
+    "Merge no main aprovado pelo dono (passou pelo gancho com a verificação completa) e tag v0.03.0."
+   ],
+   "verificacao": "Pronto quando medido: 10 merges seguidos passaram pela verificação completa no gancho, com o relatório de cada um; um teste quebrado de propósito teve o merge recusado (código 1) e o branch não mudou. verificar.ps1 passa (8 partes, 3 puladas); 52 testes; 20 commits assinados; conferir.py; nenhum link quebrado. Evidências em docs/fases/evidencias-0.03.0/.",
+   "pendente": "Tarefas 1 a 3 (Gradle, lint do Android, emulador) só se medem na C1. O CI e o Scorecard rodam no GitHub a partir do push do main (espera o dono). Alertas do Dependabot e proteção do main são configurações do GitHub, com o dono. As versões de JDK, Python e Rust do CI são provisórias (B1). As duas linhas sobre a captação nos LEIA-ME seguem sem commit.",
+   "proximo": "0.04.0 · A4 · Registro de decisões e rastreio"
   }
  ]
 };
