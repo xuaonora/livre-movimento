@@ -47,6 +47,11 @@ class Regras(unittest.TestCase):
         self.assertEqual(formatacao.problemas("LICENSES/GPL-3.0-only.txt", b"texto  \nsem fim"), [])
         self.assertIn("tem fim de linha CRLF ou CR (use LF)", formatacao.problemas("LICENSE", b"texto\r\n"))
 
+    def test_evidencia_guarda_a_saida_como_saiu(self):
+        caminho = "docs/fases/evidencias-0.03.0/x.txt"
+        self.assertEqual(formatacao.problemas(caminho, b"[ok]   \n         \n"), [])
+        self.assertEqual(formatacao.problemas(caminho, "Catálogo\n".encode("cp1252")), ["não está em UTF-8"])
+
 
 class NoGit(unittest.TestCase):
     """Roda o script de verdade num repositório descartável: confere o índice, não a cópia de trabalho."""
