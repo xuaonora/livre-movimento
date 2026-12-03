@@ -69,7 +69,7 @@ Como vai ser medido, no repositório de verdade, com os ganchos ligados:
 - [x] Etapa 2 · Workflow do DCO (03/12/2026): `.github/workflows/dco.yml` roda `dco.py faixa base..topo` em todo PR. Não roda em lugar nenhum até o dono decidir onde publicar; a A3 fixa a versão da action pelo SHA. Próximo: etapa 3.
 - [x] Etapa 3 · CONTRIBUTING e CLA (03/12/2026): `CONTRIBUTING.md` (o que nunca entra, issue, PR, assinatura, CLA, preparar a máquina, verificação) e `CLA.md` marcado como rascunho para revisão jurídica. Próximo: etapa 4, que precisa do sim do dono para baixar o texto oficial.
 - [ ] Etapa 4 · Código de conduta.
-- [ ] Etapa 5 · Modelos de issue e PR.
+- [x] Etapa 5 · Modelos de issue e PR (03/12/2026): `.github/ISSUE_TEMPLATE/` com erro, ideia e ensaio (issue em branco desligada) e `.github/PULL_REQUEST_TEMPLATE.md`, todos com itens de privacidade. Feita antes da etapa 4, que espera o sim do dono para baixar o texto. Próximo: etapa 6.
 - [ ] Etapa 6 · GOVERNANCE.
 - [ ] Etapa 7 · Pronto quando medido e evidências.
 - [ ] Revisão e relatório.

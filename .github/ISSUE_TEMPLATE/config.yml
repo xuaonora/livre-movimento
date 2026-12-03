@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Buritelo
+# SPDX-License-Identifier: GPL-3.0-only
+# Só os modelos de issue: erro, ideia e ensaio. Falha de segurança ou de privacidade não vai em issue aberta.
+blank_issues_enabled: false
