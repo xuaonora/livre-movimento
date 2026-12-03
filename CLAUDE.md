@@ -10,7 +10,7 @@ O **Livre Movimento** é uma assistente de voz que roda inteira no celular Andro
 - **Primeiro recorte:** WhatsApp, SMS, telefone, câmera, alarme, cronômetro e abrir os apps do aparelho.
 - **Restrições fixas do dono:** toda a IA é feita pelo projeto, do zero (oito modelos próprios, M1 a M8); bibliotecas só como ferramenta, nunca modelo ou peso pronto. Roda no aparelho, inclusive com 4 GB. Código aberto. Prazo não é restrição: cada fase só termina quando passa no seu portão.
 - **Linguagens (Q-17):** Kotlin no app, Rust no runtime e no que for nativo (no lugar de C++), Python no treino.
-- **Versão atual:** **0.00.0** (método de trabalho e acompanhamento, 03/12/2026). **Ainda não há código nem git.** A próxima é a **0.01.0 · A1 · Repositório e licença**.
+- **Versão atual:** **0.01.0** (A1 · Repositório e licença, 03/12/2026). Há git **só local** (sem push: o gancho barra), licença dupla registrada, as pastas do código vazias e a barreira de commit. **Ainda não há código do app.** A próxima é a **0.02.0 · A2 · Regras de contribuição**.
 - **Pasta do projeto:** `B:\buritelo - livre movimento` (desde 03/12/2026; antes era `B:\ia celular`). Tudo do projeto fica aqui dentro, organizado pela [organização da pasta](docs/metodo/organizacao.md).
 - **Estado ao vivo:** [acompanhamento/checklist.html](acompanhamento/checklist.html) (abre no navegador, direto do disco).
 
@@ -48,7 +48,7 @@ O projeto inteiro é feito por linha de comando, no Claude Code. Nenhum passo po
 - **Build e testes:** `gradlew` (app), `cargo` (Rust), `python` (treino e ferramentas). Android Studio é opcional, nunca obrigatório.
 - **Emulador e aparelho:** `emulator`, `avdmanager`, `sdkmanager`, `adb`. O SDK está em `B:\Android\Sdk` (`ANDROID_HOME`). Hoje só há a imagem `android-36` com Play Store; a versão mínima do app é o **Android 10** (ajuste de 01/12).
 - **Tudo que se repete vira script** em `tools/`, em PowerShell 7 (`pwsh`) ou Python, com um `LEIA-ME.md` dizendo como usar.
-- **O que existe nesta máquina (03/12/2026):** git 2.56, Python 3.12, Node 26, PowerShell 7.7, emulador 37.3 e adb. **Falta um JDK 17 ou mais novo** (só há Java 8) e o `gradle` (vem pelo wrapper). Há um Rust já instalado em `%LOCALAPPDATA%\PlexaValidades\dev`, que é do Buritelo: **não mexa nele**; a B1 decide se o projeto usa uma instalação própria.
+- **O que existe nesta máquina (03/12/2026):** git 2.56, Python 3.12 (com `reuse` 6.3.0, instalado pelo `pip` com o extra `charset-normalizer`; rode como `python -m reuse`), Node 26, PowerShell 7.7, emulador 37.3 e adb. Os ganchos do git já estão ligados nesta cópia; numa cópia nova, rode `pwsh tools/instalar-ganchos.ps1`. **Falta um JDK 17 ou mais novo** (só há Java 8) e o `gradle` (vem pelo wrapper). Há um Rust já instalado em `%LOCALAPPDATA%\PlexaValidades\dev`, que é do Buritelo: **não mexa nele**; a B1 decide se o projeto usa uma instalação própria.
 
 ## 5. Versões
 
@@ -108,11 +108,25 @@ Regras do `andamento.js`:
 
 ## 9. Como verificar
 
-Até a A3 criar `tools/verificar.ps1`, a verificação é só:
+Até a A3 criar `tools/verificar.ps1`, a verificação é:
 
 ```powershell
 python acompanhamento/conferir.py
 ```
+
+```powershell
+python -m reuse lint
+```
+
+```powershell
+python tools/ganchos/barreira.py tudo
+```
+
+```powershell
+python -m unittest tools/ganchos/test_barreira.py
+```
+
+Os três últimos vieram com a A1: licença em todos os arquivos, nenhum áudio, contato real ou chave no git e os testes da barreira. Nunca use `git commit --no-verify`: ele pula a barreira.
 
 O `conferir.py` também confere a organização: acusa arquivo solto na raiz e pasta de topo sem `LEIA-ME.md`.
 
@@ -126,6 +140,9 @@ Commits em português, terminando com `Co-Authored-By: Claude Opus 5.5 <noreply@
 | --- | --- |
 | `CLAUDE.md` | Este guia |
 | `LEIA-ME.md` | O mapa da pasta, para quem chega |
+| `README.md`, `LICENSE`, `LICENSE-COMERCIAL.md`, `REUSE.toml`, `LICENSES/` | Apresentação do projeto e a licença dupla, no padrão REUSE (A1) |
+| `app/`, `core/`, `feature/`, `ml/`, `runtime/`, `data/` | As pastas do código (ainda vazias, cada uma com `LEIA-ME.md` dizendo o que vai ali) |
+| `tools/` | Scripts; em `tools/ganchos/`, a barreira de commit e o push barrado ([LEIA-ME](tools/LEIA-ME.md)) |
 | `acompanhamento/` | Checklist em HTML, catálogo, andamento e o conferidor |
 | `docs/metodo/` | [Prompt padrão](docs/metodo/prompt-padrao-sessao.md), [próxima sessão](docs/metodo/proxima-sessao.md), [modelo de plano](docs/metodo/modelo-plano.md), [modelo de relatório](docs/metodo/modelo-relatorio.md), os [ajustes do checklist](docs/metodo/ajustes-ao-checklist.md) e a [organização da pasta](docs/metodo/organizacao.md) |
 | `docs/fases/` | Planos, relatórios e evidências de cada versão (nasce na 0.01.0) |

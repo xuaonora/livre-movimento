@@ -20,15 +20,15 @@
 
 window.ANDAMENTO = {
  "atualizado": "2026-12-03",
- "versao_atual": "0.00.1",
+ "versao_atual": "0.01.0",
  "proxima": {
-  "subfase": "A1",
-  "versao": "0.01.0",
+  "subfase": "A2",
+  "versao": "0.02.0",
   "prompt": "entregue no chat; cópia em docs/metodo/proxima-sessao.md"
  },
  "subfases": {
   "A1": {
-   "situacao": "em revisão",
+   "situacao": "feito",
    "versao": "0.01.0",
    "inicio": "2026-12-03",
    "branch": "fase/0.01.0-a1",
@@ -40,7 +40,9 @@ window.ANDAMENTO = {
     4,
     5
    ],
-   "relatorio": "docs/fases/relatorio-0.01.0.md"
+   "relatorio": "docs/fases/relatorio-0.01.0.md",
+   "fim": "2026-12-03",
+   "tag": "v0.01.0"
   }
  },
  "decisoes_abertas": [
@@ -149,6 +151,24 @@ window.ANDAMENTO = {
    "verificacao": "Resposta do dono na conversa: 'Aprovo, pode criar'.",
    "pendente": "Onde publicar o repositório (fica em decisoes_abertas).",
    "proximo": "Criar o git, o primeiro commit e o plano da A1."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.01.0",
+   "subfase": "A1",
+   "tipo": "entrega",
+   "titulo": "Repositório e licença",
+   "feito": [
+    "Git criado neste computador (só local, sem push), com o primeiro commit do método; originais/ fora do git, só o LEIA-ME dela dentro.",
+    "Licença dupla registrada: LICENSE com a GPL-3.0 (só a versão 3), LICENSE-COMERCIAL.md e a marca de licença em todos os arquivos (no topo do código e no REUSE.toml para os textos e o catálogo).",
+    "Pastas do código (app, core, feature, ml, runtime, tools, data), cada uma com LEIA-ME, e o mapa da pasta atualizado.",
+    "README com a visão em três frases e o primeiro recorte.",
+    "Barreira de commit que recusa áudio, contatos reais e chaves, e recusa qualquer push até o dono decidir onde publicar; script para ligá-la e 15 testes.",
+    "Merge no main aprovado pelo dono e tag v0.01.0."
+   ],
+   "verificacao": "reuse lint passa (34 de 34 arquivos); um commit com um.wav foi recusado no repositório de verdade; 15 de 15 testes da barreira passam; conferir.py passa; nenhum link quebrado. Evidências em docs/fases/evidencias-0.01.0/.",
+   "pendente": "Onde publicar o repositório (espera o dono). A barreira pode ser pulada com --no-verify: a A3 vai rodá-la em modo 'tudo'. Fim de linha dos arquivos fica para a formatação da A3.",
+   "proximo": "0.02.0 · A2 · Regras de contribuição"
   }
  ]
 };
