@@ -1,0 +1,23 @@
+# Pronto quando, parte 2: um commit de teste com um.wav é barrado
+# 2026-12-03 11:18 · branch fase/0.01.0-a1 · commit antes do teste: 503fb44
+# Ganchos ligados: core.hooksPath = tools/ganchos
+# um.wav: 0,1 s de silêncio, criado na pasta temporária da sessão e copiado para data/
+
+$ git add data/um.wav
+$ git commit -m "teste: commit com um.wav"
+
+Barreira do Livre Movimento: commit recusado.
+Nunca entra no git: áudio, contato real, conversa real, chave ou senha (CLAUDE.md, seção 8).
+
+  - data/um.wav: é um arquivo de áudio
+
+Tire do índice com: git restore --staged <arquivo>  (e guarde o arquivo fora do projeto).
+Número de teste precisa ter 'fictício' na mesma linha.
+(código de saída do commit: 1)
+
+$ git rev-parse --short HEAD   # continua o mesmo: nenhum commit foi feito
+503fb44
+$ git restore --staged data/um.wav && rm data/um.wav
+$ git status --short   # limpo
+?? docs/fases/evidencias-0.01.0/
+(fim)
