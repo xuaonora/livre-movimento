@@ -1,0 +1,136 @@
+// Andamento do projeto Livre Movimento. É o ÚNICO arquivo de acompanhamento que as sessões editam.
+// O checklist.html lê este arquivo e o catalogo.js e desenha tudo sozinho (abre direto do disco, sem servidor).
+//
+// Depois de editar, SEMPRE rode:   python acompanhamento/conferir.py
+// O que vem depois de "window.ANDAMENTO =" tem de ser JSON puro: aspas duplas nas chaves, sem vírgula sobrando,
+// sem comentário lá dentro.
+//
+// Regras (CLAUDE.md, seção 7):
+// - "subfases": só entra a subfase que saiu de "a fazer". Situações: "em andamento", "em revisão"
+//   (entregue, esperando a aprovação do dono), "feito" (aprovado, com merge e tag), "bloqueado" (diga o motivo).
+//   Exemplo:
+//   "A1": { "situacao": "em andamento", "versao": "0.01.0", "inicio": "2026-12-04",
+//           "branch": "fase/0.01.0-a1", "plano": "docs/fases/plano-0.01.0-A1-repositorio.md", "tarefas": [1, 3] }
+// - "tarefas": os números (1, 2, 3...) das tarefas do catálogo que já estão FEITAS E VERIFICADAS.
+// - "diario": só acrescente no FIM. Nunca apague nem reescreva uma entrada antiga; para corrigir, escreva outra.
+//   tipo: "entrega" | "andamento" | "auditoria" | "decisão" | "correção"
+// - Escreva em português simples, como para o dono, que não é programador.
+
+window.ANDAMENTO = {
+ "atualizado": "2026-12-03",
+ "versao_atual": "0.00.1",
+ "proxima": {
+  "subfase": "A1",
+  "versao": "0.01.0",
+  "prompt": "entregue no chat; cópia em docs/metodo/proxima-sessao.md"
+ },
+ "subfases": {},
+ "decisoes_abertas": [
+  {
+   "id": "Q-15",
+   "texto": "Coleta de fala de idosos e de pessoas com Parkinson. Depende de financiamento; o plano é buscar voluntários em clínicas, casas de repouso e universidades.",
+   "trava": [
+    "F1",
+    "G2",
+    "H1",
+    "H2",
+    "I2",
+    "J1",
+    "R1"
+   ]
+  },
+  {
+   "id": "Repositório público",
+   "texto": "Onde publicar o repositório aberto (GitHub, GitLab ou Codeberg) e quando. Decidido em 03/12/2026: até lá o git é só local e ninguém faz push.",
+   "trava": []
+  },
+  {
+   "id": "Nomes dos PDFs",
+   "texto": "Em originais/impressao/, \"1 - Documento de Projeto.pdf\" e \"3 - Checklist de execução.pdf\" estão com os nomes trocados: o conteúdo de um está no outro. Trocar os nomes?",
+   "trava": []
+  }
+ ],
+ "diario": [
+  {
+   "data": "2026-12-03",
+   "versao": "0.00.0",
+   "subfase": "—",
+   "tipo": "entrega",
+   "titulo": "Método de trabalho e acompanhamento",
+   "feito": [
+    "Li o projeto inteiro: Documento de Projeto, Checklist de execução (20 etapas, 109 subfases), Questionário, decisões Q-01 a Q-37, relatório, apostila e a pasta da reunião.",
+    "Estudei o método do Buritelo Validades (CLAUDE.md, prompt padrão, checklist, planos com Andamento, relatórios) e adaptei para este projeto.",
+    "Escrevi o CLAUDE.md (guia do agente auditor-chefe), o prompt padrão de sessão, os modelos de plano e de relatório e os ajustes do checklist pelas decisões do dono.",
+    "Criei este acompanhamento: o catálogo das 109 subfases tirado direto do PDF, com a versão de cada uma (0.01.0 a 0.99.0, lançamento 1.00.0, depois 1.01.0 a 1.09.0), e a página checklist.html."
+   ],
+   "verificacao": "O catálogo bate com o PDF: 20 etapas e 109 subfases, todas com objetivo, 'pronto quando' e dependências. A ordem das versões respeita todas as dependências. conferir.py passa e a página abre sem erro.",
+   "pendente": "Nada de código ainda. O git só começa na 0.01.0 (A1).",
+   "proximo": "0.01.0 · A1 · Repositório e licença"
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.01.0",
+   "subfase": "A1",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.00.0 (método e acompanhamento)",
+   "feito": [
+    "Rodei o conferir.py: passa, com 20 etapas e 109 subfases.",
+    "Conferi o catálogo por um script à parte: todas as 109 subfases têm objetivo, tarefas, 'pronto quando' e versão; as versões não se repetem; nenhuma subfase vem antes de uma de que depende; os portões caem nas versões que o CLAUDE.md diz (D5 0.23.0, I5 0.46.0, K6 0.76.0, P5 0.87.0, R6 0.94.0, U6 1.00.0, S5 1.05.0).",
+    "Conferi os links do CLAUDE.md, do LEIA-ME e de docs/metodo/: todos apontam para arquivos que existem.",
+    "Conferi a página checklist.html: o código dela não tem erro e os dois arquivos de dados carregam. No painel de navegador do app ela não abre porque o painel copia só a página, sem os arquivos ao lado; aberta com dois cliques do disco, funciona."
+   ],
+   "verificacao": "python acompanhamento/conferir.py (Tudo certo), script de auditoria do catálogo, node --check no código da página e leitura dos dois arquivos de dados pelo node.",
+   "pendente": "Três achados, nenhum quebra a 0.00.0: (1) há um arquivo privado na raiz, reuniao-catapulta.html, que não estava na lista do que fica fora do git; (2) a ferramenta reuse, que mede o 'pronto quando' da A1, não está instalada; (3) o CLAUDE.md cita a captação (Finep e valor): tudo bem no git local, mas precisa ser revisto antes de o repositório ficar público.",
+   "proximo": "Levar ao dono as duas decisões que travam a A1 e, com a aprovação, criar o git e escrever o plano."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.00.1",
+   "subfase": "—",
+   "tipo": "correção",
+   "titulo": "Projeto mudou para B:\\buritelo - livre movimento, com organização máxima",
+   "feito": [
+    "A pedido do dono, levei tudo de B:\\ia celular para B:\\buritelo - livre movimento: 27 arquivos, todos conferidos por SHA-256 antes de sair da pasta antiga.",
+    "Organizei em subpastas: acompanhamento/, docs/metodo/, docs/projeto/ (decisões do dono) e originais/ (word/ e impressao/, só leitura, com os nomes dados pelo dono).",
+    "Escrevi a regra de organização máxima (docs/metodo/organizacao.md), o LEIA-ME.md da raiz, de docs/ e de originais/, e pus a regra no CLAUDE.md (seção 3, item 5).",
+    "O conferir.py agora também acusa arquivo solto na raiz e pasta de topo sem LEIA-ME.md.",
+    "Ajustei todos os caminhos (CLAUDE.md, prompts, ajustes, catálogo, página). O dono tirou a parte da reunião e da captação: o CLAUDE.md não cita mais a captação (achado 3 da auditoria anterior resolvido; o achado 1, o arquivo reuniao-catapulta.html, também saiu)."
+   ],
+   "verificacao": "Hash de cada arquivo antigo igual ao da cópia nova; conferir.py passa; a conferência de organização foi testada com um arquivo solto de propósito (acusou) e depois limpa; nenhum link dos .md aponta para arquivo que não existe.",
+   "pendente": "A pasta B:\\ia celular ficou vazia (estava aberta nesta conversa); o dono pode apagá-la. A A1 continua esperando as duas decisões (repositório público e se originais/ entra no git).",
+   "proximo": "0.01.0 · A1 · Repositório e licença, numa conversa nova aberta em B:\\buritelo - livre movimento"
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.01.0",
+   "subfase": "A1",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.00.1 (método, acompanhamento e mudança de pasta)",
+   "feito": [
+    "Rodei o conferir.py na pasta nova: passa, já com a conferência de organização (nada solto na raiz, toda pasta de topo com LEIA-ME.md).",
+    "Conferi o catálogo de novo por um script à parte: 20 etapas e 109 subfases, todas com objetivo, tarefas, 'pronto quando' e versão; versões sem repetição; nenhuma subfase antes das que ela depende; portões nas versões certas.",
+    "Contei os arquivos: 31 na pasta nova, que são os 27 que vieram da pasta antiga mais os 4 novos (os três LEIA-ME.md e a organização). A pasta B:\\ia celular está vazia.",
+    "Procurei caminhos antigos (ia celular, impressao/ fora de originais/, docs/decisoes-do-autor) e citações da captação: não sobrou nenhum, só a nota de propósito no CLAUDE.md dizendo onde era a pasta antes.",
+    "Conferi todos os links dos .md: nenhum quebrado. Conferi a página checklist.html: o código não tem erro e os dois arquivos de dados carregam (versão 0.00.1).",
+    "Conferi que a regra de organização ignora pastas que começam com ponto, então a pasta .git que a A1 cria não vai ser acusada."
+   ],
+   "verificacao": "python acompanhamento/conferir.py (Tudo certo), script de auditoria do catálogo, script de links, contagem de arquivos, busca de caminhos antigos, node --check no código da página.",
+   "pendente": "Dois achados pequenos: (1) o CLAUDE.md, seção 1, ainda diz 'Versão atual: 0.00.0', mas a atual é a 0.00.1: corrijo no fechamento da A1, quando o CLAUDE.md é atualizado; (2) a ferramenta reuse, que mede o 'pronto quando' da A1, continua não instalada e precisa vir da internet (pede o ok do dono).",
+   "proximo": "Levar ao dono as duas decisões que travam a A1 (repositório público e se originais/ entra no git) e, com a resposta, criar o git e escrever o plano."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.01.0",
+   "subfase": "A1",
+   "tipo": "decisão",
+   "titulo": "Git só local e originais/ fora do git",
+   "feito": [
+    "O dono aprovou: nesta versão o git é só local, sem push. Onde e quando publicar continua em aberto, mas não trava mais a A1.",
+    "O dono aprovou: a pasta originais/ fica fora do git (no .gitignore); só o LEIA-ME.md dela entra, para quem baixar saber que a pasta existe."
+   ],
+   "verificacao": "Resposta do dono na conversa: 'Aprovo, pode criar'.",
+   "pendente": "Onde publicar o repositório (fica em decisoes_abertas).",
+   "proximo": "Criar o git, o primeiro commit e o plano da A1."
+  }
+ ]
+};

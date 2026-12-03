@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livre Movimento · Acompanhamento</title>
+<style>
+  :root {
+    --fundo: #f6f5f1; --cartao: #ffffff; --linha: #e3e0d8; --texto: #1d1f1e; --suave: #62665f; --fraco: #8b8f87;
+    --marca: #1f6f5c; --marca-claro: #e3f1ec;
+    --afazer: #8b8f87; --afazer-f: #efeee9;
+    --andamento: #2459a8; --andamento-f: #e4ecf8;
+    --revisao: #9a6400; --revisao-f: #fbf0d9;
+    --feito: #1f7a4a; --feito-f: #e2f3e8;
+    --bloqueado: #b3261e; --bloqueado-f: #fbe5e3;
+    --sombra: 0 1px 2px rgba(0,0,0,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #141615; --cartao: #1c1f1d; --linha: #2e322f; --texto: #e8e8e3; --suave: #a4a89f; --fraco: #7d8179;
+      --marca: #5cc3a5; --marca-claro: #1d3530;
+      --afazer: #8d9189; --afazer-f: #262927;
+      --andamento: #7fa8ea; --andamento-f: #1d2a40;
+      --revisao: #e3b25a; --revisao-f: #3a2e17;
+      --feito: #6fcf97; --feito-f: #183324;
+      --bloqueado: #f08a80; --bloqueado-f: #3d1d1a;
+      --sombra: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -.01em; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); margin: 36px 0 12px; font-weight: 600; }
+  a { color: var(--marca); }
+  code { font: 13px ui-monospace, "Cascadia Mono", Consolas, monospace; background: var(--afazer-f); padding: 1px 5px; border-radius: 4px; }
+  .topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .topo p { margin: 4px 0 0; color: var(--suave); }
+  .meta { color: var(--suave); font-size: 13px; text-align: right; }
+  .meta b { color: var(--texto); }
+
+  .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 22px; }
+  .cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 16px; box-shadow: var(--sombra); }
+  .cartao .rot { font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .05em; }
+  .cartao .grande { font-size: 28px; font-weight: 650; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .cartao .med { font-size: 17px; font-weight: 600; margin: 6px 0 2px; }
+  .cartao .peq { font-size: 13px; color: var(--suave); }
+  .barra { height: 8px; background: var(--afazer-f); border-radius: 99px; overflow: hidden; margin-top: 10px; display: flex; }
+  .barra i { display: block; height: 100%; }
+
+  .portoes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  @media (max-width: 760px) { .portoes { grid-template-columns: repeat(2, 1fr); } }
+  .portao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 12px; position: relative; }
+  .portao.atual { border-color: var(--marca); box-shadow: 0 0 0 1px var(--marca) inset; }
+  .portao .nome { font-weight: 650; }
+  .portao .vers { font-size: 12px; color: var(--fraco); font-variant-numeric: tabular-nums; }
+  .portao .desc { font-size: 12.5px; color: var(--suave); margin-top: 6px; line-height: 1.4; }
+  .portao .falta { font-size: 12px; margin-top: 8px; font-weight: 600; }
+
+  .etapas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .etapa { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 10px 12px; cursor: pointer; text-align: left; color: inherit; font: inherit; }
+  .etapa:hover, .etapa.sel { border-color: var(--marca); }
+  .etapa.sel { background: var(--marca-claro); }
+  .etapa .l { font-weight: 700; color: var(--marca); margin-right: 6px; }
+  .etapa .n { font-weight: 600; font-size: 14px; }
+  .etapa .f { font-size: 12px; color: var(--fraco); margin-top: 2px; }
+  .etapa .barra { height: 5px; margin-top: 8px; }
+
+  .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+  .filtros input, .filtros select { font: inherit; padding: 7px 10px; border: 1px solid var(--linha); border-radius: 8px; background: var(--cartao); color: var(--texto); }
+  .filtros input { flex: 1; min-width: 200px; }
+  .filtros label { font-size: 14px; color: var(--suave); display: flex; gap: 6px; align-items: center; }
+  .contagem { font-size: 13px; color: var(--fraco); margin-left: auto; }
+
+  .lista { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; }
+  details.sf { border-top: 1px solid var(--linha); }
+  details.sf:first-child { border-top: 0; }
+  details.sf > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 76px 40px 1fr auto auto; gap: 12px; align-items: center; padding: 10px 14px; }
+  details.sf > summary::-webkit-details-marker { display: none; }
+  details.sf > summary:hover { background: var(--fundo); }
+  details.sf[open] > summary { background: var(--fundo); }
+  .v { font-variant-numeric: tabular-nums; color: var(--suave); font-size: 13px; }
+  .id { font-weight: 700; color: var(--marca); }
+  .tit { font-weight: 550; }
+  .tit small { font-weight: 400; color: var(--fraco); margin-left: 6px; }
+  .pronta { font-size: 12px; color: var(--marca); font-weight: 600; white-space: nowrap; }
+  .pt { font-size: 11.5px; font-weight: 650; padding: 1px 7px; border-radius: 99px; background: var(--marca-claro); color: var(--marca); margin-left: 8px; white-space: nowrap; }
+  @media (max-width: 640px) { details.sf > summary { grid-template-columns: 60px 1fr auto; } details.sf > summary .id, details.sf > summary .pronta { display: none; } }
+
+  .chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+  .s-afazer { color: var(--afazer); background: var(--afazer-f); }
+  .s-andamento { color: var(--andamento); background: var(--andamento-f); }
+  .s-revisao { color: var(--revisao); background: var(--revisao-f); }
+  .s-feito { color: var(--feito); background: var(--feito-f); }
+  .s-bloqueado { color: var(--bloqueado); background: var(--bloqueado-f); }
+  .b-afazer { background: var(--afazer); } .b-andamento { background: var(--andamento); } .b-revisao { background: var(--revisao); } .b-feito { background: var(--feito); } .b-bloqueado { background: var(--bloqueado); }
+
+  .det { padding: 4px 14px 18px 102px; display: grid; gap: 12px; }
+  @media (max-width: 640px) { .det { padding-left: 14px; } }
+  .det .r { font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+  .det p { margin: 0; }
+  .det ol { margin: 4px 0 0; padding-left: 0; list-style: none; display: grid; gap: 4px; }
+  .det ol li { display: grid; grid-template-columns: 22px 1fr; gap: 4px; }
+  .det ol li .x { font-weight: 700; color: var(--fraco); }
+  .det ol li.ok .x { color: var(--feito); }
+  .det ol li.ok span:last-child { color: var(--suave); }
+  .deps { display: flex; gap: 6px; flex-wrap: wrap; }
+  .aviso { border-left: 3px solid var(--revisao); background: var(--revisao-f); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 14px; }
+  .aviso.vermelho { border-color: var(--bloqueado); background: var(--bloqueado-f); }
+
+  .diario { display: grid; gap: 10px; }
+  .ent { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 14px 16px; }
+  .ent .cab { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .ent .cab b { font-size: 15.5px; }
+  .ent .cab .d { color: var(--fraco); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .ent ul { margin: 8px 0 0; padding-left: 20px; }
+  .ent .lin { font-size: 14px; margin-top: 6px; color: var(--suave); }
+  .ent .lin b { color: var(--texto); font-weight: 600; }
+  .tipo { font-size: 11.5px; font-weight: 650; padding: 1px 8px; border-radius: 99px; background: var(--afazer-f); color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
+  .tipo.entrega { background: var(--feito-f); color: var(--feito); }
+  .tipo.auditoria { background: var(--andamento-f); color: var(--andamento); }
+  .tipo.decisão { background: var(--marca-claro); color: var(--marca); }
+  .tipo.correção { background: var(--revisao-f); color: var(--revisao); }
+
+  .decs { display: grid; gap: 8px; }
+  .dec { background: var(--cartao); border: 1px solid var(--linha); border-left: 3px solid var(--revisao); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+  .dec b { margin-right: 6px; }
+  .rodape { margin-top: 40px; font-size: 13px; color: var(--fraco); border-top: 1px solid var(--linha); padding-top: 14px; }
+  .erro { background: var(--bloqueado-f); color: var(--bloqueado); padding: 14px; border-radius: 10px; font-weight: 600; }
+
+  /* ---------- lateral esquerda: o checklist ---------- */
+  :root { --lado: 290px; --rodape: 58px; }
+  body { padding-left: var(--lado); padding-bottom: var(--rodape); }
+  #lado { position: fixed; top: 0; left: 0; bottom: var(--rodape); width: var(--lado); overflow-y: auto;
+          background: var(--cartao); border-right: 1px solid var(--linha); padding: 18px 0 24px; z-index: 5; }
+  #lado { padding-top: 0; scrollbar-width: none; border-right-color: color-mix(in srgb, var(--linha) 70%, transparent); }
+  #lado::-webkit-scrollbar { display: none; }
+  html { color-scheme: light dark; }
+  #lado .cab { padding: 18px 18px 12px; border-bottom: 1px solid var(--linha); position: sticky; top: 0; background: var(--cartao); z-index: 1; }
+  #lado .cab b { font-size: 15px; display: block; }
+  #lado .cab span { font-size: 12.5px; color: var(--suave); }
+  #lado .abas { display: flex; gap: 4px; margin-top: 10px; }
+  #lado .abas button { flex: 1; font: inherit; font-size: 12.5px; padding: 5px 4px; border: 1px solid var(--linha); background: var(--fundo); color: var(--suave); border-radius: 6px; cursor: pointer; }
+  #lado .abas button.sel { background: var(--marca-claro); color: var(--marca); border-color: var(--marca); font-weight: 600; }
+  #lado .grupo { padding: 12px 18px 2px; font-size: 11.5px; font-weight: 700; color: var(--suave); text-transform: uppercase; letter-spacing: .05em; display: flex; justify-content: space-between; }
+  #lado .grupo em { font-style: normal; font-weight: 500; color: var(--fraco); }
+  #lado a.it { display: grid; grid-template-columns: 20px 28px 1fr; gap: 4px; align-items: baseline; padding: 3px 18px; text-decoration: none; color: var(--texto); font-size: 13.5px; line-height: 1.35; }
+  #lado a.it:hover { background: var(--fundo); }
+  #lado a.it .m { font-weight: 700; text-align: center; }
+  #lado a.it .c { font-weight: 700; color: var(--marca); font-size: 12.5px; }
+  #lado a.it.feito .m { color: var(--feito); }
+  #lado a.it.feito .t { color: var(--suave); text-decoration: line-through; text-decoration-color: var(--linha); }
+  #lado a.it.andamento .m, #lado a.it.andamento .t { color: var(--andamento); font-weight: 600; }
+  #lado a.it.revisao .m, #lado a.it.revisao .t { color: var(--revisao); font-weight: 600; }
+  #lado a.it.bloqueado .m { color: var(--bloqueado); }
+  #lado a.it.afazer .m { color: var(--fraco); font-weight: 400; }
+  #lado .vazio { padding: 10px 18px; font-size: 13px; color: var(--fraco); }
+
+  /* ---------- barra de progresso fixa embaixo ---------- */
+  #progresso { position: fixed; left: 0; right: 0; bottom: 0; height: var(--rodape); z-index: 6;
+               background: var(--cartao); border-top: 1px solid var(--linha); display: flex; align-items: center; gap: 16px; padding: 0 20px; }
+  #progresso .txt { font-size: 13.5px; white-space: nowrap; }
+  #progresso .txt b { font-size: 16px; font-variant-numeric: tabular-nums; }
+  #progresso .trilho { flex: 1; height: 12px; background: var(--afazer-f); border-radius: 99px; overflow: hidden; display: flex; position: relative; }
+  #progresso .trilho i { display: block; height: 100%; }
+  #progresso .marcas { position: absolute; inset: 0; }
+  #progresso .marcas span { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--cartao); }
+  #progresso .agora { font-size: 13px; color: var(--suave); white-space: nowrap; }
+  #progresso .agora b { color: var(--texto); }
+
+  @media (max-width: 900px) {
+    body { padding-left: 0; }
+    #lado { position: static; width: auto; max-height: 260px; border-right: 0; border-bottom: 1px solid var(--linha); }
+    #progresso .agora { display: none; }
+  }
+</style>
+</head>
+<body>
+<nav id="lado" aria-label="Checklist"></nav>
+<div id="progresso" role="status"></div>
+<main id="app">
+  <noscript>Esta página precisa de JavaScript para desenhar o checklist.</noscript>
+</main>
+
+<script src="catalogo.js"></script>
+<script src="andamento.js"></script>
+<script>
+(function () {
+  const app = document.getElementById('app');
+  if (!window.CATALOGO || !window.ANDAMENTO) {
+    app.innerHTML = '<div class="erro">Não consegui ler o catalogo.js ou o andamento.js. Rode <code>python acompanhamento/conferir.py</code> para achar o erro.</div>';
+    return;
+  }
+  const C = window.CATALOGO, A = window.ANDAMENTO;
+  const SUBS = C.subfases, POR_ID = Object.fromEntries(SUBS.map(s => [s.id, s]));
+  const EST = A.subfases || {};
+  const SIT = {
+    'a fazer': ['afazer', 'A fazer'], 'em andamento': ['andamento', 'Em andamento'], 'em revisão': ['revisao', 'Em revisão'],
+    'feito': ['feito', 'Feito'], 'bloqueado': ['bloqueado', 'Bloqueado']
+  };
+  const sit = id => (EST[id] && EST[id].situacao) || 'a fazer';
+  const feito = id => sit(id) === 'feito';
+  const pronta = s => sit(s.id) === 'a fazer' && s.depende.every(feito);
+  const abertas = new Set((A.decisoes_abertas || []).flatMap(d => d.trava || []));
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const chip = id => { const [c, t] = SIT[sit(id)] || SIT['a fazer']; return `<span class="chip s-${c}">${t}</span>`; };
+  const link = p => p ? `<a href="../${esc(p)}">${esc(p)}</a>` : '';
+  const total = SUBS.length;
+  const conta = lista => {
+    const n = { 'feito': 0, 'em revisão': 0, 'em andamento': 0, 'bloqueado': 0, 'a fazer': 0 };
+    lista.forEach(s => n[sit(s.id)]++); return n;
+  };
+  const barra = (n, tot) => `<div class="barra" role="img" aria-label="${n.feito} de ${tot} feitas">` +
+    ['feito', 'em revisão', 'em andamento', 'bloqueado'].map(k => n[k] ? `<i class="b-${SIT[k][0]}" style="width:${n[k] / tot * 100}%"></i>` : '').join('') + '</div>';
+
+  // ---------- topo e cartões ----------
+  const n = conta(SUBS);
+  const emCurso = SUBS.filter(s => ['em andamento', 'em revisão'].includes(sit(s.id)));
+  const proxId = (A.proxima && A.proxima.subfase) || (SUBS.find(pronta) || {}).id;
+  const prox = POR_ID[proxId];
+  const PORTOES = SUBS.filter(s => s.portao);
+  const portaoAtual = PORTOES.find(p => !feito(p.id));
+  const antesDe = p => SUBS.slice(0, SUBS.indexOf(p) + 1);
+  const faltamAte = p => antesDe(p).filter(s => !feito(s.id)).length;
+
+  let h = `
+  <div class="topo">
+    <div>
+      <h1>Livre Movimento · Assistente local por voz</h1>
+      <p>Acompanhamento das 20 etapas e ${total} subfases. Cada subfase entregue é uma versão.</p>
+    </div>
+    <div class="meta">Versão atual <b>${esc(A.versao_atual)}</b><br>Atualizado em ${esc(fmtData(A.atualizado))}</div>
+  </div>
+
+  <div class="cartoes">
+    <div class="cartao">
+      <div class="rot">Progresso</div>
+      <div class="grande">${n.feito} <span style="font-size:16px;color:var(--suave);font-weight:500">de ${total}</span></div>
+      <div class="peq">${(n.feito / total * 100).toFixed(1).replace('.', ',')}% das subfases feitas${n['em revisão'] ? ` · ${n['em revisão']} em revisão` : ''}${n.bloqueado ? ` · ${n.bloqueado} bloqueada(s)` : ''}</div>
+      ${barra(n, total)}
+    </div>
+    <div class="cartao">
+      <div class="rot">${emCurso.length ? 'Agora' : 'Próxima sessão'}</div>
+      ${emCurso.length ? emCurso.map(s => `<div class="med">${esc(s.versao)} · ${esc(s.id)} · ${esc(s.titulo)}</div><div class="peq">${chip(s.id)} ${EST[s.id].branch ? 'branch <code>' + esc(EST[s.id].branch) + '</code>' : ''}</div>`).join('')
+        : prox ? `<div class="med">${esc(prox.versao)} · ${esc(prox.id)} · ${esc(prox.titulo)}</div><div class="peq">O prompt vem no chat, no fim da sessão anterior. Cópia em <a href="../docs/metodo/proxima-sessao.md">proxima-sessao.md</a></div>` : '<div class="med">—</div>'}
+    </div>
+    <div class="cartao">
+      <div class="rot">Próximo portão</div>
+      ${portaoAtual ? `<div class="med">${esc(portaoAtual.portao)} · ${esc(portaoAtual.versao)}</div>
+        <div class="peq">${esc(C.etapas[portaoAtual.etapa].portao)} Faltam ${faltamAte(portaoAtual)} subfases.</div>` : '<div class="med">Todos passados</div>'}
+    </div>
+    <div class="cartao">
+      <div class="rot">Decisões esperando o dono</div>
+      <div class="grande">${(A.decisoes_abertas || []).length}</div>
+      <div class="peq"><a href="#decisoes">Ver a lista</a></div>
+    </div>
+  </div>`;
+
+  // ---------- portões ----------
+  const descP = {
+    'Portão 0': 'Percurso da Ana por texto, 20 de 20.', 'Portão 1': 'Voz gravada no emulador; a visita não dispara nada.',
+    'Portão 2': 'As 10 cenas passam no emulador.', 'Portão 3': 'Tempo, RAM e bateria no aparelho de 4 GB.',
+    'Portão 4': 'A pessoa se sente segura e usaria no dia a dia.', 'Lançamento 1.0': 'Um familiar instala seguindo só o guia.',
+    'Portão 5': 'Apps desconhecidos aprovados pelo critério Q-25.'
+  };
+  h += `<h2>Portões</h2><div class="portoes">` + PORTOES.map(p => {
+    const f = faltamAte(p), ok = feito(p.id);
+    return `<div class="portao ${p === portaoAtual ? 'atual' : ''}">
+      <div class="nome">${esc(p.portao)}</div><div class="vers">${esc(p.versao)} · ${esc(p.id)}</div>
+      <div class="desc">${esc(descP[p.portao] || '')}</div>
+      <div class="falta" style="color:${ok ? 'var(--feito)' : 'var(--suave)'}">${ok ? 'Passou' : `faltam ${f}`}</div></div>`;
+  }).join('') + `</div>`;
+
+  // ---------- etapas ----------
+  h += `<h2>Etapas</h2><div class="etapas">` + Object.entries(C.etapas).map(([L, e]) => {
+    const l = SUBS.filter(s => s.etapa === L), c = conta(l);
+    return `<button class="etapa" data-etapa="${L}" title="${esc(e.resumo)}">
+      <div><span class="l">${L}</span><span class="n">${esc(e.nome)}</span></div>
+      <div class="f">${esc(e.fase)} · ${c.feito} de ${l.length}</div>${barra(c, l.length)}</button>`;
+  }).join('') + `</div>`;
+
+  // ---------- lista ----------
+  h += `<h2>Subfases, na ordem das versões</h2>
+  <div class="filtros">
+    <input id="busca" type="search" placeholder="Procurar por código, título ou texto (ex.: Ana, WhatsApp, H3)" aria-label="Procurar">
+    <select id="fEtapa" aria-label="Etapa"><option value="">Todas as etapas</option>${Object.entries(C.etapas).map(([L, e]) => `<option value="${L}">${L} · ${esc(e.nome)}</option>`).join('')}</select>
+    <select id="fSit" aria-label="Situação"><option value="">Todas as situações</option>${Object.entries(SIT).map(([k, v]) => `<option value="${k}">${v[1]}</option>`).join('')}<option value="pronta">Prontas para começar</option></select>
+    <span class="contagem" id="contagem"></span>
+  </div>
+  <div class="lista" id="lista"></div>`;
+
+  // ---------- decisões e diário ----------
+  h += `<h2 id="decisoes">Decisões esperando o dono</h2><div class="decs">` +
+    ((A.decisoes_abertas || []).map(d => `<div class="dec"><b>${esc(d.id)}</b>${esc(d.texto)}${d.trava && d.trava.length ? `<div class="peq" style="margin-top:4px;color:var(--suave)">Trava: ${d.trava.map(esc).join(', ')}</div>` : ''}</div>`).join('') || '<div class="dec">Nenhuma.</div>') + `</div>`;
+
+  h += `<h2>Diário das sessões</h2><div class="diario">` +
+    [...(A.diario || [])].reverse().map(entradaHtml).join('') + `</div>`;
+
+  h += `<div class="rodape">As sessões escrevem só no <code>acompanhamento/andamento.js</code> e conferem com <code>python acompanhamento/conferir.py</code>.
+  O roteiro fixo está em <code>catalogo.js</code>. As regras estão no <a href="../CLAUDE.md">CLAUDE.md</a>.</div>`;
+  app.innerHTML = h;
+
+  // ---------- desenho da lista ----------
+  function entradaHtml(e) {
+    const linhas = [['Conferido', e.verificacao], ['Ficou pendente', e.pendente], ['Próximo', e.proximo]]
+      .filter(x => x[1]).map(([r, t]) => `<div class="lin"><b>${r}:</b> ${esc(t)}</div>`).join('');
+    const feitoL = Array.isArray(e.feito) ? `<ul>${e.feito.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : `<div class="lin">${esc(e.feito)}</div>`;
+    return `<div class="ent"><div class="cab"><span class="tipo ${esc(e.tipo)}">${esc(e.tipo)}</span>
+      <b>${esc(e.versao)}${e.subfase && e.subfase !== '—' ? ' · ' + esc(e.subfase) : ''} · ${esc(e.titulo)}</b>
+      <span class="d">${esc(fmtData(e.data))}</span></div>${feitoL}${linhas}
+      ${e.relatorio ? `<div class="lin"><b>Relatório:</b> ${link(e.relatorio)}</div>` : ''}</div>`;
+  }
+
+  function detalhe(s) {
+    const est = EST[s.id] || {}, ok = new Set(est.tarefas || []);
+    const diar = (A.diario || []).filter(e => e.subfase === s.id);
+    const travas = (A.decisoes_abertas || []).filter(d => (d.trava || []).includes(s.id));
+    return `<div class="det">
+      ${est.situacao === 'bloqueado' ? `<div class="aviso vermelho"><b>Bloqueada:</b> ${esc(est.motivo)}</div>` : ''}
+      ${travas.map(d => `<div class="aviso"><b>Espera o dono · ${esc(d.id)}:</b> ${esc(d.texto)}</div>`).join('')}
+      ${s.precisa ? `<div class="aviso">Precisa de algo de fora do computador: ${esc(s.precisa)}.</div>` : ''}
+      <div><div class="r">Objetivo</div><p>${esc(cap(s.objetivo))}</p></div>
+      <div><div class="r">Tarefas · ${ok.size} de ${s.tarefas.length}</div><ol>${s.tarefas.map((t, i) =>
+        `<li class="${ok.has(i + 1) ? 'ok' : ''}"><span class="x">${ok.has(i + 1) ? '✓' : (i + 1)}</span><span>${esc(t)}</span></li>`).join('')}</ol></div>
+      ${s.entregaveis ? `<div><div class="r">Entregáveis</div><p>${esc(cap(s.entregaveis))}</p></div>` : ''}
+      <div><div class="r">Pronto quando</div><p>${esc(cap(s.pronto))}</p></div>
+      <div><div class="r">Depende de</div><div class="deps">${s.depende.length ? s.depende.map(d => `<span title="${esc(POR_ID[d].titulo)}">${esc(d)} ${chip(d)}</span>`).join(' ') : 'Nada.'}</div></div>
+      ${s.perguntas.length ? `<div><div class="r">Decisões do questionário</div><p>${s.perguntas.map(esc).join(', ')} <span style="color:var(--fraco)">(respostas em docs/projeto/decisoes-do-autor-2026-11-30.md)</span></p></div>` : ''}
+      ${est.plano || est.relatorio ? `<div><div class="r">Documentos</div><p>${est.plano ? 'Plano: ' + link(est.plano) : ''} ${est.relatorio ? ' · Relatório: ' + link(est.relatorio) : ''}</p></div>` : ''}
+      ${diar.length ? `<div><div class="r">Diário desta subfase</div><div class="diario">${diar.slice().reverse().map(entradaHtml).join('')}</div></div>` : ''}
+    </div>`;
+  }
+
+  const lista = document.getElementById('lista');
+  const busca = document.getElementById('busca'), fEtapa = document.getElementById('fEtapa'), fSit = document.getElementById('fSit');
+  const textoDe = s => [s.id, s.versao, s.titulo, s.objetivo, s.pronto, s.entregaveis, ...s.tarefas].join(' ').toLowerCase();
+  const semAcento = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+  function desenhar() {
+    const q = semAcento(busca.value.trim().toLowerCase()), et = fEtapa.value, si = fSit.value;
+    const vis = SUBS.filter(s => (!et || s.etapa === et) &&
+      (!si || (si === 'pronta' ? pronta(s) : sit(s.id) === si)) &&
+      (!q || semAcento(textoDe(s)).includes(q)));
+    lista.innerHTML = vis.map(s => `<details class="sf" data-id="${s.id}">
+      <summary><span class="v">${esc(s.versao)}</span><span class="id">${esc(s.id)}</span>
+        <span class="tit">${esc(s.titulo)}${s.portao ? `<span class="pt">${esc(s.portao)}</span>` : ''}<small>${esc(C.etapas[s.etapa].nome)}</small></span>
+        <span class="pronta">${pronta(s) ? 'pronta para começar' : (abertas.has(s.id) && sit(s.id) === 'a fazer' ? 'espera o dono' : '')}</span>
+        ${chip(s.id)}</summary></details>`).join('') || '<div style="padding:16px;color:var(--suave)">Nada encontrado.</div>';
+    document.getElementById('contagem').textContent = `${vis.length} de ${total}`;
+    document.querySelectorAll('.etapa').forEach(b => b.classList.toggle('sel', b.dataset.etapa === et));
+  }
+  lista.addEventListener('toggle', ev => {
+    const d = ev.target; if (!d.matches('details.sf') || !d.open || d.dataset.ok) return;
+    d.insertAdjacentHTML('beforeend', detalhe(POR_ID[d.dataset.id])); d.dataset.ok = 1;
+  }, true);
+  [busca, fEtapa, fSit].forEach(x => x.addEventListener('input', desenhar));
+  document.querySelectorAll('.etapa').forEach(b => b.addEventListener('click', () => {
+    fEtapa.value = fEtapa.value === b.dataset.etapa ? '' : b.dataset.etapa; desenhar();
+    document.getElementById('lista').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  desenhar();
+
+  // ---------- lateral: checklist do que foi feito e do que falta ----------
+  const lado = document.getElementById('lado');
+  const MARCA = { 'feito': '✓', 'em andamento': '●', 'em revisão': '◐', 'bloqueado': '✕', 'a fazer': '○' };
+  let aba = 'tudo';
+  function desenharLado() {
+    const filtro = { tudo: () => true, feito: s => feito(s.id), falta: s => !feito(s.id) }[aba];
+    let corpo = '';
+    for (const [L, e] of Object.entries(C.etapas)) {
+      const l = SUBS.filter(s => s.etapa === L), vis = l.filter(filtro);
+      if (!vis.length) continue;
+      corpo += `<div class="grupo"><span>${L} · ${esc(e.nome.split(/[,(]/)[0].trim())}</span><em>${l.filter(s => feito(s.id)).length}/${l.length}</em></div>` +
+        vis.map(s => `<a class="it ${SIT[sit(s.id)][0]}" href="#sf-${s.id}" data-id="${s.id}" title="${esc(s.versao)} · ${SIT[sit(s.id)][1]}">
+          <span class="m">${MARCA[sit(s.id)]}</span><span class="c">${s.id}</span><span class="t">${esc(s.titulo)}</span></a>`).join('');
+    }
+    lado.innerHTML = `<div class="cab"><b>Checklist</b><span>${n.feito} feitas · ${total - n.feito} a fazer</span>
+      <div class="abas">${[['tudo', 'Tudo'], ['feito', 'Feito'], ['falta', 'A fazer']].map(([k, t]) =>
+        `<button data-aba="${k}" class="${aba === k ? 'sel' : ''}">${t}</button>`).join('')}</div></div>` +
+      (corpo || `<div class="vazio">${aba === 'feito' ? 'Nada feito ainda.' : 'Nada por aqui.'}</div>`);
+    lado.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => { aba = b.dataset.aba; desenharLado(); });
+    lado.querySelectorAll('a.it').forEach(a => a.onclick = ev => {
+      ev.preventDefault(); busca.value = ''; fEtapa.value = ''; fSit.value = ''; desenhar();
+      const d = lista.querySelector(`[data-id="${a.dataset.id}"]`); d.open = true;
+      d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  desenharLado();
+  const atual = lado.querySelector('a.andamento, a.revisao') || lado.querySelector('a.afazer');
+  if (atual) lado.scrollTop = Math.max(0, atual.offsetTop - lado.clientHeight / 2);
+
+  // ---------- barra de progresso embaixo ----------
+  const pct = (n.feito / total * 100).toFixed(1).replace('.', ',');
+  const alvoP = emCurso[0] || prox;
+  document.getElementById('progresso').innerHTML =
+    `<div class="txt"><b>${pct}%</b> · ${n.feito} de ${total} feitas</div>
+     <div class="trilho" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${n.feito}" aria-label="Progresso do projeto">
+       ${['feito', 'em revisão', 'em andamento'].map(k => n[k] ? `<i class="b-${SIT[k][0]}" style="width:${n[k] / total * 100}%"></i>` : '').join('')}
+       <div class="marcas">${PORTOES.map(p => `<span title="${esc(p.portao)} · ${esc(p.versao)}" style="left:${(SUBS.indexOf(p) + 1) / total * 100}%"></span>`).join('')}</div>
+     </div>
+     <div class="agora">${alvoP ? `${emCurso.length ? 'Agora' : 'Próxima'}: <b>${esc(alvoP.versao)} · ${esc(alvoP.id)}</b>` : ''}${portaoAtual ? ` · faltam ${faltamAte(portaoAtual)} para o ${esc(portaoAtual.portao)}` : ''}</div>`;
+
+  // abre a subfase em andamento (ou a próxima)
+  const alvo = (emCurso[0] || prox);
+  if (alvo) { const d = lista.querySelector(`[data-id="${alvo.id}"]`); if (d) d.open = true; }
+  window.scrollTo(0, 0);
+
+  function cap(t) { t = String(t || ''); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function fmtData(d) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : (d || ''); }
+})();
+</script>
+</body>
+</html>

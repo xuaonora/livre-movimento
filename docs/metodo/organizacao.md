@@ -1,0 +1,34 @@
+# Organização da pasta
+
+Pedido do dono (03/12/2026): **organização máxima, sempre.** Tudo do projeto fica numa pasta só, `B:\buritelo - livre movimento`, com subpastas, e toda sessão deixa a pasta mais arrumada do que encontrou.
+
+## O mapa
+
+```text
+B:\buritelo - livre movimento\
+├── CLAUDE.md            guia do agente (lido em toda sessão)
+├── LEIA-ME.md           mapa da pasta, para quem chega
+├── acompanhamento\      checklist em HTML, catálogo, andamento e o conferidor
+├── docs\
+│   ├── metodo\          como trabalhamos: prompt padrão, modelos, ajustes, esta organização
+│   ├── projeto\         o que o dono decidiu (decisões Q-01 a Q-37) e, mais tarde, os ADRs
+│   ├── fases\           um plano, um relatório e uma pasta de evidências por versão (nasce na 0.01.0)
+│   └── historico\       documentos que saíram de uso (nasce quando precisar)
+└── originais\           os documentos do dono, só para ler
+    ├── word\            relatório inicial e questionários
+    └── impressao\       os PDFs, com ABNT\ e PARA A GRAFICA\
+```
+
+A partir da A1 entram na raiz as pastas do código, como o Checklist de execução pede: `app\`, `core\`, `feature\`, `ml\` (treino), `runtime\` (execução no celular), `tools\` e `data\` (só manifestos e dados fictícios, nunca áudio). E os arquivos que todo repositório aberto tem: `README.md`, `LICENSE`, `CONTRIBUTING.md` e companhia.
+
+## As regras
+
+1. **Nada solto.** Na raiz ficam só o `CLAUDE.md`, o `LEIA-ME.md`, os arquivos padrão de repositório (`README.md`, `LICENSE`, `.gitignore`…) e as pastas do mapa. Todo o resto vai para uma subpasta.
+2. **Cada pasta de topo tem um `LEIA-ME.md`** curto: o que fica ali e o que não fica.
+3. **Um lugar para cada coisa.** Antes de criar um arquivo, veja no mapa onde ele vai. Se não houver lugar, crie a subpasta certa e ponha no mapa (aqui e no `LEIA-ME.md` da raiz) no mesmo commit.
+4. **Nomes:** arquivos novos em minúsculas, com hífen e sem acento (`plano-0.03.0-A3-integracao.md`). Os documentos de uma versão levam a versão no nome. Os originais do dono mantêm o nome que ele deu.
+5. **Os originais não mudam.** `originais\` é só leitura: não edite, não renomeie e não mova sem o dono.
+6. **Nada se apaga, vai para o histórico.** Documento que saiu de uso vai para `docs\historico\`. Só se apaga o que a própria sessão criou e não serve mais (arquivo de teste, por exemplo).
+7. **Arquivo temporário nunca entra na pasta.** Testes, rascunhos e saídas soltas vão para a pasta temporária da sessão. Se algo de teste entrar por engano, saia na mesma sessão.
+8. **Sem cópias.** Um documento existe num lugar só. Para citar, use um link. (O `proxima-sessao.md` é a exceção: é a cópia do prompt que foi entregue no chat.)
+9. **Toda sessão arruma.** No fim, antes do relatório, confira a pasta: o `conferir.py` acusa arquivo solto na raiz e pasta de topo sem `LEIA-ME.md`. Se a sessão mudou o mapa, atualize este arquivo e o `LEIA-ME.md` da raiz.
