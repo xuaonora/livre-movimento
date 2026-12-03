@@ -52,6 +52,7 @@ window.ANDAMENTO = {
    "plano": "docs/fases/plano-0.02.0-A2-contribuicao.md",
    "tarefas": [
     1,
+    2,
     3,
     4,
     5
@@ -212,6 +213,21 @@ window.ANDAMENTO = {
    "verificacao": "10 de 10 testes do DCO e 15 de 15 da barreira passam; reuse lint 42 de 42; conferir.py.",
    "pendente": "Etapas 2 a 7 do plano (workflow, CONTRIBUTING, CLA, modelos, GOVERNANCE, código de conduta, pronto quando), revisão e relatório. Falta o dono responder: contato de denúncias, se pode baixar o código de conduta e o nome na assinatura.",
    "proximo": "Continuar a A2 numa sessão nova (modelo B), pela etapa 2."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.02.0",
+   "subfase": "A2",
+   "tipo": "decisão",
+   "titulo": "Código de conduta, contato e nome na assinatura",
+   "feito": [
+    "O dono aprovou baixar o texto oficial do Contributor Covenant 2.1 em português e a licença CC-BY-4.0 dele. Baixados de contributor-covenant.org e pelo reuse; só o contato foi preenchido.",
+    "Contato para denúncias: fica 'a definir' até o dono ter um canal da Buritelo.",
+    "Nome na assinatura (Signed-off-by) e no autor dos commits: João Pedro Nora Bueno, configurado só neste repositório, valendo dos próximos commits em diante. Os commits anteriores da A2 ficam com o apelido."
+   ],
+   "verificacao": "Respostas do dono na conversa. O CODE_OF_CONDUCT.md difere do texto baixado só na linha do contato; reuse lint passa.",
+   "pendente": "O canal de contato da Buritelo (para o código de conduta, a licença comercial e o CLA).",
+   "proximo": "Atualizar o CLAUDE.md, revisar e escrever o relatório."
   }
  ]
 };
