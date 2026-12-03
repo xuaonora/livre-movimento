@@ -3,11 +3,13 @@
 """Barreira de commit do Livre Movimento (A1, CLAUDE.md seção 8).
 
 Recusa que entre no git: áudio, contatos reais e chaves ou senhas.
-E recusa qualquer push enquanto o dono não decidir onde publicar o repositório.
+E só deixa sair do computador o que o dono aprovou: push só para o repositório público
+decidido por ele (github.com/xuaonora/livre-movimento, desde a 0.02.1) e só do main e das
+tags de versão. Branch de fase em andamento nunca sobe.
 
 Uso (os ganchos chamam sozinhos; veja tools/LEIA-ME.md):
     python tools/ganchos/barreira.py pre-commit   confere o que está no índice (git add)
-    python tools/ganchos/barreira.py pre-push     recusa o push
+    python tools/ganchos/barreira.py pre-push     confere o push (o git passa o remoto e as referências)
     python tools/ganchos/barreira.py tudo         confere todos os arquivos que já estão no git
 Sai com código 1 se achar problema.
 """
@@ -53,10 +55,32 @@ SEGREDOS = [
     ("token do Slack", re.compile(rb"xox[baprs]-[A-Za-z0-9-]{10,}")),
 ]
 
-PUSH_BARRADO = (
-    "Push barrado: o dono ainda não decidiu onde publicar o repositório (CLAUDE.md, seção 6).\n"
-    "Até lá, o git é só local. Quando ele decidir, este gancho muda numa subfase própria."
-)
+# --- Push: só o que o dono aprovou sai do computador (decisão de 03/12/2026, 0.02.1). ---
+REMOTO_APROVADO = re.compile(r"github\.com[:/]xuaonora/livre-movimento(?:\.git)?/?$", re.I)
+REFS_APROVADAS = re.compile(r"^refs/(?:heads/main|tags/v\d+\.\d{2}\.\d+)$")
+PUSH_BARRADO = "Push barrado"
+ZERO = "0" * 40
+
+
+def problemas_do_push(url, linhas):
+    """Confere um push. url: o endereço do remoto. linhas: o que o git manda na entrada do gancho
+    ("<ref local> <sha local> <ref remota> <sha remoto>"). Devolve a lista de problemas."""
+    if not REMOTO_APROVADO.search(url or ""):
+        return [
+            f"o remoto {url or '(sem endereço)'} não é o repositório público aprovado "
+            "(github.com/xuaonora/livre-movimento)"
+        ]
+    problemas = []
+    for linha in linhas:
+        partes = linha.split()
+        if len(partes) != 4:
+            continue
+        _, sha_local, ref_remota, _ = partes
+        if sha_local == ZERO:
+            problemas.append(f"apagar {ref_remota} no GitHub precisa do dono")
+        elif not REFS_APROVADAS.match(ref_remota):
+            problemas.append(f"{ref_remota} não sobe: só o main e as tags de versão (vX.YY.Z) vão para o público")
+    return problemas
 
 
 def git(*args):
@@ -143,8 +167,16 @@ def main():
     if modo == "pre-commit":
         return conferir_indice()
     if modo == "pre-push":
-        print(PUSH_BARRADO, file=sys.stderr)
-        return 1
+        url = sys.argv[3] if len(sys.argv) > 3 else ""
+        problemas = problemas_do_push(url, sys.stdin.read().splitlines())
+        if problemas:
+            print(PUSH_BARRADO + ":", file=sys.stderr)
+            for p_ in problemas:
+                print(" - " + p_, file=sys.stderr)
+            print("O que sai do computador precisa do dono (CLAUDE.md, seção 3).", file=sys.stderr)
+            return 1
+        print("Barreira: push aprovado (main e tags de versão para o repositório público).")
+        return 0
     if modo == "tudo":
         return conferir_tudo()
     print(__doc__, file=sys.stderr)

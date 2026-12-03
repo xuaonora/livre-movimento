@@ -20,7 +20,7 @@
 
 window.ANDAMENTO = {
  "atualizado": "2026-12-03",
- "versao_atual": "0.02.0",
+ "versao_atual": "0.02.1",
  "proxima": {
   "subfase": "A3",
   "versao": "0.03.0",
@@ -75,11 +75,6 @@ window.ANDAMENTO = {
     "J1",
     "R1"
    ]
-  },
-  {
-   "id": "Repositório público",
-   "texto": "Onde publicar o repositório aberto (GitHub, GitLab ou Codeberg) e quando. Decidido em 03/12/2026: até lá o git é só local e ninguém faz push.",
-   "trava": []
   },
   {
    "id": "Nomes dos PDFs",
@@ -256,6 +251,23 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido: um branch com commit sem assinatura teve o commit recusado e, forçado, o conferidor saiu com 1 e o merge foi recusado; um branch assinado passou no commit, no conferidor e no merge (numa cópia temporária). 25 de 25 testes passam; reuse lint 55 de 55; barreira em modo 'tudo' limpa; todos os commits da versão assinados; conferir.py passa; nenhum link quebrado. O merge no main passou pelo gancho do DCO. Evidências em docs/fases/evidencias-0.02.0/.",
    "pendente": "Contato da Buritelo (a definir). CLA precisa de advogado (U3). O workflow do DCO só roda quando o repositório for publicado; a A3 fixa a versão da action. No meio da sessão, um teste errado entrou no main e foi desfeito (main voltou para 8abc50f antes do merge).",
    "proximo": "0.03.0 · A3 · Integração contínua e qualidade"
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.02.1",
+   "subfase": "—",
+   "tipo": "decisão",
+   "titulo": "Projeto público no GitHub, com o botão de patrocínio",
+   "feito": [
+    "O dono decidiu publicar o projeto no GitHub, em https://github.com/xuaonora/livre-movimento, para abrir a conta do GitHub Sponsors.",
+    "A pedido do dono, o e-mail dos commits mudou para norabuenojoaopedro@gmail.com em todo o histórico (main, tags e os branches de fase). Só o e-mail mudou: o conteúdo é o mesmo, menos uma linha de evidência da 0.02.0 que mostrava o e-mail antigo. As tags v0.01.0 e v0.02.0 foram recriadas com a mesma data e o mesmo texto.",
+    "O gancho pre-push, que barrava qualquer envio, agora só deixa subir o main e as tags de versão, e só para o repositório aprovado. Branch de fase nunca sobe. Cinco testes novos.",
+    "Botão de patrocínio no repositório (.github/FUNDING.yml).",
+    "CLAUDE.md, GOVERNANCE, CONTRIBUTING, tools/LEIA-ME e os ajustes do checklist dizem a regra nova."
+   ],
+   "verificacao": "30 de 30 testes dos ganchos passam; nenhum resto do e-mail antigo nos branches e nas tags; conferir.py passa; o push passou pelo gancho novo.",
+   "pendente": "A A3 estava no meio quando o histórico foi reescrito: as mudanças sem commit dela foram guardadas e devolvidas iguais. O contato público da Buritelo (código de conduta) continua 'a definir' e agora é mais urgente, porque o repositório está aberto.",
+   "proximo": "Voltar à 0.03.0 · A3 · Integração contínua e qualidade (continua com o modelo B)."
   }
  ]
 };

@@ -44,7 +44,7 @@ Se uma mudança esbarrar numa limitação que obriga a mudar o comportamento esp
 4. O autor aprova.
 5. O merge no `main` é feito com `git merge --no-ff` (o gancho confere a assinatura de cada commit que entra) e a versão ganha uma tag.
 
-Hoje o repositório é só local: ninguém faz push até o autor decidir onde publicar.
+O repositório público fica em https://github.com/xuaonora/livre-movimento. Só o `main` e as tags de versão sobem, e só com a aprovação do autor; os branches de fase ficam no computador.
 
 ## Conduta
 
