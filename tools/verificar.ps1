@@ -37,9 +37,10 @@ $PastasIgnoradas = @('.git', 'originais', 'build', 'target', 'node_modules', '.g
 
 function Sem-VariaveisDoGit([scriptblock]$Bloco) {
     # Dentro de um gancho, o git deixa variáveis (GIT_INDEX_FILE, GIT_DIR...) que apontam para ESTE
-    # repositório. Os testes criam repositórios descartáveis e não podem herdar essas variáveis.
+    # repositório, e no merge as GITHEAD_<sha> dos commits que entram. Os testes criam repositórios
+    # descartáveis e não podem herdar nenhuma delas (achado na A3: o gancho de merge barrava a si mesmo).
     $guardadas = @{}
-    Get-ChildItem env: | Where-Object { $_.Name -like 'GIT_*' } | ForEach-Object {
+    Get-ChildItem env: | Where-Object { $_.Name -like 'GIT_*' -or $_.Name -like 'GITHEAD_*' } | ForEach-Object {
         $guardadas[$_.Name] = $_.Value
         Remove-Item "env:$($_.Name)"
     }
