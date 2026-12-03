@@ -38,7 +38,7 @@ class RepositorioDeTeste(unittest.TestCase):
         rodar(self.pasta, "config", "core.hooksPath", "tools/ganchos")
         (self.pasta / "LEIA-ME.md").write_text("teste\n", encoding="utf-8")
         rodar(self.pasta, "add", "-A")
-        primeiro = rodar(self.pasta, "commit", "-q", "-m", "início")
+        primeiro = rodar(self.pasta, "commit", "-q", "-s", "-m", "início")
         self.assertEqual(primeiro.returncode, 0, primeiro.stderr)
 
     def tearDown(self):
@@ -49,7 +49,7 @@ class RepositorioDeTeste(unittest.TestCase):
         arquivo.parent.mkdir(parents=True, exist_ok=True)
         arquivo.write_bytes(conteudo if isinstance(conteudo, bytes) else conteudo.encode("utf-8"))
         rodar(self.pasta, "add", caminho)
-        return rodar(self.pasta, "commit", "-m", f"teste {caminho}")
+        return rodar(self.pasta, "commit", "-s", "-m", f"teste {caminho}")
 
     def assert_barrado(self, caminho, conteudo, motivo):
         r = self.tentar_commit(caminho, conteudo)

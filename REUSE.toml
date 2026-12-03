@@ -16,3 +16,10 @@ path = ["acompanhamento/catalogo.js", ".gitignore", ".gitattributes"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Buritelo"
 SPDX-License-Identifier = "GPL-3.0-only"
+
+[[annotations]]
+# O texto oficial do DCO 1.1 (A2): pode ser copiado como está, mas não alterado.
+path = ["DCO.txt", "LICENSES/LicenseRef-DCO.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2004, 2006 The Linux Foundation and its contributors"
+SPDX-License-Identifier = "LicenseRef-DCO"

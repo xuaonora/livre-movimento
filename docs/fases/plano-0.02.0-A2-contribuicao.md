@@ -64,8 +64,8 @@ Como vai ser medido, no repositório de verdade, com os ganchos ligados:
 ## Andamento
 
 - [x] Auditoria da 0.01.0 registrada no diário (03/12/2026): tudo em ordem.
-- [ ] Plano escrito (03/12/2026). Esperando o "pode ir" do dono e as três respostas da tabela de decisões.
-- [ ] Etapa 1 · Conferidor e ganchos do DCO.
+- [x] Plano escrito (03/12/2026). O dono deu o "pode ir" sem responder as três decisões: contato fica "a definir", assinatura com o apelido atual; baixar o código de conduta ainda precisa do sim dele.
+- [x] Etapa 1 · Conferidor e ganchos do DCO (03/12/2026): `dco.py`, ganchos `commit-msg` e `pre-merge-commit`, `DCO.txt` (licença `LicenseRef-DCO`), 10 testes passam; os 15 da barreira passam (agora com `-s`). Achado: no pre-merge-commit o git não grava MERGE_HEAD; os commits que entram vêm pelas variáveis GITHEAD_. Achado 2: há um JDK 21 instalado (Eclipse Adoptium), o CLAUDE.md diz que falta; anotar no fechamento. Próximo: etapa 2.
 - [ ] Etapa 2 · Workflow do DCO.
 - [ ] Etapa 3 · CONTRIBUTING e CLA.
 - [ ] Etapa 4 · Código de conduta.

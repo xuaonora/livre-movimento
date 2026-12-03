@@ -193,6 +193,20 @@ window.ANDAMENTO = {
    "verificacao": "python acompanhamento/conferir.py, python -m reuse lint, python tools/ganchos/barreira.py tudo, python -m unittest tools/ganchos/test_barreira.py, git status, git tag e leitura das evidências da 0.01.0.",
    "pendente": "Nenhum problema. Uma observação: os commits saem com o nome de usuário 'xuaonora', e a assinatura de origem (DCO) da A2 vai usar esse nome; levo ao dono no plano.",
    "proximo": "Escrever o plano da A2 e esperar o 'pode ir' do dono."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.02.0",
+   "subfase": "A2",
+   "tipo": "andamento",
+   "titulo": "A2 parada na etapa 1 (limite de uso)",
+   "feito": [
+    "O dono deu o 'pode ir' no plano.",
+    "Etapa 1 pronta: conferidor do DCO (tools/ganchos/dco.py), ganchos commit-msg e pre-merge-commit, DCO.txt e 10 testes."
+   ],
+   "verificacao": "10 de 10 testes do DCO e 15 de 15 da barreira passam; reuse lint 42 de 42; conferir.py.",
+   "pendente": "Etapas 2 a 7 do plano (workflow, CONTRIBUTING, CLA, modelos, GOVERNANCE, código de conduta, pronto quando), revisão e relatório. Falta o dono responder: contato de denúncias, se pode baixar o código de conduta e o nome na assinatura.",
+   "proximo": "Continuar a A2 numa sessão nova (modelo B), pela etapa 2."
   }
  ]
 };
