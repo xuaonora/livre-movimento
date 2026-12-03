@@ -296,6 +296,34 @@ window.ANDAMENTO = {
    "verificacao": "Resposta do dono na conversa: 'Pode ir, aprovo as 3'.",
    "pendente": "Nada desta decisão.",
    "proximo": "Etapa 1 do plano: formatação."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.03.0",
+   "subfase": "A3",
+   "tipo": "decisão",
+   "titulo": "Captação fora do git",
+   "feito": [
+    "Apareceu durante a sessão a pasta docs/captacao/ (análise do PIPE Jornada 2026) e duas mudanças nos LEIA-ME que citam essa pasta, feitas fora desta conversa.",
+    "O dono decidiu: docs/captacao/ fica fora do git (.gitignore), como originais/. As duas mudanças nos LEIA-ME ficam sem commit, para o dono ou a outra conversa cuidar."
+   ],
+   "verificacao": "Resposta do dono na conversa ('Fora do git'). Com a regra, o reuse lint volta a passar.",
+   "pendente": "O commit das duas linhas sobre a captação em docs/LEIA-ME.md e docs/metodo/organizacao.md (fora desta subfase).",
+   "proximo": "Seguir a etapa 2."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.03.0",
+   "subfase": "A3",
+   "tipo": "correção",
+   "titulo": "O reuse não estava instalado para o PowerShell nem para os ganchos",
+   "feito": [
+    "Achado da A3: o reuse 6.3.0 que a A1 instalou ficou numa pasta que só o terminal Bash do agente enxerga. Pelo PowerShell (o seu terminal e o caminho dos ganchos), 'python -m reuse' dizia que não existe.",
+    "Reinstalei o reuse 6.3.0 (a mesma ferramenta e versão aprovadas na A1) no Python da máquina, pelo PowerShell. O ruff de hoje já tinha ido para o lugar certo."
+   ],
+   "verificacao": "python -m reuse --version pelo PowerShell: 6.3.0. A verificação nova (tools/verificar.ps1) roda pelo PowerShell e passa.",
+   "pendente": "Nenhum.",
+   "proximo": "Seguir a etapa 2."
   }
  ]
 };

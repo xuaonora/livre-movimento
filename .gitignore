@@ -3,6 +3,9 @@
 originais/*
 !originais/LEIA-ME.md
 
+# Captação (pedidos de financiamento): material privado do dono, fora do git (decisão do dono em 03/12/2026, na A3).
+docs/captacao/
+
 # Coisas da máquina, que nunca entram
 __pycache__/
 *.pyc
