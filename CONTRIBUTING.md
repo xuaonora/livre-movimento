@@ -66,7 +66,7 @@ Depois de baixar o repositório, ligue os ganchos uma vez:
 pwsh tools/instalar-ganchos.ps1
 ```
 
-Eles recusam áudio, contatos reais e chaves, recusam commit sem assinatura e, por enquanto, recusam qualquer push. **Nunca** use `git commit --no-verify`: ele pula tudo isso.
+Eles recusam áudio, contatos reais e chaves, recusam commit sem assinatura e só deixam subir o `main` e as tags de versão para o repositório público. **Nunca** use `git commit --no-verify`: ele pula tudo isso.
 
 Ferramentas: git, Python 3.12 e PowerShell 7. A ferramenta de licenças entra com `pip install "reuse[charset-normalizer]"`. O app (Kotlin) e o runtime (Rust) ainda não existem.
 

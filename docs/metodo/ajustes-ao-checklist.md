@@ -8,7 +8,7 @@ Mudar este arquivo é mudar o roteiro: só com o dono, e com uma entrada no diá
 
 | Subfase | No PDF | Como fica |
 | --- | --- | --- |
-| A1 | Repositório público, branch protegida, sem push direto | O git começa **local**, em `B:\buritelo - livre movimento`. Publicar (GitHub, GitLab ou Codeberg) é decisão do dono e fica em `decisoes_abertas`. Até lá, **nunca push**. A proteção da branch vira regra: só merge `--no-ff` de branch de fase aprovada pelo dono |
+| A1 | Repositório público, branch protegida, sem push direto | O git começa **local**, em `B:\buritelo - livre movimento`. Publicado em 03/12/2026, por decisão do dono, em https://github.com/xuaonora/livre-movimento (0.02.1). Só o `main` e as tags de versão sobem; branch de fase nunca. A proteção da branch vira regra: só merge `--no-ff` de branch de fase aprovada pelo dono |
 | A1 | Estrutura de pastas | As pastas do código (`app/`, `core/`, `feature/`, `ml/`, `runtime/`, `tools/`, `data/`) entram na raiz, seguindo a [organização](organizacao.md). A pasta `originais/` (Word e PDFs do dono) entra ou não no git aberto: decisão do dono |
 | A2 | Revisão de PR por outra pessoa | Enquanto o projeto tiver só o dono, a "revisão" é a revisão do auditor-chefe mais a aprovação do dono antes do merge |
 | A3 | CI no GitHub Actions, "10 PRs seguidos" | Primeiro um `tools/verificar.ps1` **local**, que roda o mesmo pipeline, mais um gancho de commit. O critério vira "10 merges seguidos com a verificação completa, e um teste quebrado de propósito barra o merge". As Actions entram quando houver remoto |
