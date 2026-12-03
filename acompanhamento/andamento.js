@@ -336,6 +336,21 @@ window.ANDAMENTO = {
    "verificacao": "30 de 30 testes dos ganchos passam; nenhum resto do e-mail antigo nos branches e nas tags; conferir.py passa; o push passou pelo gancho novo.",
    "pendente": "A A3 estava no meio quando o histórico foi reescrito: as mudanças sem commit dela foram guardadas e devolvidas iguais. O contato público da Buritelo (código de conduta) continua 'a definir' e agora é mais urgente, porque o repositório está aberto.",
    "proximo": "Voltar à 0.03.0 · A3 · Integração contínua e qualidade (continua com o modelo B)."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.03.0",
+   "subfase": "A3",
+   "tipo": "andamento",
+   "titulo": "A3 retomada depois da 0.02.1; workflows prontos",
+   "feito": [
+    "Trouxe o main (0.02.1, projeto público) para o branch da A3. Conflito só no andamento.js, resolvido com as entradas do diário dos dois lados.",
+    "Corrigido: no gancho de merge, as variáveis GITHEAD_* vazavam para os testes do DCO e o gancho barrava o próprio merge.",
+    "Workflows, cada um por um 'PR' que passou pela verificação completa no gancho: CI com jobs separados (verificação, Python, app, emulador e Rust), conferidor de workflows, dco.yml com versão fixa, OpenSSF Scorecard e Dependabot."
+   ],
+   "verificacao": "pwsh tools/verificar.ps1: 8 partes passam e 3 ficam puladas (app, emulador e Rust ainda não existem); 52 testes Python. 4 merges seguidos com o relatório gravado em docs/fases/evidencias-0.03.0/merges/.",
+   "pendente": "README, documentos, os outros 6 merges, o teste quebrado de propósito e o relatório. As duas linhas sobre a captação nos LEIA-ME seguem sem commit, como o dono decidiu.",
+   "proximo": "PR 05: o estado do CI no README."
   }
  ]
 };

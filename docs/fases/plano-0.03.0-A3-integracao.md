@@ -68,12 +68,13 @@ Como vai ser medido, no repositório de verdade, com os ganchos ligados:
 
 ## Andamento
 
-- [x] Plano escrito (03/12/2026). Auditoria da 0.02.0 registrada no diário: nada errado. Esperando o "pode ir" do dono e as três decisões.
-- [ ] Etapa 1 · Formatação
-- [ ] Etapa 2 · `tools/verificar.ps1`
-- [ ] Etapa 3 · Gancho de merge
-- [ ] Etapa 4 · Workflows
-- [ ] Etapa 5 · README e documentos
-- [ ] Etapa 6 · Pronto quando (10 merges e teste quebrado)
+- [x] Plano escrito (03/12/2026). Auditoria da 0.02.0 registrada no diário: nada errado. O dono deu o "pode ir" e aprovou as três propostas (tarefas 1 a 3 "para a C1", ler os SHAs, instalar o ruff).
+- [x] Etapa 1 · Formatação (03/12): `.editorconfig`, `.gitattributes` com LF, `tools/qualidade/formatacao.py` (confere o índice do git) com testes, ruff 0.17.6 em `tools/qualidade/ruff.toml`. Achados: o `conferir.py` escrevia em Latin-1 no Windows (corrigido, e a evidência `verificacao.txt` da 0.02.0 regravada em UTF-8); as evidências guardam a saída como saiu, então só conferem UTF-8 e LF.
+- [x] Etapa 2 · `tools/verificar.ps1` (03/12): 11 partes, `-Partes`, `-Base`, `-Relatorio`, `-Emulador`. Testado nos três casos (evidência `verificar-tres-casos.txt`). Achados: o `reuse` da A1 só existia para o Bash do agente (reinstalado no Python da máquina); `docs/captacao/` apareceu durante a sessão e, por decisão do dono, ficou fora do git.
+- [x] Etapa 3 · Gancho de merge (03/12): o `pre-merge-commit` roda a verificação completa. Achado: as variáveis `GITHEAD_*` do merge vazavam para os testes do DCO e o gancho barrava a si mesmo (corrigido).
+- [x] Pausa (03/12): o projeto ficou público (0.02.1) e o histórico foi reescrito. O `main` entrou no branch da A3 (conflito só no `andamento.js`, resolvido com as entradas dos dois lados).
+- [x] Etapa 4 · Workflows (03/12), cada um por um PR que passou pelo gancho: 01 `ci.yml` (jobs de verificação, Python, app, emulador e Rust), 02 conferidor de workflows e `dco.yml` com SHA, 03 `scorecard.yml`, 04 `dependabot.yml`. O YAML não é lido por um leitor de YAML (não há PyYAML na máquina): o conferidor próprio olha as versões fixas, as permissões e as tabulações.
+- [ ] Etapa 5 · README e documentos (próximo: PR 05, o README).
+- [ ] Etapa 6 · Pronto quando (10 merges e teste quebrado). Merges com o gancho até agora: 4 de 10, todos passaram.
 - [ ] Revisão e relatório.
 - [ ] Aprovação do dono, merge e tag `v0.03.0`.
