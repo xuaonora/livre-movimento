@@ -66,35 +66,33 @@ Depois de baixar o repositório, ligue os ganchos uma vez:
 pwsh tools/instalar-ganchos.ps1
 ```
 
-Eles recusam áudio, contatos reais e chaves, recusam commit sem assinatura e só deixam subir o `main` e as tags de versão para o repositório público. **Nunca** use `git commit --no-verify`: ele pula tudo isso.
+Eles recusam áudio, contatos reais e chaves, recusam commit sem assinatura, **recusam o merge se a verificação falhar** e só deixam subir o `main` e as tags de versão para o repositório público. **Nunca** use `git commit --no-verify` nem `git merge --no-verify`: eles pulam tudo isso.
 
-Ferramentas: git, Python 3.12 e PowerShell 7. A ferramenta de licenças entra com `pip install "reuse[charset-normalizer]"`. O app (Kotlin) e o runtime (Rust) ainda não existem.
+Ferramentas: git, Python 3.12 e PowerShell 7. As ferramentas de licença e de Python entram com:
+
+```powershell
+python -m pip install "reuse[charset-normalizer]==6.3.0" "ruff==0.17.6"
+```
+
+O app (Kotlin) e o runtime (Rust) ainda não existem; quando existirem, a verificação passa a pedir as ferramentas deles.
 
 ## Rodar a verificação
 
-Tudo pelo terminal. Hoje são estes comandos, e todos precisam passar:
+Tudo pelo terminal, com um comando só. Ele precisa terminar com "Resultado: tudo certo":
 
 ```powershell
-python acompanhamento/conferir.py
+pwsh tools/verificar.ps1
 ```
 
-```powershell
-python -m reuse lint
-```
+Ele confere a organização da pasta, as licenças, a barreira, a assinatura dos commits do seu branch, a formatação dos textos (veja o `.editorconfig`), as versões fixas dos workflows, o Python (ruff e testes) e, quando existirem, o app (lint do Android, formatação e testes) e o runtime em Rust. O que ainda não existe aparece como "pulado", com o motivo. Opções úteis:
 
-```powershell
-python tools/ganchos/barreira.py tudo
-```
+- `-Partes python,ruff`: só algumas partes;
+- `-Emulador`: também os testes do app num emulador ligado;
+- `-Relatorio <arquivo>`: grava o resultado num arquivo.
 
-```powershell
-python -m unittest tools/ganchos/test_barreira.py tools/ganchos/test_dco.py
-```
+O mesmo script roda no GitHub em todo PR (`.github/workflows/ci.yml`), dividido em jobs, e o resultado de cada job aparece no resumo da execução. O gancho de merge roda ele sozinho: um merge com teste quebrado é recusado.
 
-```powershell
-python tools/ganchos/dco.py faixa main..HEAD
-```
-
-Quando o app e o runtime existirem, um script só (`tools/verificar.ps1`) vai rodar tudo, inclusive os testes deles.
+Para formatar o Python antes do commit: `python -m ruff --config tools/qualidade/ruff.toml format .`
 
 ## Arquivos novos
 
