@@ -28,7 +28,7 @@ window.ANDAMENTO = {
  },
  "subfases": {
   "A1": {
-   "situacao": "em andamento",
+   "situacao": "em revisão",
    "versao": "0.01.0",
    "inicio": "2026-12-03",
    "branch": "fase/0.01.0-a1",
@@ -39,7 +39,8 @@ window.ANDAMENTO = {
     3,
     4,
     5
-   ]
+   ],
+   "relatorio": "docs/fases/relatorio-0.01.0.md"
   }
  },
  "decisoes_abertas": [

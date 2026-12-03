@@ -69,6 +69,6 @@ Como vai ser medido:
 - [x] Etapa 1 · Licença (03/12). `reuse` 6.3.0 instalado pelo `pip`; precisou do extra `charset-normalizer` (sem ele a ferramenta não abre no Windows). GPL-3.0-only baixada pelo `reuse download`. O catálogo ficou sem cabeçalho no topo (só muda com o dono) e entrou no `REUSE.toml`. `reuse lint` passa.
 - [x] Etapa 2 · Pastas (03/12). Sete pastas com `LEIA-ME.md`, mapa atualizado na organização e no `LEIA-ME.md` da raiz. `conferir.py` passa.
 - [x] Etapa 3 · README (03/12). Links conferidos.
-- [ ] Etapa 4 · Barreira de commit.
-- [ ] Revisão e relatório.
+- [x] Etapa 4 · Barreira de commit (03/12). Ganchos `pre-commit` e `pre-push` em `tools/ganchos/`, `barreira.py`, `instalar-ganchos.ps1` e 15 testes, todos passando. Achados: o próprio `barreira.py` seria barrado por ter o texto do cartão de contato, então o padrão foi partido em dois; e os ganchos precisaram de fim de linha LF fixo (`.gitattributes`) para não quebrar noutra máquina.
+- [x] Revisão e relatório (03/12). `reuse lint` passa (34/34), o commit com `um.wav` foi barrado, `conferir.py` passa e não há link quebrado. Relatório em `relatorio-0.01.0.md`.
 - [ ] Aprovação do dono, merge e tag `v0.01.0`.
