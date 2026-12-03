@@ -1,0 +1,30 @@
+# Pronto quando, parte 2: um PR de teste assinado passa
+# 2026-12-03 15:18 · numa cópia temporária do repositório (fora do projeto), para o merge de teste não entrar no branch de verdade
+
+$ git clone -q -b fase/0.02.0-a2 <projeto> <pasta temporária> && pwsh tools/instalar-ganchos.ps1
+Ganchos ligados: o git agora usa tools/ganchos/ (barreira de commit, assinatura DCO e push barrado).
+$ git config core.hooksPath
+tools/ganchos
+# na cópia, fase/0.02.0-a2 = 8df8c45 (o mesmo do projeto: 8df8c45)
+
+$ git switch -c teste/dco-assinado
+$ git add data/teste-dco.txt && git commit -s -m "teste: commit assinado"
+(código de saída do commit: 0)
+$ git log -1 --format=%B
+teste: commit assinado
+
+Signed-off-by: xuaonora <norabuenojoaopedro@gmail.com>
+
+$ python tools/ganchos/dco.py faixa fase/0.02.0-a2..teste/dco-assinado   # o que o serviço de PR roda
+Certificação de origem (DCO): 1 commit(s) em fase/0.02.0-a2..teste/dco-assinado, todos assinados.
+(código de saída: 0)
+
+$ git switch fase/0.02.0-a2 && git merge --no-ff teste/dco-assinado
+(código de saída do merge: 0)
+$ git log --oneline -3
+d2a7890 teste: merge assinado
+a44a8a8 teste: commit assinado
+8df8c45 A2: instalar-ganchos funciona em pasta com acento e acusa quando falha
+
+# A cópia temporária é apagada depois; o projeto não muda.
+(fim)
