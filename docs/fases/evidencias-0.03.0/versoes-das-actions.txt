@@ -1,0 +1,14 @@
+# Versões fixas das actions do GitHub (A3, tarefa 5), lidas em 03/12/2026 com o aprovado pelo dono:
+#   git ls-remote https://github.com/<dono>/<repo>.git "refs/tags/<etiqueta>" "refs/tags/<etiqueta>^{}"
+# Quando a etiqueta é anotada, vale o commit apontado (a linha ^{}), não o objeto da etiqueta.
+# Só leitura: nada foi baixado, instalado ou enviado.
+
+actions/checkout                       v7.0.1   3d3c42e5aac5ba805825da76410c181273ba90b1
+actions/setup-java                     v6.3.0   d1374f8ac74474200d16ef8ecee22c7ae7a51880
+actions/setup-python                   v7.1.0   6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+actions/upload-artifact                v7.0.2   cf430e030ddbb5b0abf93d22962f4752f3646cd9
+gradle/actions (setup-gradle)          v6.4.1   8da46b539cd8fe6ab27ca75128919a18d757604c   (etiqueta anotada 7296c77...)
+ReactiveCircus/android-emulator-runner v2.38.0  a421e43855164a8197daf9d8d40fe71c6996bb0d   (etiqueta anotada c9c93e6...)
+ossf/scorecard-action                  v2.6.0   23f22cd43608bae7a1f1fa2603d7314dee9538a5   (etiqueta anotada 56eaeac...)
+github/codeql-action (upload-sarif)    v4.39.5  915412ff23e8b7659517e607487dbeae018f2934   (etiqueta anotada e274593...)
+dtolnay/rust-toolchain                 master   df2a88e9fe4098bad09cb42c3dec7187f15861fc   (o projeto dele não usa etiquetas de versão)
