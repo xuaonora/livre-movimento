@@ -11,9 +11,15 @@ B:\buritelo - livre movimento\
 ├── README.md            a apresentação do projeto, para quem abre o repositório
 ├── LICENSE              o texto da GPL-3.0 (só a versão 3)
 ├── LICENSE-COMERCIAL.md o aviso da licença comercial (Q-19)
+├── CONTRIBUTING.md      como contribuir: issue, PR, assinatura (DCO) e verificação (A2)
+├── CODE_OF_CONDUCT.md   o código de conduta, com o contato para denúncias (A2)
+├── GOVERNANCE.md        quem decide o quê e quem revisa o quê (A2)
+├── CLA.md               o acordo de cessão de direitos, ainda rascunho (A2, Q-19)
+├── DCO.txt              o texto oficial da certificação de origem 1.1 (A2)
 ├── REUSE.toml           a licença dos arquivos que não levam cabeçalho (padrão REUSE)
 ├── .gitignore           o que fica fora do git (originais\, menos o LEIA-ME)
 ├── LICENSES\            os textos das licenças, no padrão REUSE
+├── .github\             modelos de issue (erro, ideia, ensaio) e de PR, e o workflow do DCO (A2)
 ├── acompanhamento\      checklist em HTML, catálogo, andamento e o conferidor
 ├── app\                 o app Android, em Kotlin
 ├── core\                módulos Kotlin do núcleo
@@ -32,7 +38,7 @@ B:\buritelo - livre movimento\
     └── impressao\       os PDFs, com ABNT\ e PARA A GRAFICA\
 ```
 
-As pastas do código entraram na A1 (0.01.0), como o Checklist de execução pede, cada uma com o seu `LEIA-ME.md`. Os arquivos que faltam de todo repositório aberto (`CONTRIBUTING.md` e companhia) entram na A2.
+As pastas do código entraram na A1 (0.01.0), como o Checklist de execução pede, cada uma com o seu `LEIA-ME.md`. Os arquivos de todo repositório aberto (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, `CLA.md`, `DCO.txt` e a pasta `.github\`) entraram na A2 (0.02.0). A `.github\` começa com ponto e não leva `LEIA-ME.md`: o GitHub e o Codeberg leem os modelos dali.
 
 ## As regras
 

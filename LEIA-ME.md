@@ -11,6 +11,9 @@ Assistente de voz que roda inteira no celular Android, de código aberto, para q
 | [docs/](docs/LEIA-ME.md) | O método, as decisões do dono e os planos e relatórios de cada versão |
 | [originais/](originais/LEIA-ME.md) | Os documentos do dono (Word e PDFs). Só leitura |
 | [README.md](README.md) | A apresentação do projeto, para quem abre o repositório |
+| [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [GOVERNANCE.md](GOVERNANCE.md) | Como contribuir, como se comportar e quem decide o quê |
+| [CLA.md](CLA.md) e [DCO.txt](DCO.txt) | O acordo de cessão de direitos (rascunho) e a certificação de origem que todo commit assina |
+| [.github/](.github/PULL_REQUEST_TEMPLATE.md) | Os modelos de issue e de PR e o workflow do DCO |
 | [LICENSE](LICENSE) e [LICENSE-COMERCIAL.md](LICENSE-COMERCIAL.md) | A licença dupla: GPL-3.0 para todos e comercial para quem comercializa (Q-19) |
 | [app/](app/LEIA-ME.md), [core/](core/LEIA-ME.md), [feature/](feature/LEIA-ME.md) | O app Android, em Kotlin: o app, o núcleo e cada função |
 | [ml/](ml/LEIA-ME.md) | O treino dos modelos M1 a M8, em Python |
