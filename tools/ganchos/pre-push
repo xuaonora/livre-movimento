@@ -1,0 +1,5 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Buritelo
+# SPDX-License-Identifier: GPL-3.0-only
+# Gancho do git do Livre Movimento: chama a barreira (tools/ganchos/barreira.py).
+exec python "$(git rev-parse --show-toplevel)/tools/ganchos/barreira.py" pre-push
