@@ -48,7 +48,7 @@ O projeto inteiro é feito por linha de comando, no Claude Code. Nenhum passo po
 - **Build e testes:** `gradlew` (app), `cargo` (Rust), `python` (treino e ferramentas). Android Studio é opcional, nunca obrigatório.
 - **Emulador e aparelho:** `emulator`, `avdmanager`, `sdkmanager`, `adb`. O SDK está em `B:\Android\Sdk` (`ANDROID_HOME`). Hoje só há a imagem `android-36` com Play Store; a versão mínima do app é o **Android 10** (ajuste de 01/12).
 - **Tudo que se repete vira script** em `tools/`, em PowerShell 7 (`pwsh`) ou Python, com um `LEIA-ME.md` dizendo como usar.
-- **O que existe nesta máquina (03/12/2026):** git 2.56, Python 3.12 (com `reuse` 6.3.0, instalado pelo `pip` com o extra `charset-normalizer`; rode como `python -m reuse`), Node 26, PowerShell 7.7, emulador 37.3 e adb. Os ganchos do git já estão ligados nesta cópia; numa cópia nova, rode `pwsh tools/instalar-ganchos.ps1`. Há um **JDK 21** (Eclipse Adoptium, em `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot`), mas o `java` do caminho ainda é o Java 8: quem for usar o Gradle aponta o `JAVA_HOME` para o JDK 21 (visto na A2). Falta o `gradle` (vem pelo wrapper). Há um Rust já instalado em `%LOCALAPPDATA%\PlexaValidades\dev`, que é do Buritelo: **não mexa nele**; a B1 decide se o projeto usa uma instalação própria.
+- **O que existe nesta máquina (03/12/2026):** git 2.56, Python 3.12 (com `reuse` 6.3.0 e `ruff` 0.17.6, instalados pelo `pip` no Python da máquina; rode como `python -m reuse` e `python -m ruff`. Na A3 se viu que o `reuse` da A1 só existia para o Bash do agente: confira pelo PowerShell), Node 26, PowerShell 7.7, emulador 37.3 e adb. Os ganchos do git já estão ligados nesta cópia; numa cópia nova, rode `pwsh tools/instalar-ganchos.ps1`. Há um **JDK 21** (Eclipse Adoptium, em `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot`), mas o `java` do caminho ainda é o Java 8: quem for usar o Gradle aponta o `JAVA_HOME` para o JDK 21 (visto na A2). Falta o `gradle` (vem pelo wrapper). Há um Rust já instalado em `%LOCALAPPDATA%\PlexaValidades\dev`, que é do Buritelo: **não mexa nele**; a B1 decide se o projeto usa uma instalação própria.
 
 ## 5. Versões
 
@@ -108,33 +108,20 @@ Regras do `andamento.js`:
 
 ## 9. Como verificar
 
-Até a A3 criar `tools/verificar.ps1`, a verificação é:
+Desde a A3 (0.03.0), a verificação é um comando só:
 
 ```powershell
-python acompanhamento/conferir.py
+pwsh tools/verificar.ps1
 ```
 
-```powershell
-python -m reuse lint
-```
+Ele precisa terminar com "Resultado: tudo certo". Confere, nesta ordem: a organização e o acompanhamento (`conferir.py`), as licenças (`reuse lint`), a barreira em modo `tudo` (nenhum áudio, contato real ou chave no git), a assinatura DCO dos commits do branch (`main..HEAD`), a formatação dos textos (`tools/qualidade/formatacao.py`, as regras do `.editorconfig`), as versões fixas dos workflows (`tools/qualidade/workflows.py`), o Python (ruff e todos os `test_*.py`) e, quando existirem, o app (`gradlew check`; com `-Emulador`, também `connectedCheck`) e o runtime em Rust (`cargo fmt`, `clippy` e `test`). O que ainda não existe aparece como "pulado", com o motivo; se o projeto existir e a ferramenta faltar, é falha. Opções: `-Partes`, `-Emulador`, `-Relatorio <arquivo>` e `-Base`.
 
-```powershell
-python tools/ganchos/barreira.py tudo
-```
+- **O gancho de merge roda a verificação sozinho** e recusa o merge se algo falhar. Por isso cada etapa entra no branch da fase como um "PR": um branch `pr/<id>-<tema>` com `git merge --no-ff`. Para guardar o relatório de um merge: `$env:LM_RELATORIO = 'docs/fases/evidencias-<versão>/merges/NN.md'` antes do `git merge`.
+- **O CI do GitHub** (`.github/workflows/ci.yml`) roda o mesmo script em jobs separados a cada PR e a cada push no `main`; o Scorecard roda toda semana. As insígnias ficam no README.
+- **Formatar o Python:** rode `python -m ruff --config tools/qualidade/ruff.toml format .` antes do commit.
+- O último commit sem assinatura DCO é o fechamento da 0.01.0; o histórico de antes não conta (a faixa é sempre a do branch). Nunca use `git commit --no-verify` nem `git merge --no-verify`: eles pulam a barreira, a assinatura e a verificação.
 
-```powershell
-python -m unittest tools/ganchos/test_barreira.py tools/ganchos/test_dco.py
-```
-
-```powershell
-python tools/ganchos/dco.py faixa main..HEAD
-```
-
-Vieram com a A1: licença em todos os arquivos, nenhum áudio, contato real ou chave no git e os testes da barreira. Vieram com a A2: os testes do DCO e a conferência de que todo commit do branch da fase está assinado (o último commit sem assinatura é o `8abc50f`, fechamento da 0.01.0; o histórico não se reescreve). Nunca use `git commit --no-verify`: ele pula a barreira e a assinatura.
-
-O `conferir.py` também confere a organização: acusa arquivo solto na raiz e pasta de topo sem `LEIA-ME.md`.
-
-Depois da A3, é o script dela (formatação, lint, testes do app, do Rust e do Python, a checagem que barra áudio e contatos), mais o `conferir.py`. O resultado de cada verificação vai no relatório.
+O resultado de cada verificação vai no relatório.
 
 Commits em português, **sempre assinados com `git commit -s`** (DCO, desde a A2: sem a linha `Signed-off-by` o gancho recusa o commit), terminando com `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. O autor e a assinatura são `João Pedro Nora Bueno` (configurado só neste repositório). Merge no `main` sempre com `--no-ff`: o avanço rápido não passa pelo gancho que confere as assinaturas. Use `git add <arquivos>`; evite `-A`.
 
@@ -147,7 +134,9 @@ Commits em português, **sempre assinados com `git commit -s`** (DCO, desde a A2
 | `README.md`, `LICENSE`, `LICENSE-COMERCIAL.md`, `REUSE.toml`, `LICENSES/` | Apresentação do projeto e a licença dupla, no padrão REUSE (A1) |
 | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, `CLA.md`, `DCO.txt`, `.github/` | Regras de contribuição, código de conduta (contato a definir), governança, cessão de direitos (rascunho), certificação de origem e os modelos de issue e PR (A2) |
 | `app/`, `core/`, `feature/`, `ml/`, `runtime/`, `data/` | As pastas do código (ainda vazias, cada uma com `LEIA-ME.md` dizendo o que vai ali) |
-| `tools/` | Scripts; em `tools/ganchos/`, a barreira de commit, a assinatura DCO e o push barrado ([LEIA-ME](tools/LEIA-ME.md)) |
+| `tools/` | Scripts: a verificação completa (`verificar.ps1`); em `tools/ganchos/`, a barreira de commit, a assinatura DCO, o push só do `main` e das tags e o gancho de merge; em `tools/qualidade/`, os conferidores de formatação e de workflows e a configuração do ruff ([LEIA-ME](tools/LEIA-ME.md)) |
+| `.editorconfig`, `.gitattributes` | A formatação de todos os arquivos e o fim de linha LF (A3) |
+| `.github/workflows/` | CI (`ci.yml`), DCO (`dco.yml`) e OpenSSF Scorecard (`scorecard.yml`); o `.github/dependabot.yml` pede as atualizações (A3) |
 | `acompanhamento/` | Checklist em HTML, catálogo, andamento e o conferidor |
 | `docs/metodo/` | [Prompt padrão](docs/metodo/prompt-padrao-sessao.md), [próxima sessão](docs/metodo/proxima-sessao.md), [modelo de plano](docs/metodo/modelo-plano.md), [modelo de relatório](docs/metodo/modelo-relatorio.md), os [ajustes do checklist](docs/metodo/ajustes-ao-checklist.md) e a [organização da pasta](docs/metodo/organizacao.md) |
 | `docs/fases/` | Planos, relatórios e evidências de cada versão (nasce na 0.01.0) |
