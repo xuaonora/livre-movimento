@@ -8,7 +8,20 @@ Pedido do dono (03/12/2026): **organização máxima, sempre.** Tudo do projeto 
 B:\buritelo - livre movimento\
 ├── CLAUDE.md            guia do agente (lido em toda sessão)
 ├── LEIA-ME.md           mapa da pasta, para quem chega
+├── README.md            a apresentação do projeto, para quem abre o repositório
+├── LICENSE              o texto da GPL-3.0 (só a versão 3)
+├── LICENSE-COMERCIAL.md o aviso da licença comercial (Q-19)
+├── REUSE.toml           a licença dos arquivos que não levam cabeçalho (padrão REUSE)
+├── .gitignore           o que fica fora do git (originais\, menos o LEIA-ME)
+├── LICENSES\            os textos das licenças, no padrão REUSE
 ├── acompanhamento\      checklist em HTML, catálogo, andamento e o conferidor
+├── app\                 o app Android, em Kotlin
+├── core\                módulos Kotlin do núcleo
+├── feature\             módulos Kotlin de cada função (WhatsApp, SMS, telefone…)
+├── ml\                  treino dos modelos M1 a M8, em Python
+├── runtime\             execução dos modelos no celular, em Rust
+├── tools\               scripts (pwsh e Python) e os ganchos do git
+├── data\                só manifestos e dados fictícios, nunca áudio
 ├── docs\
 │   ├── metodo\          como trabalhamos: prompt padrão, modelos, ajustes, esta organização
 │   ├── projeto\         o que o dono decidiu (decisões Q-01 a Q-37) e, mais tarde, os ADRs
@@ -19,7 +32,7 @@ B:\buritelo - livre movimento\
     └── impressao\       os PDFs, com ABNT\ e PARA A GRAFICA\
 ```
 
-A partir da A1 entram na raiz as pastas do código, como o Checklist de execução pede: `app\`, `core\`, `feature\`, `ml\` (treino), `runtime\` (execução no celular), `tools\` e `data\` (só manifestos e dados fictícios, nunca áudio). E os arquivos que todo repositório aberto tem: `README.md`, `LICENSE`, `CONTRIBUTING.md` e companhia.
+As pastas do código entraram na A1 (0.01.0), como o Checklist de execução pede, cada uma com o seu `LEIA-ME.md`. Os arquivos que faltam de todo repositório aberto (`CONTRIBUTING.md` e companhia) entram na A2.
 
 ## As regras
 

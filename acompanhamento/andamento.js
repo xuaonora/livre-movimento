@@ -34,7 +34,8 @@ window.ANDAMENTO = {
    "branch": "fase/0.01.0-a1",
    "plano": "docs/fases/plano-0.01.0-A1-repositorio.md",
    "tarefas": [
-    2
+    2,
+    3
    ]
   }
  },
