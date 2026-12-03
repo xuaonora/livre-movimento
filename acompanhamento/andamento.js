@@ -62,12 +62,17 @@ window.ANDAMENTO = {
    "tag": "v0.02.0"
   },
   "A3": {
-   "situacao": "em andamento",
+   "situacao": "em revisão",
    "versao": "0.03.0",
    "inicio": "2026-12-03",
    "branch": "fase/0.03.0-a3",
    "plano": "docs/fases/plano-0.03.0-A3-integracao.md",
-   "tarefas": []
+   "tarefas": [
+    4,
+    5,
+    6
+   ],
+   "relatorio": "docs/fases/relatorio-0.03.0.md"
   }
  },
  "decisoes_abertas": [
@@ -351,6 +356,21 @@ window.ANDAMENTO = {
    "verificacao": "pwsh tools/verificar.ps1: 8 partes passam e 3 ficam puladas (app, emulador e Rust ainda não existem); 52 testes Python. 4 merges seguidos com o relatório gravado em docs/fases/evidencias-0.03.0/merges/.",
    "pendente": "README, documentos, os outros 6 merges, o teste quebrado de propósito e o relatório. As duas linhas sobre a captação nos LEIA-ME seguem sem commit, como o dono decidiu.",
    "proximo": "PR 05: o estado do CI no README."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.03.0",
+   "subfase": "A3",
+   "tipo": "andamento",
+   "titulo": "A3 entregue para revisão do dono",
+   "feito": [
+    "Verificação completa num comando (tools/verificar.ps1), com 11 partes; app, emulador e Rust se ligam sozinhos quando existirem.",
+    "O gancho de merge roda a verificação e recusa o merge se algo falhar.",
+    "Formatação (.editorconfig, LF, conferidor próprio, ruff), workflows do CI, do Scorecard e do Dependabot com versões fixas, conferidor de workflows, README com as insígnias e os documentos atualizados."
+   ],
+   "verificacao": "Pronto quando medido: 10 merges seguidos (PR 01 a 10) passaram pela verificação completa no gancho, com o relatório de cada um; um teste quebrado de propósito teve o merge recusado (código 1) e o branch da fase não mudou. verificar.ps1: 8 partes passam, 3 puladas; 52 testes; 20 commits assinados; conferir.py passa; nenhum link quebrado. Evidências em docs/fases/evidencias-0.03.0/.",
+   "pendente": "Tarefas 1 a 3 só se medem na C1 (ainda não há app). O CI e o Scorecard só rodam no GitHub depois do push do main, que espera o dono. Os alertas do Dependabot e a proteção do main são configurações do GitHub, com o dono.",
+   "proximo": "Aprovação do dono para o merge, a tag v0.03.0 e o push."
   }
  ]
 };

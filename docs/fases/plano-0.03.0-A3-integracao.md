@@ -74,7 +74,7 @@ Como vai ser medido, no repositório de verdade, com os ganchos ligados:
 - [x] Etapa 3 · Gancho de merge (03/12): o `pre-merge-commit` roda a verificação completa. Achado: as variáveis `GITHEAD_*` do merge vazavam para os testes do DCO e o gancho barrava a si mesmo (corrigido).
 - [x] Pausa (03/12): o projeto ficou público (0.02.1) e o histórico foi reescrito. O `main` entrou no branch da A3 (conflito só no `andamento.js`, resolvido com as entradas dos dois lados).
 - [x] Etapa 4 · Workflows (03/12), cada um por um PR que passou pelo gancho: 01 `ci.yml` (jobs de verificação, Python, app, emulador e Rust), 02 conferidor de workflows e `dco.yml` com SHA, 03 `scorecard.yml`, 04 `dependabot.yml`. O YAML não é lido por um leitor de YAML (não há PyYAML na máquina): o conferidor próprio olha as versões fixas, as permissões e as tabulações.
-- [ ] Etapa 5 · README e documentos (próximo: PR 05, o README).
-- [ ] Etapa 6 · Pronto quando (10 merges e teste quebrado). Merges com o gancho até agora: 4 de 10, todos passaram.
-- [ ] Revisão e relatório.
+- [x] Etapa 5 · README e documentos (03/12): PR 05 README (insígnias e tabela), 06 CONTRIBUTING, 07 tools/LEIA-ME, 08 mapa da organização (a linha da captação do dono foi posta de lado com `git stash` e devolvida igual), 09 CLAUDE.md, seção 9.
+- [x] Etapa 6 · Pronto quando (03/12): 10 merges seguidos (PR 01 a 10) passaram pela verificação completa no gancho, cada um com o relatório em `evidencias-0.03.0/merges/`. O branch `teste/teste-quebrado` (1 + 1 == 3) teve o merge recusado com código 1 e o branch da fase não mudou (`teste-quebrado-barrado.txt`).
+- [x] Revisão e relatório (03/12): verificação completa passa (8 partes, 3 puladas), 20 commits assinados, conferir.py, links. Relatório em `relatorio-0.03.0.md`. A3 em revisão.
 - [ ] Aprovação do dono, merge e tag `v0.03.0`.
