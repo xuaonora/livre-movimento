@@ -129,7 +129,9 @@ def faixa(intervalo):
 
 
 def main():
-    modo = sys.argv[1] if len(sys.argv) > 1 else ""
+    for fluxo in (sys.stdout, sys.stderr):
+        fluxo.reconfigure(encoding="utf-8", errors="replace")
+    modo =sys.argv[1] if len(sys.argv) > 1 else ""
     if modo == "commit-msg" and len(sys.argv) == 3:
         return gancho_commit_msg(sys.argv[2])
     if modo == "pre-merge-commit":
