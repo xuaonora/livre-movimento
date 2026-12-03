@@ -17,6 +17,7 @@ Commits de merge não são conferidos: quem assina é cada commit de verdade. Os
 (até o 8abc50f, fechamento da 0.01.0) não têm assinatura e não se reescreve o histórico; por isso confira
 a faixa de um branch (main..HEAD), não desde o começo.
 """
+
 import os
 import pathlib
 import re
@@ -102,7 +103,7 @@ def conferir_faixa(faixa):
 def topos_do_merge():
     """Os commits que estão entrando no merge. O git avisa pelas variáveis GITHEAD_<sha> enquanto o gancho
     pre-merge-commit roda; o MERGE_HEAD só existe quando o merge para no meio (conflito)."""
-    topos = [nome[len("GITHEAD_"):] for nome in os.environ if nome.upper().startswith("GITHEAD_")]
+    topos = [nome[len("GITHEAD_") :] for nome in os.environ if nome.upper().startswith("GITHEAD_")]
     if not topos:
         merge_head = pathlib.Path(git("rev-parse", "--git-dir").strip()) / "MERGE_HEAD"
         if merge_head.exists():
@@ -131,7 +132,7 @@ def faixa(intervalo):
 def main():
     for fluxo in (sys.stdout, sys.stderr):
         fluxo.reconfigure(encoding="utf-8", errors="replace")
-    modo =sys.argv[1] if len(sys.argv) > 1 else ""
+    modo = sys.argv[1] if len(sys.argv) > 1 else ""
     if modo == "commit-msg" and len(sys.argv) == 3:
         return gancho_commit_msg(sys.argv[2])
     if modo == "pre-merge-commit":

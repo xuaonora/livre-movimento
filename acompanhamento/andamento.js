@@ -60,6 +60,19 @@ window.ANDAMENTO = {
    "relatorio": "docs/fases/relatorio-0.02.0.md",
    "fim": "2026-12-03",
    "tag": "v0.02.0"
+  },
+  "A3": {
+   "situacao": "em revisão",
+   "versao": "0.03.0",
+   "inicio": "2026-12-03",
+   "branch": "fase/0.03.0-a3",
+   "plano": "docs/fases/plano-0.03.0-A3-integracao.md",
+   "tarefas": [
+    4,
+    5,
+    6
+   ],
+   "relatorio": "docs/fases/relatorio-0.03.0.md"
   }
  },
  "decisoes_abertas": [
@@ -254,6 +267,66 @@ window.ANDAMENTO = {
   },
   {
    "data": "2026-12-03",
+   "versao": "0.03.0",
+   "subfase": "A3",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.02.0 (regras de contribuição)",
+   "feito": [
+    "O main está limpo, com o merge da A2, o fechamento e as tags v0.01.0 e v0.02.0.",
+    "Rodei a verificação do CLAUDE.md, seção 9: conferir.py passa; reuse lint passa com 57 de 57 arquivos (o relatório dizia 55; os 2 a mais vieram no fechamento e têm licença); a barreira em modo 'tudo' está limpa; 25 de 25 testes passam; os 18 commits de 8abc50f até o main estão assinados.",
+    "Conferi o que o diário diz: CONTRIBUTING, CODE_OF_CONDUCT, GOVERNANCE, CLA, DCO.txt, os modelos em .github/, o workflow do DCO, o dco.py e os ganchos commit-msg e pre-merge-commit existem; os ganchos estão ligados (core.hooksPath = tools/ganchos).",
+    "O 'pronto quando' da A2 foi medido de verdade: as evidências mostram o commit sem assinatura recusado, o conferidor com código 1 e o merge recusado, e o caso assinado passando."
+   ],
+   "verificacao": "python acompanhamento/conferir.py, python -m reuse lint, python tools/ganchos/barreira.py tudo, python -m unittest dos dois testes, python tools/ganchos/dco.py faixa 8abc50f..main, git status, git tag e leitura das evidências da 0.02.0.",
+   "pendente": "Nenhum problema. Observações para a A3: ainda não há projeto Gradle nem Rust (nascem na B1 e na C1), então a parte do app e do runtime só pode ficar preparada; o workflow do DCO usa actions/checkout@v4 sem versão fixa pelo código; o git guarda tudo com LF, mas a cópia de trabalho está em CRLF (core.autocrlf = true).",
+   "proximo": "Escrever o plano da A3 e esperar o 'pode ir' do dono."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.03.0",
+   "subfase": "A3",
+   "tipo": "decisão",
+   "titulo": "Pode ir na A3, com as três propostas",
+   "feito": [
+    "O dono deu o 'pode ir' no plano da A3.",
+    "Tarefas 1 a 3 (Gradle, lint do Android, emulador): a A3 entrega pronta a parte que dá para medir sem app e anota o resto 'para a C1'. O catálogo não muda.",
+    "Pode ler na internet o código (SHA) das versões das actions do CI, só leitura pelo git ls-remote.",
+    "Pode instalar o ruff pelo pip (lint e formatação de Python). Instalado: ruff 0.17.6."
+   ],
+   "verificacao": "Resposta do dono na conversa: 'Pode ir, aprovo as 3'.",
+   "pendente": "Nada desta decisão.",
+   "proximo": "Etapa 1 do plano: formatação."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.03.0",
+   "subfase": "A3",
+   "tipo": "decisão",
+   "titulo": "Captação fora do git",
+   "feito": [
+    "Apareceu durante a sessão a pasta docs/captacao/ (análise do PIPE Jornada 2026) e duas mudanças nos LEIA-ME que citam essa pasta, feitas fora desta conversa.",
+    "O dono decidiu: docs/captacao/ fica fora do git (.gitignore), como originais/. As duas mudanças nos LEIA-ME ficam sem commit, para o dono ou a outra conversa cuidar."
+   ],
+   "verificacao": "Resposta do dono na conversa ('Fora do git'). Com a regra, o reuse lint volta a passar.",
+   "pendente": "O commit das duas linhas sobre a captação em docs/LEIA-ME.md e docs/metodo/organizacao.md (fora desta subfase).",
+   "proximo": "Seguir a etapa 2."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.03.0",
+   "subfase": "A3",
+   "tipo": "correção",
+   "titulo": "O reuse não estava instalado para o PowerShell nem para os ganchos",
+   "feito": [
+    "Achado da A3: o reuse 6.3.0 que a A1 instalou ficou numa pasta que só o terminal Bash do agente enxerga. Pelo PowerShell (o seu terminal e o caminho dos ganchos), 'python -m reuse' dizia que não existe.",
+    "Reinstalei o reuse 6.3.0 (a mesma ferramenta e versão aprovadas na A1) no Python da máquina, pelo PowerShell. O ruff de hoje já tinha ido para o lugar certo."
+   ],
+   "verificacao": "python -m reuse --version pelo PowerShell: 6.3.0. A verificação nova (tools/verificar.ps1) roda pelo PowerShell e passa.",
+   "pendente": "Nenhum.",
+   "proximo": "Seguir a etapa 2."
+  },
+  {
+   "data": "2026-12-03",
    "versao": "0.02.1",
    "subfase": "—",
    "tipo": "decisão",
@@ -268,6 +341,36 @@ window.ANDAMENTO = {
    "verificacao": "30 de 30 testes dos ganchos passam; nenhum resto do e-mail antigo nos branches e nas tags; conferir.py passa; o push passou pelo gancho novo.",
    "pendente": "A A3 estava no meio quando o histórico foi reescrito: as mudanças sem commit dela foram guardadas e devolvidas iguais. O contato público da Buritelo (código de conduta) continua 'a definir' e agora é mais urgente, porque o repositório está aberto.",
    "proximo": "Voltar à 0.03.0 · A3 · Integração contínua e qualidade (continua com o modelo B)."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.03.0",
+   "subfase": "A3",
+   "tipo": "andamento",
+   "titulo": "A3 retomada depois da 0.02.1; workflows prontos",
+   "feito": [
+    "Trouxe o main (0.02.1, projeto público) para o branch da A3. Conflito só no andamento.js, resolvido com as entradas do diário dos dois lados.",
+    "Corrigido: no gancho de merge, as variáveis GITHEAD_* vazavam para os testes do DCO e o gancho barrava o próprio merge.",
+    "Workflows, cada um por um 'PR' que passou pela verificação completa no gancho: CI com jobs separados (verificação, Python, app, emulador e Rust), conferidor de workflows, dco.yml com versão fixa, OpenSSF Scorecard e Dependabot."
+   ],
+   "verificacao": "pwsh tools/verificar.ps1: 8 partes passam e 3 ficam puladas (app, emulador e Rust ainda não existem); 52 testes Python. 4 merges seguidos com o relatório gravado em docs/fases/evidencias-0.03.0/merges/.",
+   "pendente": "README, documentos, os outros 6 merges, o teste quebrado de propósito e o relatório. As duas linhas sobre a captação nos LEIA-ME seguem sem commit, como o dono decidiu.",
+   "proximo": "PR 05: o estado do CI no README."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.03.0",
+   "subfase": "A3",
+   "tipo": "andamento",
+   "titulo": "A3 entregue para revisão do dono",
+   "feito": [
+    "Verificação completa num comando (tools/verificar.ps1), com 11 partes; app, emulador e Rust se ligam sozinhos quando existirem.",
+    "O gancho de merge roda a verificação e recusa o merge se algo falhar.",
+    "Formatação (.editorconfig, LF, conferidor próprio, ruff), workflows do CI, do Scorecard e do Dependabot com versões fixas, conferidor de workflows, README com as insígnias e os documentos atualizados."
+   ],
+   "verificacao": "Pronto quando medido: 10 merges seguidos (PR 01 a 10) passaram pela verificação completa no gancho, com o relatório de cada um; um teste quebrado de propósito teve o merge recusado (código 1) e o branch da fase não mudou. verificar.ps1: 8 partes passam, 3 puladas; 52 testes; 20 commits assinados; conferir.py passa; nenhum link quebrado. Evidências em docs/fases/evidencias-0.03.0/.",
+   "pendente": "Tarefas 1 a 3 só se medem na C1 (ainda não há app). O CI e o Scorecard só rodam no GitHub depois do push do main, que espera o dono. Os alertas do Dependabot e a proteção do main são configurações do GitHub, com o dono.",
+   "proximo": "Aprovação do dono para o merge, a tag v0.03.0 e o push."
   }
  ]
 };

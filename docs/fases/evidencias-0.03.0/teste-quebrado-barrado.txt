@@ -1,0 +1,52 @@
+# Pronto quando, parte 2: um teste quebrado de propósito barra o merge
+# 2026-12-03 17:59 · repositório de verdade · ganchos: core.hooksPath = tools/ganchos
+# O 'PR' é o branch teste/teste-quebrado, com tools/qualidade/test_quebrado_de_proposito.py (1 + 1 == 3), querendo entrar em fase/0.03.0-a3.
+
+$ git rev-parse HEAD    # fase/0.03.0-a3 antes
+91d928f009df96fc65761881cddf779869013c77
+
+$ git merge --no-ff teste/teste-quebrado -m "teste: merge com teste quebrado"
+Verificação do Livre Movimento · 2026-12-03 17:59:17 · branch fase/0.03.0-a3 (91d928f) · merge de teste/teste-quebrado (dc5fb03)
+
+[ok]    Organização e acompanhamento (0.1 s)
+[ok]    Licenças (REUSE) (1.5 s)
+[ok]    Barreira (áudio, contatos, chaves) (0.1 s)
+[ok]    Assinatura de origem (DCO) (0.1 s)
+[ok]    Formatação dos textos (0.1 s)
+[ok]    Workflows do GitHub (versões fixas) (0 s)
+[ok]    Python: lint e formatação (ruff) (0.1 s)
+[FALHOU] Python: testes (22.4 s): python saiu com o código 1; 53 testes em 5 arquivos
+         $ python -m unittest tools/ganchos/test_barreira.py tools/ganchos/test_dco.py tools/qualidade/test_formatacao.py tools/qualidade/test_quebrado_de_proposito.py tools/qualidade/test_workflows.py
+         Workflows: 3 workflow(s) conferido(s), toda action fixa pelo código (SHA).
+         ...........................................F.........
+         ======================================================================
+         FAIL: test_quebrado (tools.qualidade.test_quebrado_de_proposito.QuebradoDePropósito.test_quebrado)
+         ----------------------------------------------------------------------
+         Traceback (most recent call last):
+           File "B:\buritelo - livre movimento\tools\qualidade\test_quebrado_de_proposito.py", line 10, in test_quebrado
+             self.assertEqual(1 + 1, 3)
+         AssertionError: 2 != 3
+         
+         ----------------------------------------------------------------------
+         Ran 53 tests in 22.215s
+         
+         FAILED (failures=1)
+[pulado] App: lint, formatação e testes (Gradle) (0 s): ainda não há projeto Gradle do app (nasce na C1)
+[pulado] App: testes no emulador (0 s): só com -Emulador (precisa de um emulador ligado)
+[pulado] Runtime: formatação, lint e testes (Rust) (0 s): ainda não há projeto Rust (o runtime nasce depois da B1)
+
+Resultado: FALHOU em 1 parte(s): Python: testes. (7 passaram, 3 puladas, 24.6 s)
+Not committing merge; use 'git commit' to complete the merge.
+(código de saída do merge: 1)
+
+$ git merge --abort   # desfaz o merge que ficou pela metade
+
+$ git rev-parse HEAD    # fase/0.03.0-a3 depois
+91d928f009df96fc65761881cddf779869013c77
+(igual ao de antes: o branch da fase não mudou)
+
+$ git ls-files tools/qualidade/test_quebrado_de_proposito.py   # o teste quebrado não está no branch da fase
+(nada)
+
+$ git branch -D teste/teste-quebrado
+Deleted branch teste/teste-quebrado (was dc5fb03).

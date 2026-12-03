@@ -1,5 +1,12 @@
 #!/bin/sh
 # SPDX-FileCopyrightText: 2026 Buritelo
 # SPDX-License-Identifier: GPL-3.0-only
-# Gancho do git do Livre Movimento: chama o conferidor do DCO (tools/ganchos/dco.py).
-exec python "$(git rev-parse --show-toplevel)/tools/ganchos/dco.py" pre-merge-commit
+# Gancho do git do Livre Movimento, antes de gravar um merge:
+# roda a verificação completa (tools/verificar.ps1, A3), que inclui a assinatura DCO (A2).
+# Se alguma parte falhar, o merge é recusado. Precisa do PowerShell 7 (pwsh).
+# Numa cópia que só tem os ganchos (os testes do DCO), confere só a assinatura.
+raiz="$(git rev-parse --show-toplevel)"
+if [ -f "$raiz/tools/verificar.ps1" ]; then
+    exec pwsh -NoProfile -File "$raiz/tools/verificar.ps1" -Gancho
+fi
+exec python "$raiz/tools/ganchos/dco.py" pre-merge-commit

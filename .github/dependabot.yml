@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Buritelo
+# SPDX-License-Identifier: GPL-3.0-only
+# Dependabot (A3, tarefa 5): abre um PR quando sai versão nova (ou correção de falha de segurança)
+# de algo que o projeto usa. Hoje só há as actions do CI. Os alertas de dependência vulnerável em si
+# são ligados nas configurações do repositório no GitHub (Settings > Code security), pelo dono.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "deps(actions)"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Ligar quando os projetos existirem (sem os arquivos, o Dependabot dá erro a cada rodada):
+  # - package-ecosystem: gradle   # app (C1)
+  #   directory: /
+  #   schedule:
+  #     interval: weekly
+  # - package-ecosystem: cargo    # runtime em Rust (depois da B1)
+  #   directory: /runtime
+  #   schedule:
+  #     interval: weekly

@@ -13,6 +13,7 @@ Uso (os ganchos chamam sozinhos; veja tools/LEIA-ME.md):
     python tools/ganchos/barreira.py tudo         confere todos os arquivos que já estão no git
 Sai com código 1 se achar problema.
 """
+
 import pathlib
 import re
 import subprocess
@@ -20,8 +21,28 @@ import sys
 
 # --- Áudio: voz é dado biométrico sensível (LGPD). Nunca entra no git. ---
 EXT_AUDIO = {
-    ".wav", ".wave", ".mp3", ".m4a", ".aac", ".ogg", ".oga", ".opus", ".flac", ".amr", ".awb",
-    ".3gp", ".3ga", ".wma", ".aif", ".aiff", ".aifc", ".caf", ".mka", ".spx", ".pcm", ".webm",
+    ".wav",
+    ".wave",
+    ".mp3",
+    ".m4a",
+    ".aac",
+    ".ogg",
+    ".oga",
+    ".opus",
+    ".flac",
+    ".amr",
+    ".awb",
+    ".3gp",
+    ".3ga",
+    ".wma",
+    ".aif",
+    ".aiff",
+    ".aifc",
+    ".caf",
+    ".mka",
+    ".spx",
+    ".pcm",
+    ".webm",
 }
 # Começo de arquivo de áudio, para pegar áudio com o nome trocado.
 ASSINATURAS_AUDIO = [
@@ -66,10 +87,7 @@ def problemas_do_push(url, linhas):
     """Confere um push. url: o endereço do remoto. linhas: o que o git manda na entrada do gancho
     ("<ref local> <sha local> <ref remota> <sha remoto>"). Devolve a lista de problemas."""
     if not REMOTO_APROVADO.search(url or ""):
-        return [
-            f"o remoto {url or '(sem endereço)'} não é o repositório público aprovado "
-            "(github.com/xuaonora/livre-movimento)"
-        ]
+        return [f"o remoto {url or '(sem endereço)'} não é o repositório público aprovado (github.com/xuaonora/livre-movimento)"]
     problemas = []
     for linha in linhas:
         partes = linha.split()
@@ -97,7 +115,7 @@ def problemas_do_arquivo(caminho, conteudo):
         motivos.append("é um arquivo de áudio")
     else:
         for pos, marca, pos2, marca2 in ASSINATURAS_AUDIO:
-            if conteudo[pos:pos + len(marca)] == marca and (pos2 is None or conteudo[pos2:pos2 + len(marca2)] == marca2):
+            if conteudo[pos : pos + len(marca)] == marca and (pos2 is None or conteudo[pos2 : pos2 + len(marca2)] == marca2):
                 motivos.append("é um arquivo de áudio (com outro nome)")
                 break
 
@@ -138,8 +156,11 @@ def conferir_indice():
         if motivos:
             achados.append((caminho, motivos))
     if achados:
-        relatar(achados, "Tire do índice com: git restore --staged <arquivo>  (e guarde o arquivo fora do projeto).\n"
-                         "Número de teste precisa ter 'fictício' na mesma linha.")
+        relatar(
+            achados,
+            "Tire do índice com: git restore --staged <arquivo>  (e guarde o arquivo fora do projeto).\n"
+            "Número de teste precisa ter 'fictício' na mesma linha.",
+        )
         return 1
     return 0
 

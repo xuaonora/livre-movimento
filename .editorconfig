@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 Buritelo
+# SPDX-License-Identifier: GPL-3.0-only
+# Formatação básica de todos os arquivos (A3). Os editores leem este arquivo sozinhos.
+# A verificação confere as mesmas regras: tools/qualidade/formatacao.py.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+
+[*.{py,rs}]
+indent_size = 4
+
+[*.{kt,kts,java,xml,gradle}]
+indent_size = 4
+
+[*.{js,json,html,css,yml,yaml,toml}]
+indent_size = 2
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+[*.md]
+indent_size = 2
+
+# Textos oficiais copiados como estão: não se mexe nos espaços.
+[{LICENSE,DCO.txt,CODE_OF_CONDUCT.md,LICENSES/**}]
+trim_trailing_whitespace = false
+insert_final_newline = unset

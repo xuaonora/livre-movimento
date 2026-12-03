@@ -1,0 +1,106 @@
+# Verificação: os três casos (numa cópia temporária do repositório, apagada depois)
+# 2026-12-03 · branch fase/0.03.0-a3 (4538d85)
+
+## Caso 1: tudo passa (app e Rust pulados porque ainda não existem)
+$ pwsh tools/verificar.ps1
+Verificação do Livre Movimento · 2026-12-03 17:33:57 · branch fase/0.03.0-a3 (4538d85)
+
+[ok]    Organização e acompanhamento (0.1 s)
+[ok]    Licenças (REUSE) (2.9 s)
+[ok]    Barreira (áudio, contatos, chaves) (0.1 s)
+[ok]    Assinatura de origem (DCO) (1 s)
+[ok]    Formatação dos textos (0.1 s)
+[ok]    Python: lint e formatação (ruff) (0.2 s)
+[ok]    Python: testes (30.4 s): 37 testes em 3 arquivos
+[pulado] App: lint, formatação e testes (Gradle) (0 s): ainda não há projeto Gradle do app (nasce na C1)
+[pulado] App: testes no emulador (0 s): só com -Emulador (precisa de um emulador ligado)
+[pulado] Runtime: formatação, lint e testes (Rust) (0 s): ainda não há projeto Rust (o runtime nasce depois da B1)
+
+Resultado: tudo certo. 7 partes passaram, 3 puladas (35 s).
+(código de saída: 0)
+
+## Caso 2: um teste Python quebrado de propósito (tools/qualidade/test_quebrado.py, 1 == 2)
+$ pwsh tools/verificar.ps1
+Verificação do Livre Movimento · 2026-12-03 17:34:32 · branch fase/0.03.0-a3 (4538d85)
+
+[ok]    Organização e acompanhamento (0.1 s)
+[ok]    Licenças (REUSE) (1.6 s)
+[ok]    Barreira (áudio, contatos, chaves) (0.1 s)
+[ok]    Assinatura de origem (DCO) (0.6 s)
+[ok]    Formatação dos textos (0.1 s)
+[ok]    Python: lint e formatação (ruff) (0.2 s)
+[FALHOU] Python: testes (27.3 s): python saiu com o código 1; 38 testes em 4 arquivos
+         $ python -m unittest tools/ganchos/test_barreira.py tools/ganchos/test_dco.py tools/qualidade/test_formatacao.py tools/qualidade/test_quebrado.py
+         .....................................F
+         ======================================================================
+         FAIL: test_quebrado (tools.qualidade.test_quebrado.Quebrado.test_quebrado)
+         ----------------------------------------------------------------------
+         Traceback (most recent call last):
+           File "<cópia temporária>\tools\qualidade\test_quebrado.py", line 8, in test_quebrado
+             self.assertEqual(1, 2)
+         AssertionError: 1 != 2
+         
+         ----------------------------------------------------------------------
+         Ran 38 tests in 27.146s
+         
+         FAILED (failures=1)
+[pulado] App: lint, formatação e testes (Gradle) (0 s): ainda não há projeto Gradle do app (nasce na C1)
+[pulado] App: testes no emulador (0 s): só com -Emulador (precisa de um emulador ligado)
+[pulado] Runtime: formatação, lint e testes (Rust) (0 s): ainda não há projeto Rust (o runtime nasce depois da B1)
+
+Resultado: FALHOU em 1 parte(s): Python: testes. (6 passaram, 3 puladas, 30 s)
+(código de saída: 1)
+
+## Caso 3: o app e o runtime existem (gradlew.bat que falha e runtime/Cargo.toml) e o cargo não está na máquina
+## (o REUSE também falha, porque os dois arquivos de teste não têm licença)
+$ pwsh tools/verificar.ps1
+Verificação do Livre Movimento · 2026-12-03 17:35:03 · branch fase/0.03.0-a3 (4538d85)
+
+[ok]    Organização e acompanhamento (0.1 s)
+[FALHOU] Licenças (REUSE) (3 s): python saiu com o código 1
+         $ python -m reuse lint
+         # MISSING COPYRIGHT AND LICENSING INFORMATION
+         
+         The following files have no copyright and licensing information:
+         * gradlew.bat
+         * runtime\Cargo.toml
+         
+         # SUMMARY
+         
+         * Bad licenses: 0
+         * Deprecated licenses: 0
+         * Licenses without file extension: 0
+         * Missing licenses: 0
+         * Unused licenses: 0
+         * Used licenses: CC-BY-4.0, GPL-3.0-only, LicenseRef-DCO
+         * Read errors: 0
+         * Invalid SPDX License Expressions: 0
+         * Files with copyright information: 63 / 65
+         * Files with license information: 63 / 65
+         
+         Unfortunately, your project is not compliant with version 3.3 of the REUSE Specification :-(
+         
+         
+         # RECOMMENDATIONS
+         
+         * Fix missing copyright/licensing information: For one or more files, the tool
+           cannot find copyright and/or licensing information. You typically do this by
+           adding 'SPDX-FileCopyrightText' and 'SPDX-License-Identifier' tags to each
+           file. The tutorial explains additional ways to do this:
+           <https://reuse.software/tutorial/>
+         
+[ok]    Barreira (áudio, contatos, chaves) (0.2 s)
+[ok]    Assinatura de origem (DCO) (1 s)
+[ok]    Formatação dos textos (0.2 s)
+[ok]    Python: lint e formatação (ruff) (0.2 s)
+[ok]    Python: testes (25.7 s): 37 testes em 3 arquivos
+[FALHOU] App: lint, formatação e testes (Gradle) (0 s): <cópia temporária>\gradlew.bat saiu com o código 1
+         $ <cópia temporária>\gradlew.bat --no-daemon check
+         gradle falhou
+[pulado] App: testes no emulador (0 s): só com -Emulador (precisa de um emulador ligado)
+[FALHOU] Runtime: formatação, lint e testes (Rust) (0.6 s): cargo saiu com o código 127
+         $ cargo fmt --all --manifest-path runtime/Cargo.toml --check
+         Programa não encontrado nesta máquina: cargo
+
+Resultado: FALHOU em 3 parte(s): Licenças (REUSE); App: lint, formatação e testes (Gradle); Runtime: formatação, lint e testes (Rust). (6 passaram, 1 puladas, 31.1 s)
+(código de saída: 1)
