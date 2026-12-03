@@ -36,7 +36,7 @@ def ler(nome, variavel):
 # Organização da pasta (docs/metodo/organizacao.md): o que pode ficar solto na raiz
 # e quais pastas de topo não precisam de LEIA-ME (geradas por ferramenta).
 RAIZ_PERMITIDOS = {
-    "CLAUDE.md", "LEIA-ME.md", "README.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "GOVERNANCE.md",
+    "CLAUDE.md", "LEIA-ME.md", "README.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "GOVERNANCE.md", "CLA.md", "DCO.txt",
     "SECURITY.md", "CHANGELOG.md", "NOTICE", "REUSE.toml", ".gitignore", ".gitattributes", ".editorconfig",
     "settings.gradle.kts", "build.gradle.kts", "gradle.properties", "gradlew", "gradlew.bat",
     "Cargo.toml", "Cargo.lock", "pyproject.toml", "local.properties",
