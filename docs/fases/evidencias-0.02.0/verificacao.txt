@@ -1,0 +1,30 @@
+$ python acompanhamento/conferir.py
+Cat·logo: 20 etapas, 109 subfases.
+Andamento: vers„o atual 0.01.0, 1 de 109 subfases feitas, 9 entradas no di·rio. PrÛxima: A2.
+Tudo certo.
+(sa√≠da 0)
+
+$ python -m reuse lint
+# SUMMARY
+
+* Bad licenses: 0
+* Deprecated licenses: 0
+* Licenses without file extension: 0
+* Missing licenses: 0
+* Unused licenses: 0
+* Used licenses: CC-BY-4.0, GPL-3.0-only, LicenseRef-DCO
+* Read errors: 0
+* Invalid SPDX License Expressions: 0
+* Files with copyright information: 56 / 56
+* Files with license information: 56 / 56
+
+Congratulations! Your project is compliant with version 3.3 of the REUSE Specification :-)
+(sa√≠da 0)
+
+$ python tools/ganchos/barreira.py tudo
+Barreira: nenhum √°udio, contato real ou chave nos arquivos do git.
+(sa√≠da 0)
+
+$ python tools/ganchos/dco.py faixa main..HEAD
+Certifica√ß√£o de origem (DCO): 14 commit(s) em main..HEAD, todos assinados.
+(sa√≠da 0)

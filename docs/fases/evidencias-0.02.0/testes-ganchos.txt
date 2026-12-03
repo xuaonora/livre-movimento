@@ -25,6 +25,6 @@ test_merge_de_branch_assinado_passa (tools.ganchos.test_dco.RepositorioDeTeste.t
 test_merge_de_branch_sem_assinatura_recusado (tools.ganchos.test_dco.RepositorioDeTeste.test_merge_de_branch_sem_assinatura_recusado) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 34.296s
+Ran 25 tests in 31.548s
 
 OK

@@ -72,5 +72,5 @@ Como vai ser medido, no repositório de verdade, com os ganchos ligados:
 - [x] Etapa 5 · Modelos de issue e PR (03/12/2026): `.github/ISSUE_TEMPLATE/` com erro, ideia e ensaio (issue em branco desligada) e `.github/PULL_REQUEST_TEMPLATE.md`, todos com itens de privacidade. Feita antes da etapa 4, que espera o sim do dono para baixar o texto. Próximo: etapa 6.
 - [x] Etapa 6 · GOVERNANCE (03/12/2026): papéis (autor, revisor, contribuidor), o que só o autor decide, quem revisa o quê e como uma mudança entra. Próximo: medir o pronto quando.
 - [ ] Etapa 7 · Pronto quando medido e evidências.
-- [ ] Revisão e relatório.
+- [x] Revisão e relatório (03/12/2026): verificação completa passa, os dois lados do pronto quando medidos, nenhum link quebrado. Relatório em `relatorio-0.02.0.md`. Esperando a aprovação do dono para o merge e a tag.
 - [ ] Aprovação do dono, merge e tag `v0.02.0`.

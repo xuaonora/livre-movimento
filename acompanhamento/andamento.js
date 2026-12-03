@@ -45,7 +45,7 @@ window.ANDAMENTO = {
    "tag": "v0.01.0"
   },
   "A2": {
-   "situacao": "em andamento",
+   "situacao": "em revisão",
    "versao": "0.02.0",
    "inicio": "2026-12-03",
    "branch": "fase/0.02.0-a2",
@@ -56,7 +56,8 @@ window.ANDAMENTO = {
     3,
     4,
     5
-   ]
+   ],
+   "relatorio": "docs/fases/relatorio-0.02.0.md"
   }
  },
  "decisoes_abertas": [
