@@ -50,7 +50,12 @@ window.ANDAMENTO = {
    "inicio": "2026-12-03",
    "branch": "fase/0.02.0-a2",
    "plano": "docs/fases/plano-0.02.0-A2-contribuicao.md",
-   "tarefas": []
+   "tarefas": [
+    1,
+    3,
+    4,
+    5
+   ]
   }
  },
  "decisoes_abertas": [
