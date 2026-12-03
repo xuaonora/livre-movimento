@@ -14,8 +14,8 @@ Modos:
                                                       de PR e a verificação rodam)
 
 Commits de merge não são conferidos: quem assina é cada commit de verdade. Os commits de antes da 0.02.0
-(tag v0.01.0 e anteriores) não têm assinatura e não se reescreve o histórico; por isso confira sempre a
-faixa a partir de v0.01.0, não desde o começo.
+(até o 8abc50f, fechamento da 0.01.0) não têm assinatura e não se reescreve o histórico; por isso confira
+a faixa de um branch (main..HEAD), não desde o começo.
 """
 import os
 import pathlib
