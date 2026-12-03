@@ -60,6 +60,14 @@ window.ANDAMENTO = {
    "relatorio": "docs/fases/relatorio-0.02.0.md",
    "fim": "2026-12-03",
    "tag": "v0.02.0"
+  },
+  "A3": {
+   "situacao": "em andamento",
+   "versao": "0.03.0",
+   "inicio": "2026-12-03",
+   "branch": "fase/0.03.0-a3",
+   "plano": "docs/fases/plano-0.03.0-A3-integracao.md",
+   "tarefas": []
   }
  },
  "decisoes_abertas": [
@@ -256,6 +264,22 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido: um branch com commit sem assinatura teve o commit recusado e, forçado, o conferidor saiu com 1 e o merge foi recusado; um branch assinado passou no commit, no conferidor e no merge (numa cópia temporária). 25 de 25 testes passam; reuse lint 55 de 55; barreira em modo 'tudo' limpa; todos os commits da versão assinados; conferir.py passa; nenhum link quebrado. O merge no main passou pelo gancho do DCO. Evidências em docs/fases/evidencias-0.02.0/.",
    "pendente": "Contato da Buritelo (a definir). CLA precisa de advogado (U3). O workflow do DCO só roda quando o repositório for publicado; a A3 fixa a versão da action. No meio da sessão, um teste errado entrou no main e foi desfeito (main voltou para 8abc50f antes do merge).",
    "proximo": "0.03.0 · A3 · Integração contínua e qualidade"
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.03.0",
+   "subfase": "A3",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.02.0 (regras de contribuição)",
+   "feito": [
+    "O main está limpo, com o merge da A2, o fechamento e as tags v0.01.0 e v0.02.0.",
+    "Rodei a verificação do CLAUDE.md, seção 9: conferir.py passa; reuse lint passa com 57 de 57 arquivos (o relatório dizia 55; os 2 a mais vieram no fechamento e têm licença); a barreira em modo 'tudo' está limpa; 25 de 25 testes passam; os 18 commits de 8abc50f até o main estão assinados.",
+    "Conferi o que o diário diz: CONTRIBUTING, CODE_OF_CONDUCT, GOVERNANCE, CLA, DCO.txt, os modelos em .github/, o workflow do DCO, o dco.py e os ganchos commit-msg e pre-merge-commit existem; os ganchos estão ligados (core.hooksPath = tools/ganchos).",
+    "O 'pronto quando' da A2 foi medido de verdade: as evidências mostram o commit sem assinatura recusado, o conferidor com código 1 e o merge recusado, e o caso assinado passando."
+   ],
+   "verificacao": "python acompanhamento/conferir.py, python -m reuse lint, python tools/ganchos/barreira.py tudo, python -m unittest dos dois testes, python tools/ganchos/dco.py faixa 8abc50f..main, git status, git tag e leitura das evidências da 0.02.0.",
+   "pendente": "Nenhum problema. Observações para a A3: ainda não há projeto Gradle nem Rust (nascem na B1 e na C1), então a parte do app e do runtime só pode ficar preparada; o workflow do DCO usa actions/checkout@v4 sem versão fixa pelo código; o git guarda tudo com LF, mas a cópia de trabalho está em CRLF (core.autocrlf = true).",
+   "proximo": "Escrever o plano da A3 e esperar o 'pode ir' do dono."
   }
  ]
 };
