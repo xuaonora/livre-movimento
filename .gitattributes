@@ -1,3 +1,5 @@
 # Os ganchos do git são scripts de shell: precisam de fim de linha LF em qualquer máquina.
 tools/ganchos/pre-commit text eol=lf
 tools/ganchos/pre-push text eol=lf
+tools/ganchos/commit-msg text eol=lf
+tools/ganchos/pre-merge-commit text eol=lf

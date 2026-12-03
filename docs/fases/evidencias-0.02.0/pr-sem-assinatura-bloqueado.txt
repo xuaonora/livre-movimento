@@ -1,0 +1,43 @@
+# Pronto quando, parte 1: um PR de teste sem Signed-off-by é bloqueado
+# 2026-12-03 15:19 · repositório de verdade · ganchos: core.hooksPath = tools/ganchos
+# O 'PR' é o branch teste/dco-sem-assinatura querendo entrar em fase/0.02.0-a2 (o main desta versão, já com os ganchos do DCO).
+# fase/0.02.0-a2 antes do teste: 8df8c45
+
+$ git switch -c teste/dco-sem-assinatura fase/0.02.0-a2
+$ git add data/teste-dco.txt
+$ git commit -m "teste: commit sem assinatura"
+Certificação de origem (DCO): commit recusado.
+  - falta a linha Signed-off-by
+
+Assine o commit com: git commit -s   (para o último commit: git commit --amend -s --no-edit)
+A linha Signed-off-by precisa ter o mesmo nome e e-mail do autor. Veja CONTRIBUTING.md.
+(código de saída do commit: 1)
+
+# O gancho recusou. Simulando um commit que chega de fora sem passar pelo gancho:
+$ git commit --no-verify -m "teste: commit sem assinatura"
+(código de saída: 0)
+
+$ python tools/ganchos/dco.py faixa fase/0.02.0-a2..teste/dco-sem-assinatura   # o que o serviço de PR roda
+Certificação de origem (DCO): 1 commit(s) sem assinatura em fase/0.02.0-a2..teste/dco-sem-assinatura:
+  - 350eeb1 teste: commit sem assinatura: falta a linha Signed-off-by
+
+Assine o commit com: git commit -s   (para o último commit: git commit --amend -s --no-edit)
+A linha Signed-off-by precisa ter o mesmo nome e e-mail do autor. Veja CONTRIBUTING.md.
+(código de saída: 1)
+
+$ git switch fase/0.02.0-a2 && git merge --no-ff teste/dco-sem-assinatura
+Certificação de origem (DCO): merge recusado. Estes commits não estão assinados:
+  - 350eeb1 teste: commit sem assinatura: falta a linha Signed-off-by
+
+Assine o commit com: git commit -s   (para o último commit: git commit --amend -s --no-edit)
+A linha Signed-off-by precisa ter o mesmo nome e e-mail do autor. Veja CONTRIBUTING.md.
+Not committing merge; use 'git commit' to complete the merge.
+(código de saída do merge: 1)
+
+$ git rev-parse --short fase/0.02.0-a2   # continua o mesmo: o merge não entrou
+8df8c45
+$ git branch -D teste/dco-sem-assinatura
+Deleted branch teste/dco-sem-assinatura (was 350eeb1).
+$ git status --short   # só a pasta das evidências, que é desta subfase
+?? docs/fases/evidencias-0.02.0/
+(fim)

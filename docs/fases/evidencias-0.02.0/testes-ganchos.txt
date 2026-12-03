@@ -1,0 +1,30 @@
+test_numeros_que_nao_sao_telefone (tools.ganchos.test_barreira.ConferenciaDireta.test_numeros_que_nao_sao_telefone) ... ok
+test_arquivo_de_chave_barrado (tools.ganchos.test_barreira.RepositorioDeTeste.test_arquivo_de_chave_barrado) ... ok
+test_audio_com_nome_trocado_barrado (tools.ganchos.test_barreira.RepositorioDeTeste.test_audio_com_nome_trocado_barrado) ... ok
+test_banco_de_contatos_barrado (tools.ganchos.test_barreira.RepositorioDeTeste.test_banco_de_contatos_barrado) ... ok
+test_celular_ficticio_passa (tools.ganchos.test_barreira.RepositorioDeTeste.test_celular_ficticio_passa) ... ok
+test_celular_sem_marca_barrado (tools.ganchos.test_barreira.RepositorioDeTeste.test_celular_sem_marca_barrado) ... ok
+test_chave_privada_dentro_de_texto_barrada (tools.ganchos.test_barreira.RepositorioDeTeste.test_chave_privada_dentro_de_texto_barrada) ... ok
+test_fixo_formatado_barrado (tools.ganchos.test_barreira.RepositorioDeTeste.test_fixo_formatado_barrado) ... ok
+test_outros_audios_barrados (tools.ganchos.test_barreira.RepositorioDeTeste.test_outros_audios_barrados) ... ok
+test_push_barrado (tools.ganchos.test_barreira.RepositorioDeTeste.test_push_barrado) ... ok
+test_texto_comum_passa (tools.ganchos.test_barreira.RepositorioDeTeste.test_texto_comum_passa) ... ok
+test_token_dentro_de_codigo_barrado (tools.ganchos.test_barreira.RepositorioDeTeste.test_token_dentro_de_codigo_barrado) ... ok
+test_vcard_dentro_de_texto_barrado (tools.ganchos.test_barreira.RepositorioDeTeste.test_vcard_dentro_de_texto_barrado) ... ok
+test_vcf_barrado (tools.ganchos.test_barreira.RepositorioDeTeste.test_vcf_barrado) ... ok
+test_wav_barrado (tools.ganchos.test_barreira.RepositorioDeTeste.test_wav_barrado) ... ok
+test_assinatura_de_outra_pessoa (tools.ganchos.test_dco.Mensagem.test_assinatura_de_outra_pessoa) ... ok
+test_assinatura_do_autor (tools.ganchos.test_dco.Mensagem.test_assinatura_do_autor) ... ok
+test_assinatura_em_comentario_nao_vale (tools.ganchos.test_dco.Mensagem.test_assinatura_em_comentario_nao_vale) ... ok
+test_email_sem_diferenca_de_maiusculas (tools.ganchos.test_dco.Mensagem.test_email_sem_diferenca_de_maiusculas) ... ok
+test_sem_assinatura (tools.ganchos.test_dco.Mensagem.test_sem_assinatura) ... ok
+test_commit_assinado_passa (tools.ganchos.test_dco.RepositorioDeTeste.test_commit_assinado_passa) ... ok
+test_commit_sem_assinatura_recusado (tools.ganchos.test_dco.RepositorioDeTeste.test_commit_sem_assinatura_recusado) ... ok
+test_faixa_vazia_passa (tools.ganchos.test_dco.RepositorioDeTeste.test_faixa_vazia_passa) ... ok
+test_merge_de_branch_assinado_passa (tools.ganchos.test_dco.RepositorioDeTeste.test_merge_de_branch_assinado_passa) ... ok
+test_merge_de_branch_sem_assinatura_recusado (tools.ganchos.test_dco.RepositorioDeTeste.test_merge_de_branch_sem_assinatura_recusado) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 31.548s
+
+OK

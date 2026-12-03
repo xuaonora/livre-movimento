@@ -43,6 +43,21 @@ window.ANDAMENTO = {
    "relatorio": "docs/fases/relatorio-0.01.0.md",
    "fim": "2026-12-03",
    "tag": "v0.01.0"
+  },
+  "A2": {
+   "situacao": "em revisão",
+   "versao": "0.02.0",
+   "inicio": "2026-12-03",
+   "branch": "fase/0.02.0-a2",
+   "plano": "docs/fases/plano-0.02.0-A2-contribuicao.md",
+   "tarefas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "relatorio": "docs/fases/relatorio-0.02.0.md"
   }
  },
  "decisoes_abertas": [
@@ -169,6 +184,51 @@ window.ANDAMENTO = {
    "verificacao": "reuse lint passa (34 de 34 arquivos); um commit com um.wav foi recusado no repositório de verdade; 15 de 15 testes da barreira passam; conferir.py passa; nenhum link quebrado. Evidências em docs/fases/evidencias-0.01.0/.",
    "pendente": "Onde publicar o repositório (espera o dono). A barreira pode ser pulada com --no-verify: a A3 vai rodá-la em modo 'tudo'. Fim de linha dos arquivos fica para a formatação da A3.",
    "proximo": "0.02.0 · A2 · Regras de contribuição"
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.02.0",
+   "subfase": "A2",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.01.0 (repositório e licença)",
+   "feito": [
+    "O main está limpo, com a tag v0.01.0 e o merge da A1.",
+    "Rodei a verificação do CLAUDE.md, seção 9: conferir.py passa; reuse lint passa com 36 de 36 arquivos (o relatório dizia 34; os 2 a mais vieram no fechamento e também têm licença); a barreira em modo 'tudo' não acha áudio, contato real nem chave; os 15 testes da barreira passam.",
+    "Conferi o que o diário diz: LICENSE (GPL-3.0), LICENSE-COMERCIAL.md, README.md, REUSE.toml, as pastas do código com LEIA-ME, a barreira e o push barrado existem; os ganchos estão ligados (core.hooksPath = tools/ganchos); originais/ fica fora do git, só o LEIA-ME entra.",
+    "O 'pronto quando' da A1 foi medido de verdade: as evidências mostram o reuse lint e o commit com um.wav recusado (código de saída 1, nenhum commit novo)."
+   ],
+   "verificacao": "python acompanhamento/conferir.py, python -m reuse lint, python tools/ganchos/barreira.py tudo, python -m unittest tools/ganchos/test_barreira.py, git status, git tag e leitura das evidências da 0.01.0.",
+   "pendente": "Nenhum problema. Uma observação: os commits saem com o nome de usuário 'xuaonora', e a assinatura de origem (DCO) da A2 vai usar esse nome; levo ao dono no plano.",
+   "proximo": "Escrever o plano da A2 e esperar o 'pode ir' do dono."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.02.0",
+   "subfase": "A2",
+   "tipo": "andamento",
+   "titulo": "A2 parada na etapa 1 (limite de uso)",
+   "feito": [
+    "O dono deu o 'pode ir' no plano.",
+    "Etapa 1 pronta: conferidor do DCO (tools/ganchos/dco.py), ganchos commit-msg e pre-merge-commit, DCO.txt e 10 testes."
+   ],
+   "verificacao": "10 de 10 testes do DCO e 15 de 15 da barreira passam; reuse lint 42 de 42; conferir.py.",
+   "pendente": "Etapas 2 a 7 do plano (workflow, CONTRIBUTING, CLA, modelos, GOVERNANCE, código de conduta, pronto quando), revisão e relatório. Falta o dono responder: contato de denúncias, se pode baixar o código de conduta e o nome na assinatura.",
+   "proximo": "Continuar a A2 numa sessão nova (modelo B), pela etapa 2."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.02.0",
+   "subfase": "A2",
+   "tipo": "decisão",
+   "titulo": "Código de conduta, contato e nome na assinatura",
+   "feito": [
+    "O dono aprovou baixar o texto oficial do Contributor Covenant 2.1 em português e a licença CC-BY-4.0 dele. Baixados de contributor-covenant.org e pelo reuse; só o contato foi preenchido.",
+    "Contato para denúncias: fica 'a definir' até o dono ter um canal da Buritelo.",
+    "Nome na assinatura (Signed-off-by) e no autor dos commits: João Pedro Nora Bueno, configurado só neste repositório, valendo dos próximos commits em diante. Os commits anteriores da A2 ficam com o apelido."
+   ],
+   "verificacao": "Respostas do dono na conversa. O CODE_OF_CONDUCT.md difere do texto baixado só na linha do contato; reuse lint passa.",
+   "pendente": "O canal de contato da Buritelo (para o código de conduta, a licença comercial e o CLA).",
+   "proximo": "Atualizar o CLAUDE.md, revisar e escrever o relatório."
   }
  ]
 };
