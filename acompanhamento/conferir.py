@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Buritelo
+# SPDX-License-Identifier: GPL-3.0-only
 """Confere o acompanhamento depois de cada edição.
 
 Uso:  python acompanhamento/conferir.py

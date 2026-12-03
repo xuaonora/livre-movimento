@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Buritelo
+// SPDX-License-Identifier: GPL-3.0-only
 // Andamento do projeto Livre Movimento. É o ÚNICO arquivo de acompanhamento que as sessões editam.
 // O checklist.html lê este arquivo e o catalogo.js e desenha tudo sozinho (abre direto do disco, sem servidor).
 //
