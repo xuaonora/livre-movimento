@@ -67,7 +67,7 @@ Como vai ser medido, no repositório de verdade, com os ganchos ligados:
 - [x] Plano escrito (03/12/2026). O dono deu o "pode ir" sem responder as três decisões: contato fica "a definir", assinatura com o apelido atual; baixar o código de conduta ainda precisa do sim dele.
 - [x] Etapa 1 · Conferidor e ganchos do DCO (03/12/2026): `dco.py`, ganchos `commit-msg` e `pre-merge-commit`, `DCO.txt` (licença `LicenseRef-DCO`), 10 testes passam; os 15 da barreira passam (agora com `-s`). Achado: no pre-merge-commit o git não grava MERGE_HEAD; os commits que entram vêm pelas variáveis GITHEAD_. Achado 2: há um JDK 21 instalado (Eclipse Adoptium), o CLAUDE.md diz que falta; anotar no fechamento. Próximo: etapa 2.
 - [x] Etapa 2 · Workflow do DCO (03/12/2026): `.github/workflows/dco.yml` roda `dco.py faixa base..topo` em todo PR. Não roda em lugar nenhum até o dono decidir onde publicar; a A3 fixa a versão da action pelo SHA. Próximo: etapa 3.
-- [ ] Etapa 3 · CONTRIBUTING e CLA.
+- [x] Etapa 3 · CONTRIBUTING e CLA (03/12/2026): `CONTRIBUTING.md` (o que nunca entra, issue, PR, assinatura, CLA, preparar a máquina, verificação) e `CLA.md` marcado como rascunho para revisão jurídica. Próximo: etapa 4, que precisa do sim do dono para baixar o texto oficial.
 - [ ] Etapa 4 · Código de conduta.
 - [ ] Etapa 5 · Modelos de issue e PR.
 - [ ] Etapa 6 · GOVERNANCE.
