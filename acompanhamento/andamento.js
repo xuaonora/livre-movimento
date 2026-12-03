@@ -280,6 +280,22 @@ window.ANDAMENTO = {
    "verificacao": "python acompanhamento/conferir.py, python -m reuse lint, python tools/ganchos/barreira.py tudo, python -m unittest dos dois testes, python tools/ganchos/dco.py faixa 8abc50f..main, git status, git tag e leitura das evidências da 0.02.0.",
    "pendente": "Nenhum problema. Observações para a A3: ainda não há projeto Gradle nem Rust (nascem na B1 e na C1), então a parte do app e do runtime só pode ficar preparada; o workflow do DCO usa actions/checkout@v4 sem versão fixa pelo código; o git guarda tudo com LF, mas a cópia de trabalho está em CRLF (core.autocrlf = true).",
    "proximo": "Escrever o plano da A3 e esperar o 'pode ir' do dono."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.03.0",
+   "subfase": "A3",
+   "tipo": "decisão",
+   "titulo": "Pode ir na A3, com as três propostas",
+   "feito": [
+    "O dono deu o 'pode ir' no plano da A3.",
+    "Tarefas 1 a 3 (Gradle, lint do Android, emulador): a A3 entrega pronta a parte que dá para medir sem app e anota o resto 'para a C1'. O catálogo não muda.",
+    "Pode ler na internet o código (SHA) das versões das actions do CI, só leitura pelo git ls-remote.",
+    "Pode instalar o ruff pelo pip (lint e formatação de Python). Instalado: ruff 0.17.6."
+   ],
+   "verificacao": "Resposta do dono na conversa: 'Pode ir, aprovo as 3'.",
+   "pendente": "Nada desta decisão.",
+   "proximo": "Etapa 1 do plano: formatação."
   }
  ]
 };
