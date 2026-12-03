@@ -1,0 +1,18 @@
+# Licença dos arquivos que não aceitam (ou não devem levar) o cabeçalho SPDX no topo.
+# Os arquivos de código levam o cabeçalho no próprio arquivo. Veja docs/metodo/organizacao.md.
+version = 1
+
+[[annotations]]
+# Textos (guias, LEIA-ME, planos, relatórios, decisões) e as evidências das versões.
+path = ["**/*.md", "docs/fases/evidencias-*/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Buritelo"
+SPDX-License-Identifier = "GPL-3.0-only"
+
+[[annotations]]
+# O roteiro fixo (catálogo das 109 subfases): só muda com o dono, por isso não ganha linha nova no topo.
+# E os arquivos de configuração do git.
+path = ["acompanhamento/catalogo.js", ".gitignore", ".gitattributes"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Buritelo"
+SPDX-License-Identifier = "GPL-3.0-only"

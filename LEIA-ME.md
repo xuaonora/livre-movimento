@@ -10,5 +10,12 @@ Assistente de voz que roda inteira no celular Android, de código aberto, para q
 | [acompanhamento/](acompanhamento/LEIA-ME.md) | O checklist em HTML, o roteiro das 109 subfases e o andamento |
 | [docs/](docs/LEIA-ME.md) | O método, as decisões do dono e os planos e relatórios de cada versão |
 | [originais/](originais/LEIA-ME.md) | Os documentos do dono (Word e PDFs). Só leitura |
+| [README.md](README.md) | A apresentação do projeto, para quem abre o repositório |
+| [LICENSE](LICENSE) e [LICENSE-COMERCIAL.md](LICENSE-COMERCIAL.md) | A licença dupla: GPL-3.0 para todos e comercial para quem comercializa (Q-19) |
+| [app/](app/LEIA-ME.md), [core/](core/LEIA-ME.md), [feature/](feature/LEIA-ME.md) | O app Android, em Kotlin: o app, o núcleo e cada função |
+| [ml/](ml/LEIA-ME.md) | O treino dos modelos M1 a M8, em Python |
+| [runtime/](runtime/LEIA-ME.md) | A execução dos modelos no celular, em Rust |
+| [tools/](tools/LEIA-ME.md) | Os scripts e os ganchos do git (a barreira de commit) |
+| [data/](data/LEIA-ME.md) | Só manifestos e dados fictícios, nunca áudio |
 
 As regras de organização estão em [docs/metodo/organizacao.md](docs/metodo/organizacao.md).

@@ -1,0 +1,18 @@
+# Pronto quando, parte 1: reuse lint passa sem erro
+# 2026-12-03 11:18 · python -m reuse, version 6.3.0
+$ python -m reuse lint
+# SUMMARY
+
+* Bad licenses: 0
+* Deprecated licenses: 0
+* Licenses without file extension: 0
+* Missing licenses: 0
+* Unused licenses: 0
+* Used licenses: GPL-3.0-only
+* Read errors: 0
+* Invalid SPDX License Expressions: 0
+* Files with copyright information: 34 / 34
+* Files with license information: 34 / 34
+
+Congratulations! Your project is compliant with version 3.3 of the REUSE Specification :-)
+(código de saída: 0)
