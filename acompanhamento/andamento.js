@@ -24,7 +24,16 @@ window.ANDAMENTO = {
   "versao": "0.01.0",
   "prompt": "entregue no chat; cópia em docs/metodo/proxima-sessao.md"
  },
- "subfases": {},
+ "subfases": {
+  "A1": {
+   "situacao": "em andamento",
+   "versao": "0.01.0",
+   "inicio": "2026-12-03",
+   "branch": "fase/0.01.0-a1",
+   "plano": "docs/fases/plano-0.01.0-A1-repositorio.md",
+   "tarefas": []
+  }
+ },
  "decisoes_abertas": [
   {
    "id": "Q-15",
