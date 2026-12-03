@@ -65,10 +65,10 @@ Como vai ser medido:
 
 - [x] Git criado no `main`, primeiro commit com o método (`f8fdf21`) e este branch aberto (03/12).
 - [x] Plano escrito (03/12).
-- [ ] "Pode ir" do dono, a confirmação da GPL-3.0-only e o ok para baixar o `reuse`.
-- [ ] Etapa 1 · Licença.
-- [ ] Etapa 2 · Pastas.
-- [ ] Etapa 3 · README.
+- [x] "Pode ir" do dono, com a GPL-3.0-only e o ok para baixar o `reuse` (03/12).
+- [x] Etapa 1 · Licença (03/12). `reuse` 6.3.0 instalado pelo `pip`; precisou do extra `charset-normalizer` (sem ele a ferramenta não abre no Windows). GPL-3.0-only baixada pelo `reuse download`. O catálogo ficou sem cabeçalho no topo (só muda com o dono) e entrou no `REUSE.toml`. `reuse lint` passa.
+- [x] Etapa 2 · Pastas (03/12). Sete pastas com `LEIA-ME.md`, mapa atualizado na organização e no `LEIA-ME.md` da raiz. `conferir.py` passa.
+- [x] Etapa 3 · README (03/12). Links conferidos.
 - [ ] Etapa 4 · Barreira de commit.
 - [ ] Revisão e relatório.
 - [ ] Aprovação do dono, merge e tag `v0.01.0`.

@@ -33,7 +33,9 @@ window.ANDAMENTO = {
    "inicio": "2026-12-03",
    "branch": "fase/0.01.0-a1",
    "plano": "docs/fases/plano-0.01.0-A1-repositorio.md",
-   "tarefas": []
+   "tarefas": [
+    2
+   ]
   }
  },
  "decisoes_abertas": [
