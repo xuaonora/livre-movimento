@@ -126,6 +126,31 @@ class RepositorioDeTeste(unittest.TestCase):
             shutil.rmtree(remoto, ignore_errors=True)
 
 
+class ConferenciaDoPush(unittest.TestCase):
+    URL = "https://github.com/xuaonora/livre-movimento.git"
+    SHA = "a" * 40
+
+    def linha(self, ref, sha=None):
+        return f"{ref} {sha or self.SHA} {ref} {'0' * 40}"
+
+    def test_main_e_tags_para_o_aprovado_passam(self):
+        for url in (self.URL, "git@github.com:xuaonora/livre-movimento.git", "https://github.com/xuaonora/livre-movimento"):
+            with self.subTest(url=url):
+                self.assertEqual(barreira.problemas_do_push(url, [self.linha("refs/heads/main"), self.linha("refs/tags/v0.02.1")]), [])
+
+    def test_outro_remoto_barrado(self):
+        self.assertTrue(barreira.problemas_do_push("https://github.com/outra/coisa.git", [self.linha("refs/heads/main")]))
+
+    def test_branch_de_fase_barrado(self):
+        self.assertTrue(barreira.problemas_do_push(self.URL, [self.linha("refs/heads/fase/0.03.0-a3")]))
+
+    def test_tag_fora_do_formato_barrada(self):
+        self.assertTrue(barreira.problemas_do_push(self.URL, [self.linha("refs/tags/teste")]))
+
+    def test_apagar_no_github_barrado(self):
+        self.assertTrue(barreira.problemas_do_push(self.URL, [self.linha("refs/heads/main", "0" * 40)]))
+
+
 class ConferenciaDireta(unittest.TestCase):
     def test_numeros_que_nao_sao_telefone(self):
         for linha in ("timestamp 1733212345", "hash a1198765432b", "versão 0.23.0 → 2300", "preço 1.250,00"):

@@ -10,7 +10,7 @@ O **Livre Movimento** é uma assistente de voz que roda inteira no celular Andro
 - **Primeiro recorte:** WhatsApp, SMS, telefone, câmera, alarme, cronômetro e abrir os apps do aparelho.
 - **Restrições fixas do dono:** toda a IA é feita pelo projeto, do zero (oito modelos próprios, M1 a M8); bibliotecas só como ferramenta, nunca modelo ou peso pronto. Roda no aparelho, inclusive com 4 GB. Código aberto. Prazo não é restrição: cada fase só termina quando passa no seu portão.
 - **Linguagens (Q-17):** Kotlin no app, Rust no runtime e no que for nativo (no lugar de C++), Python no treino.
-- **Versão atual:** **0.02.0** (A2 · Regras de contribuição, 03/12/2026). Há git **só local** (sem push: o gancho barra), licença dupla registrada, as pastas do código vazias, a barreira de commit, as regras de contribuição (CONTRIBUTING, código de conduta, governança, CLA em rascunho) e a assinatura DCO obrigatória em todo commit. **Ainda não há código do app.** A próxima é a **0.03.0 · A3 · Integração contínua e qualidade**.
+- **Versão atual:** **0.02.1** (correção da 0.02.0: o projeto ficou público em https://github.com/xuaonora/livre-movimento, 03/12/2026). Há git com licença dupla registrada, licença dupla registrada, as pastas do código vazias, a barreira de commit, as regras de contribuição (CONTRIBUTING, código de conduta, governança, CLA em rascunho) e a assinatura DCO obrigatória em todo commit. **Ainda não há código do app.** A próxima é a **0.03.0 · A3 · Integração contínua e qualidade**.
 - **Pasta do projeto:** `B:\buritelo - livre movimento` (desde 03/12/2026; antes era `B:\ia celular`). Tudo do projeto fica aqui dentro, organizado pela [organização da pasta](docs/metodo/organizacao.md).
 - **Estado ao vivo:** [acompanhamento/checklist.html](acompanhamento/checklist.html) (abre no navegador, direto do disco).
 
@@ -75,7 +75,7 @@ Cada subfase entregue é uma versão. A ordem está no catálogo e respeita toda
 5. **Fazer:** direto na conversa, commits pequenos, "Andamento" do plano em dia, `andamento.js` com a situação `em andamento` e as tarefas que já estão verificadas.
 6. **Revisar:** verificação completa, "pronto quando" medido de verdade (não suposto), `python acompanhamento/conferir.py`.
 7. **Entregar:** `docs/fases/relatorio-<versão>.md` pelo [modelo de relatório](docs/metodo/modelo-relatorio.md), com as evidências em `docs/fases/evidencias-<versão>/`. Situação `em revisão`. Mostre ao dono em português simples.
-8. **Fechar, com a aprovação do dono:** merge no `main` com `git merge --no-ff` e `git tag -a v<versão>`. **Nunca faça push** enquanto o dono não decidir o repositório público. Situação `feito`, entrada `entrega` no diário, `versao_atual` e `proxima` atualizadas, este arquivo atualizado (seção 1 e o que mudou), prompt da próxima sessão.
+8. **Fechar, com a aprovação do dono:** merge no `main` com `git merge --no-ff` e `git tag -a v<versão>`. **Push só com a aprovação do dono, e só do `main` e das tags de versão** para o repositório público (https://github.com/xuaonora/livre-movimento); o gancho `pre-push` barra qualquer outro remoto ou branch, e branch de fase nunca sobe. Situação `feito`, entrada `entrega` no diário, `versao_atual` e `proxima` atualizadas, este arquivo atualizado (seção 1 e o que mudou), prompt da próxima sessão.
 
 ## 7. Como escrever no acompanhamento
 
