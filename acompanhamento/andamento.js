@@ -416,6 +416,19 @@ window.ANDAMENTO = {
    "verificacao": "verificar.ps1 (tudo certo), conferência dos arquivos um a um, git log com as assinaturas, git rev-parse main origin/main e a lista pública de execuções do Actions.",
    "pendente": "Nenhum problema na 0.03.0. Dois pontos para a A4: (1) o ajuste da A4 em ajustes-ao-checklist.md diz que, 'sem remoto', as issues viram arquivos, mas desde a 0.02.1 há remoto: o dono decide entre arquivos e issues de verdade no GitHub; (2) o gh (linha de comando do GitHub) não está instalado. As duas linhas da captação seguem sem commit, como o dono decidiu. O resultado final do primeiro CI no GitHub ainda não tinha saído.",
    "proximo": "Plano da A4 e o 'pode ir' do dono."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.04.0",
+   "subfase": "A4",
+   "tipo": "decisão",
+   "titulo": "Issues de decisão ficam como arquivos no repositório",
+   "feito": [
+    "O dono deu o 'pode ir' da A4 e decidiu (D1): as 37 'issues' de decisão ficam como arquivos em docs/decisoes/perguntas/, e não como issues no GitHub. O ajuste da A4 em ajustes-ao-checklist.md é reescrito com o motivo (o repositório já é público; tudo pelo terminal; sem login no GitHub; o histórico fica no git)."
+   ],
+   "verificacao": "Resposta do dono no chat: 'Pode ir, arquivos'.",
+   "pendente": "D2: aprovação dos 3 ADRs no fim da subfase.",
+   "proximo": "Etapa 1: pasta docs/decisoes/ e o modelo de ADR."
   }
  ]
 };
