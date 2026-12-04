@@ -25,6 +25,8 @@ Nenhuma destas mudanças entra sem a aprovação do autor, antes do trabalho com
 
 Se uma mudança esbarrar numa limitação que obriga a mudar o comportamento esperado, ela volta ao autor antes de seguir.
 
+Cada decisão dessas fica registrada em [docs/decisoes/](docs/decisoes/LEIA-ME.md): um ADR, com o dono, a situação e as perguntas do questionário em que se apoia. Ele nasce `proposto` e só vale `aceito`, com a aprovação do autor. As limitações de cada portão do roteiro voltam ao autor pelo [rito do portão](docs/metodo/rito-do-portao.md).
+
 ## Quem revisa o quê
 
 | Tipo de mudança | Revisão | Aprovação |

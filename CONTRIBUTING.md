@@ -20,7 +20,7 @@ A barreira de commit recusa áudio, contatos e chaves sozinha. Mesmo assim, a re
 Use um dos modelos:
 
 - **Erro:** algo que não funciona como deveria. Diga o que fez, o que esperava e o que aconteceu. Nunca anexe gravação de voz nem print com contato ou conversa real.
-- **Ideia:** algo novo ou diferente. Ideias que mudam o comportamento da assistente, os dados que ela usa ou o escopo do projeto são decididas pelo autor (veja a [governança](GOVERNANCE.md)).
+- **Ideia:** algo novo ou diferente. Ideias que mudam o comportamento da assistente, os dados que ela usa ou o escopo do projeto são decididas pelo autor (veja a [governança](GOVERNANCE.md)). Se o autor aceitar, a ideia vira um ADR em [docs/decisoes/](docs/decisoes/LEIA-ME.md).
 - **Ensaio:** o relato de um teste com a assistente (no emulador, num aparelho ou com uma pessoa). Conte o aparelho, a cena e o que deu certo ou errado. Sem nome, voz ou dado de saúde de ninguém.
 
 Falha de segurança ou de privacidade **não** vai numa issue aberta: fale direto com o projeto pelo contato do [código de conduta](CODE_OF_CONDUCT.md).
