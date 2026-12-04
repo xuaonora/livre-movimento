@@ -70,13 +70,14 @@ pwsh tools/instalar-ganchos.ps1
 
 Eles recusam áudio, contatos reais e chaves, recusam commit sem assinatura, **recusam o merge se a verificação falhar** e só deixam subir o `main` e as tags de versão para o repositório público. **Nunca** use `git commit --no-verify` nem `git merge --no-verify`: eles pulam tudo isso.
 
-Ferramentas: git, Python 3.12 e PowerShell 7. As ferramentas de licença e de Python entram com:
+As ferramentas (JDK, Android SDK e NDK, Rust e Python, todas em versões fixas) se instalam pelo [guia de instalação](docs/guias/instalacao.md), para Windows, Linux e macOS. Ele termina com dois comandos que precisam passar:
 
 ```powershell
-python -m pip install "reuse[charset-normalizer]==6.3.0" "ruff==0.17.6"
+pwsh tools/verificar-ambiente.ps1
+pwsh tools/ambiente/compilar-prova.ps1
 ```
 
-O app (Kotlin) e o runtime (Rust) ainda não existem; quando existirem, a verificação passa a pedir as ferramentas deles.
+As versões ficam num arquivo só, [tools/ambiente/versoes.toml](tools/ambiente/versoes.toml). Não troque uma versão no seu PR sem combinar antes numa issue.
 
 ## Rodar a verificação
 
