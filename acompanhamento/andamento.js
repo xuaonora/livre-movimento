@@ -642,6 +642,19 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido no Windows: os 10 passos do guia numa máquina limpa simulada (evidencias-0.06.0/maquina-limpa-windows.md). 8 merges de etapa pela verificação completa (11 partes, 3 puladas, 165 testes). conferir.py passa; 129 arquivos .md sem link quebrado. A prova rodou no emulador (captura nas evidências).",
    "pendente": "Linux e macOS só no CI, que roda depois do push (com o dono). As pastas B:/maquina-limpa e B:/maquina-limpa-2 ficam para o dono apagar. As linhas da captação seguem sem commit.",
    "proximo": "Aprovação do dono, merge no main e tag v0.06.0."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.06.0",
+   "subfase": "B1",
+   "tipo": "correção",
+   "titulo": "Número de testes da entrada anterior",
+   "feito": [
+    "A entrada 'B1 entregue para a revisão do dono' diz 165 testes; a verificação final contou 151 testes Python em 8 arquivos (eram 122 em 6 na 0.05.0)."
+   ],
+   "verificacao": "pwsh tools/verificar.ps1 (evidencias-0.06.0/verificacao.md).",
+   "pendente": "Nada.",
+   "proximo": "Aprovação do dono, merge no main e tag v0.06.0."
   }
  ]
 };

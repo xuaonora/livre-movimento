@@ -71,7 +71,7 @@ Os 8 "PRs" entraram no branch da fase pelo gancho, cada um com a verificação c
 
 ## Verificação
 
-- `pwsh tools/verificar.ps1`: tudo certo. Agora são 11 partes: a nova é a das versões fixas. 3 foram puladas (app, emulador e Rust do runtime, que ainda não existem). Rodaram 165 testes Python em 9 arquivos, contra 122 na 0.05.0.
+- `pwsh tools/verificar.ps1`: tudo certo. Agora são 11 partes: a nova é a das versões fixas. 3 foram puladas (app, emulador e Rust do runtime, que ainda não existem). Rodaram 151 testes Python em 8 arquivos, contra 122 na 0.05.0.
 - `pwsh tools/verificar-ambiente.ps1`: ambiente certo nesta máquina (22 itens, depois de `. B:\ferramentas\ambiente.ps1`) e na máquina limpa.
 - `pwsh tools/ambiente/compilar-prova.ps1`: prova compilada aqui e na máquina limpa.
 - `python acompanhamento/conferir.py`: Tudo certo. Os links dos 129 arquivos `.md` foram conferidos e nenhum está quebrado. Todos os commits do branch estão assinados (DCO).
