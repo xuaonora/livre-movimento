@@ -10,7 +10,7 @@
 #   Opções:
 #     -AndroidSdk <pasta>   usa (e completa) um Android SDK que já existe, em vez de <pasta>/android-sdk
 #     -Jdk <pasta>          usa um JDK que já existe (precisa ser a versão do versoes.toml)
-#     -AceitarLicencas      aceita as licenças do Android SDK sem perguntar (só para o CI: leia-as antes)
+#     -AceitarLicencas      diz que você já leu e aceita os termos do Android SDK, sem perguntar (CI)
 #     -SemPython            não cria o Python do projeto (<pasta>/python, com o ruff e o reuse)
 #
 # No fim, grava <pasta>/ambiente.ps1, que liga as variáveis (JAVA_HOME, ANDROID_HOME, PATH...) no terminal:
@@ -177,14 +177,17 @@ if (-not $Sdkmanager) {
 
 $licencas = Join-Path $Sdk 'licenses/android-sdk-license'
 if (-not (Test-Path -LiteralPath $licencas)) {
+    # Desde o cmdline-tools 24.0 (o "Android CLI"), o sdkmanager aceita as licenças sozinho na primeira
+    # instalação e não pergunta mais (achado na máquina limpa da B1). Por isso a pergunta é feita aqui, antes.
+    Info 'O Android SDK é do Google e vem com os termos de uso dele: https://developer.android.com/studio/terms'
     if ($AceitarLicencas) {
-        Info 'aceitando as licenças do Android SDK (-AceitarLicencas)'
-        (@('y') * 30) -join "`n" | & $Sdkmanager "--sdk_root=$Sdk" --licenses | Out-Null
+        Info 'termos aceitos pelo -AceitarLicencas'
     } else {
-        Info 'O Android SDK pede que você leia e aceite as licenças do Google. Responda "y" a cada uma.'
-        & $Sdkmanager "--sdk_root=$Sdk" --licenses
+        $resposta = Read-Host '   Você leu e aceita os termos do Android SDK? (s/n)'
+        if ("$resposta".Trim().ToLower() -notin @('s', 'sim', 'y', 'yes')) {
+            Parar 'sem aceitar os termos do Google, o Android SDK não pode ser instalado.'
+        }
     }
-    if (-not (Test-Path -LiteralPath $licencas)) { Parar 'as licenças do Android SDK não foram aceitas; sem elas o sdkmanager não instala nada.' }
 }
 
 $pacotes = @("platforms;$($a.plataforma)", "build-tools;$($a.build_tools)", 'platform-tools', 'emulator', "ndk;$($a.ndk)")
