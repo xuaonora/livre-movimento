@@ -655,6 +655,19 @@ window.ANDAMENTO = {
    "verificacao": "pwsh tools/verificar.ps1 (evidencias-0.06.0/verificacao.md).",
    "pendente": "Nada.",
    "proximo": "Aprovação do dono, merge no main e tag v0.06.0."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.06.0",
+   "subfase": "B1",
+   "tipo": "decisão",
+   "titulo": "O dono aprovou a B1, o merge e a tag",
+   "feito": [
+    "Resposta do dono no chat: 'Aprovado, pode fechar'."
+   ],
+   "verificacao": "Relatório docs/fases/relatorio-0.06.0.md e as evidências em docs/fases/evidencias-0.06.0/.",
+   "pendente": "O push do main e da tag fica com o dono; é ele que faz o CI da máquina limpa rodar no Linux e no macOS.",
+   "proximo": "Merge no main e tag v0.06.0."
   }
  ]
 };
