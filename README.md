@@ -31,6 +31,7 @@ Nada entra no `main` sem passar pela verificação completa. Ela roda de dois je
 | Parte | O que confere | Estado |
 | --- | --- | --- |
 | Organização e acompanhamento | pasta arrumada e acompanhamento sem erro | ligada |
+| Registro de decisões | toda pergunta do questionário tem registro, ligado às subfases e aos ADRs | ligada |
 | Licenças (REUSE) | todo arquivo diz a licença | ligada |
 | Barreira | nenhum áudio, contato real ou chave no git | ligada |
 | Assinatura de origem (DCO) | todo commit assinado | ligada |
@@ -41,7 +42,7 @@ Nada entra no `main` sem passar pela verificação completa. Ela roda de dois je
 | App no emulador | testes instrumentados no Android 10 | liga quando o app existir |
 | Runtime (Rust) | formatação, lint (clippy) e testes | liga quando o runtime existir |
 
-Última versão entregue: veja o relatório mais recente em [docs/fases/](docs/fases/). Como contribuir: [CONTRIBUTING.md](CONTRIBUTING.md).
+Última versão entregue: veja o relatório mais recente em [docs/fases/](docs/fases/). Como contribuir: [CONTRIBUTING.md](CONTRIBUTING.md). As decisões do projeto (ADRs e as perguntas ao autor) ficam em [docs/decisoes/](docs/decisoes/LEIA-ME.md).
 
 ## Licença
 

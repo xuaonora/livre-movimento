@@ -62,7 +62,7 @@ Cada subfase entregue é uma versão. A ordem está no catálogo e respeita toda
 | `1.01.0` a `1.09.0` | Depois do lançamento: S (apps desconhecidos) e T (sistema próprio, só se uma função essencial exigir) |
 | `X.YY.1`, `X.YY.2`… | Correção de uma versão já entregue, sem subfase nova |
 
-- **Portões:** 0 (`0.23.0`, D5), 1 (`0.46.0`, I5), 2 (`0.76.0`, K6), 3 (`0.87.0`, P5), 4 (`0.94.0`, R6), lançamento (`1.00.0`, U6) e 5 (`1.05.0`, S5). As limitações de cada portão voltam ao dono antes da etapa seguinte.
+- **Portões:** 0 (`0.23.0`, D5), 1 (`0.46.0`, I5), 2 (`0.76.0`, K6), 3 (`0.87.0`, P5), 4 (`0.94.0`, R6), lançamento (`1.00.0`, U6) e 5 (`1.05.0`, S5). As limitações de cada portão voltam ao dono antes da etapa seguinte, pelo [rito do portão](docs/metodo/rito-do-portao.md): um relatório curto de limitações (`docs/fases/limitacoes-portao-<N>.md`), a resposta do dono no diário e um ADR para cada mudança de comportamento.
 - **Tag:** `v0.03.0`. **Branch da fase:** `fase/0.03.0-a3` (e um `pr/a3-NN-<tema>` por etapa, desde a A3). No app, `versionName` = a versão e `versionCode` = maior × 10000 + meio × 100 + correção (0.23.0 → 2300).
 - Subfases sem dependência entre si poderiam correr em paralelo, mas aqui **uma de cada vez**, na ordem do catálogo. Pular a ordem só com o dono.
 
@@ -114,7 +114,7 @@ Desde a A3 (0.03.0), a verificação é um comando só:
 pwsh tools/verificar.ps1
 ```
 
-Ele precisa terminar com "Resultado: tudo certo". Confere, nesta ordem: a organização e o acompanhamento (`conferir.py`), as licenças (`reuse lint`), a barreira em modo `tudo` (nenhum áudio, contato real ou chave no git), a assinatura DCO dos commits do branch (`main..HEAD`), a formatação dos textos (`tools/qualidade/formatacao.py`, as regras do `.editorconfig`), as versões fixas dos workflows (`tools/qualidade/workflows.py`), o Python (ruff e todos os `test_*.py`) e, quando existirem, o app (`gradlew check`; com `-Emulador`, também `connectedCheck`) e o runtime em Rust (`cargo fmt`, `clippy` e `test`). O que ainda não existe aparece como "pulado", com o motivo; se o projeto existir e a ferramenta faltar, é falha. Opções: `-Partes`, `-Emulador`, `-Relatorio <arquivo>` e `-Base`.
+Ele precisa terminar com "Resultado: tudo certo". Confere, nesta ordem: a organização e o acompanhamento (`conferir.py`), o registro de decisões (`tools/qualidade/decisoes.py`, desde a A4), as licenças (`reuse lint`), a barreira em modo `tudo` (nenhum áudio, contato real ou chave no git), a assinatura DCO dos commits do branch (`main..HEAD`), a formatação dos textos (`tools/qualidade/formatacao.py`, as regras do `.editorconfig`), as versões fixas dos workflows (`tools/qualidade/workflows.py`), o Python (ruff e todos os `test_*.py`) e, quando existirem, o app (`gradlew check`; com `-Emulador`, também `connectedCheck`) e o runtime em Rust (`cargo fmt`, `clippy` e `test`). O que ainda não existe aparece como "pulado", com o motivo; se o projeto existir e a ferramenta faltar, é falha. Opções: `-Partes`, `-Emulador`, `-Relatorio <arquivo>` e `-Base`.
 
 - **O gancho de merge roda a verificação sozinho** e recusa o merge se algo falhar. Por isso cada etapa entra no branch da fase como um "PR": um branch `pr/<id>-<tema>` com `git merge --no-ff`. Para guardar o relatório de um merge: `$env:LM_RELATORIO = 'docs/fases/evidencias-<versão>/merges/NN.md'` antes do `git merge`.
 - **O CI do GitHub** (`.github/workflows/ci.yml`) roda o mesmo script em jobs separados a cada PR e a cada push no `main`; o Scorecard roda toda semana. As insígnias ficam no README.
@@ -134,12 +134,13 @@ Commits em português, **sempre assinados com `git commit -s`** (DCO, desde a A2
 | `README.md`, `LICENSE`, `LICENSE-COMERCIAL.md`, `REUSE.toml`, `LICENSES/` | Apresentação do projeto e a licença dupla, no padrão REUSE (A1) |
 | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, `CLA.md`, `DCO.txt`, `.github/` | Regras de contribuição, código de conduta (contato a definir), governança, cessão de direitos (rascunho), certificação de origem e os modelos de issue e PR (A2) |
 | `app/`, `core/`, `feature/`, `ml/`, `runtime/`, `data/` | As pastas do código (ainda vazias, cada uma com `LEIA-ME.md` dizendo o que vai ali) |
-| `tools/` | Scripts: a verificação completa (`verificar.ps1`); em `tools/ganchos/`, a barreira de commit, a assinatura DCO, o push só do `main` e das tags e o gancho de merge; em `tools/qualidade/`, os conferidores de formatação e de workflows e a configuração do ruff ([LEIA-ME](tools/LEIA-ME.md)) |
+| `tools/` | Scripts: a verificação completa (`verificar.ps1`); em `tools/ganchos/`, a barreira de commit, a assinatura DCO, o push só do `main` e das tags e o gancho de merge; em `tools/qualidade/`, os conferidores de formatação, de workflows e de decisões e a configuração do ruff ([LEIA-ME](tools/LEIA-ME.md)) |
 | `.editorconfig`, `.gitattributes` | A formatação de todos os arquivos e o fim de linha LF (A3) |
 | `.github/workflows/` | CI (`ci.yml`), DCO (`dco.yml`) e OpenSSF Scorecard (`scorecard.yml`); o `.github/dependabot.yml` pede as atualizações (A3) |
 | `acompanhamento/` | Checklist em HTML, catálogo, andamento e o conferidor |
-| `docs/metodo/` | [Prompt padrão](docs/metodo/prompt-padrao-sessao.md), [próxima sessão](docs/metodo/proxima-sessao.md), [modelo de plano](docs/metodo/modelo-plano.md), [modelo de relatório](docs/metodo/modelo-relatorio.md), os [ajustes do checklist](docs/metodo/ajustes-ao-checklist.md) e a [organização da pasta](docs/metodo/organizacao.md) |
+| `docs/metodo/` | [Prompt padrão](docs/metodo/prompt-padrao-sessao.md), [próxima sessão](docs/metodo/proxima-sessao.md), [modelo de plano](docs/metodo/modelo-plano.md), [modelo de relatório](docs/metodo/modelo-relatorio.md), os [ajustes do checklist](docs/metodo/ajustes-ao-checklist.md), a [organização da pasta](docs/metodo/organizacao.md) e o [rito do portão](docs/metodo/rito-do-portao.md) |
 | `docs/fases/` | Planos, relatórios e evidências de cada versão (nasce na 0.01.0) |
+| `docs/decisoes/` | O registro de decisões (A4): os ADRs (`ADR-NNNN-<tema>.md`, com o número da seção 22 do Documento de Projeto; ADR novo começa em `ADR-0024`), o [modelo de ADR](docs/decisoes/modelo-adr.md) e uma "issue" por pergunta do questionário (`perguntas/Q-01.md` a `Q-37.md`), com a resposta do dono e as subfases que dependem dela. Decisão nova do dono vira ADR aqui, `proposto` até ele aprovar |
 | `docs/projeto/decisoes-do-autor-2026-11-30.md` | As respostas do dono às perguntas Q-01 a Q-37 e os ajustes de 01/12. **Vale mais que o PDF** quando os dois discordam |
 | `originais/impressao/` | Os PDFs do projeto (com `ABNT/` e `PARA A GRAFICA/`). **Atenção:** `1 - Documento de Projeto.pdf` contém o Checklist de execução e `3 - Checklist de execução.pdf` contém o Documento de Projeto (nomes trocados) |
 | `originais/` | Os documentos do dono, só leitura ([LEIA-ME](originais/LEIA-ME.md)) |
@@ -180,6 +181,6 @@ Commits em português, **sempre assinados com `git commit -s`** (DCO, desde a A2
 ## 12. Documentos para ler conforme a tarefa
 
 - **Sempre:** este arquivo, `acompanhamento/andamento.js` e a sua subfase no `catalogo.js`.
-- **O que o dono decidiu:** [decisões do autor](docs/projeto/decisoes-do-autor-2026-11-30.md) e os [ajustes do checklist](docs/metodo/ajustes-ao-checklist.md), que dizem onde as decisões mudaram o PDF.
+- **O que o dono decidiu:** o registro da pergunta em `docs/decisoes/perguntas/Q-xx.md` (a sua subfase lista as Q-xx no catálogo) e os ADRs em [docs/decisoes/](docs/decisoes/LEIA-ME.md); as [decisões do autor](docs/projeto/decisoes-do-autor-2026-11-30.md) como ele escreveu; e os [ajustes do checklist](docs/metodo/ajustes-ao-checklist.md), que dizem onde as decisões mudaram o PDF.
 - **O desenho do sistema:** o Documento de Projeto (em `originais/impressao/3 - Checklist de execução.pdf`, por causa dos nomes trocados). Leia só a seção da sua subfase: 6 escuta, 7 mensagens, 8 memória, 11 arquitetura, 12 modelos, 13 dados e treino, 14 Android, 15 desempenho, 16 ameaças, 17 LGPD, 18 voz, 19 testes e as cenas E-01 a E-14, 22 ADRs. Para extrair texto: `pdftotext -enc UTF-8 -f <pág> -l <pág> arquivo.pdf -`.
 - **De onde veio o método:** `B:\buritelo-validades\CLAUDE.md` e `docs/prompt-padrao-sessao.md` de lá.

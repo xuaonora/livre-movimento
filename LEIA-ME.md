@@ -8,7 +8,7 @@ Assistente de voz que roda inteira no celular Android, de código aberto, para q
 | --- | --- |
 | [CLAUDE.md](CLAUDE.md) | O guia do agente: regras, papel, versões e como cada sessão trabalha |
 | [acompanhamento/](acompanhamento/LEIA-ME.md) | O checklist em HTML, o roteiro das 109 subfases e o andamento |
-| [docs/](docs/LEIA-ME.md) | O método, as decisões do dono e os planos e relatórios de cada versão |
+| [docs/](docs/LEIA-ME.md) | O método, as decisões do dono, o registro de decisões (ADRs e uma "issue" por pergunta) e os planos e relatórios de cada versão |
 | [originais/](originais/LEIA-ME.md) | Os documentos do dono (Word e PDFs). Só leitura |
 | [README.md](README.md) | A apresentação do projeto, para quem abre o repositório |
 | [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [GOVERNANCE.md](GOVERNANCE.md) | Como contribuir, como se comportar e quem decide o quê |

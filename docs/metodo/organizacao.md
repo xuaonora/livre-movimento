@@ -28,11 +28,12 @@ B:\buritelo - livre movimento\
 ├── feature\             módulos Kotlin de cada função (WhatsApp, SMS, telefone…)
 ├── ml\                  treino dos modelos M1 a M8, em Python
 ├── runtime\             execução dos modelos no celular, em Rust
-├── tools\               scripts (pwsh e Python): a verificação (verificar.ps1), os ganchos do git e os conferidores de qualidade (qualidade\)
+├── tools\               scripts (pwsh e Python): a verificação (verificar.ps1), os ganchos do git e os conferidores (qualidade\, inclusive o das decisões)
 ├── data\                só manifestos e dados fictícios, nunca áudio
 ├── docs\
-│   ├── metodo\          como trabalhamos: prompt padrão, modelos, ajustes, esta organização
-│   ├── projeto\         o que o dono decidiu (decisões Q-01 a Q-37) e, mais tarde, os ADRs
+│   ├── metodo\          como trabalhamos: prompt padrão, modelos, ajustes, esta organização, o rito do portão
+│   ├── projeto\         o que o dono decidiu (decisões Q-01 a Q-37), como ele escreveu
+│   ├── decisoes\        o registro de decisões: os ADRs e um registro por pergunta (perguntas\Q-01.md a Q-37.md) (A4)
 │   ├── fases\           um plano, um relatório e uma pasta de evidências por versão (nasce na 0.01.0)
 │   └── historico\       documentos que saíram de uso (nasce quando precisar)
 └── originais\           os documentos do dono, só para ler
@@ -40,7 +41,7 @@ B:\buritelo - livre movimento\
     └── impressao\       os PDFs, com ABNT\ e PARA A GRAFICA\
 ```
 
-As pastas do código entraram na A1 (0.01.0), como o Checklist de execução pede, cada uma com o seu `LEIA-ME.md`. Os arquivos de todo repositório aberto (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, `CLA.md`, `DCO.txt` e a pasta `.github\`) entraram na A2 (0.02.0). A `.github\` começa com ponto e não leva `LEIA-ME.md`: o GitHub e o Codeberg leem os modelos dali. A verificação (`toolserificar.ps1`), os conferidores de `tools\qualidade\`, o `.editorconfig`, o `.gitattributes` com LF e os workflows do CI entraram na A3 (0.03.0).
+As pastas do código entraram na A1 (0.01.0), como o Checklist de execução pede, cada uma com o seu `LEIA-ME.md`. Os arquivos de todo repositório aberto (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, `CLA.md`, `DCO.txt` e a pasta `.github\`) entraram na A2 (0.02.0). A `.github\` começa com ponto e não leva `LEIA-ME.md`: o GitHub e o Codeberg leem os modelos dali. A verificação (`tools\verificar.ps1`), os conferidores de `tools\qualidade\`, o `.editorconfig`, o `.gitattributes` com LF e os workflows do CI entraram na A3 (0.03.0). O registro de decisões (`docs\decisoes\`), o conferidor dele e o rito do portão entraram na A4 (0.04.0).
 
 ## As regras
 

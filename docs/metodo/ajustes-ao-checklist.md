@@ -12,7 +12,7 @@ Mudar este arquivo é mudar o roteiro: só com o dono, e com uma entrada no diá
 | A1 | Estrutura de pastas | As pastas do código (`app/`, `core/`, `feature/`, `ml/`, `runtime/`, `tools/`, `data/`) entram na raiz, seguindo a [organização](organizacao.md). A pasta `originais/` (Word e PDFs do dono) entra ou não no git aberto: decisão do dono |
 | A2 | Revisão de PR por outra pessoa | Enquanto o projeto tiver só o dono, a "revisão" é a revisão do auditor-chefe mais a aprovação do dono antes do merge |
 | A3 | CI no GitHub Actions, "10 PRs seguidos" | Primeiro um `tools/verificar.ps1` **local**, que roda o mesmo pipeline, mais um gancho de commit. O critério vira "10 merges seguidos com a verificação completa, e um teste quebrado de propósito barra o merge". As Actions entram quando houver remoto |
-| A4 | Uma issue por pergunta | Sem remoto, as "issues" são arquivos: `docs/decisoes/` com um ADR por decisão. Q-01 a Q-37 já estão respondidas (menos Q-15): viram ADRs **aceitos**, com a resposta do dono |
+| A4 | Uma issue por pergunta, quadro do projeto | As "issues" são **arquivos** no repositório (decisão do dono, 03/12/2026, já com o projeto no GitHub): `docs/decisoes/perguntas/Q-01.md` a `Q-37.md`, com o rótulo `decisão-do-autor`, a resposta do dono e as subfases que dependem de cada uma. O repositório é público, tudo segue pelo terminal sem login no GitHub, e o histórico fica no git. Os ADRs ficam em `docs/decisoes/`, com o número da seção 22 do Documento de Projeto (a ADR06 de lá é a `ADR-0006`). O quadro é o `checklist.html` |
 
 ## Por causa das decisões Q-xx
 
