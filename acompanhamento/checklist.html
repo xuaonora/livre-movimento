@@ -328,7 +328,7 @@
       ${s.entregaveis ? `<div><div class="r">Entregáveis</div><p>${esc(cap(s.entregaveis))}</p></div>` : ''}
       <div><div class="r">Pronto quando</div><p>${esc(cap(s.pronto))}</p></div>
       <div><div class="r">Depende de</div><div class="deps">${s.depende.length ? s.depende.map(d => `<span title="${esc(POR_ID[d].titulo)}">${esc(d)} ${chip(d)}</span>`).join(' ') : 'Nada.'}</div></div>
-      ${s.perguntas.length ? `<div><div class="r">Decisões do questionário</div><p>${s.perguntas.map(esc).join(', ')} <span style="color:var(--fraco)">(respostas em docs/projeto/decisoes-do-autor-2026-11-30.md)</span></p></div>` : ''}
+      ${s.perguntas.length ? `<div><div class="r">Decisões do questionário</div><p>${s.perguntas.map(q => `<a href="../docs/decisoes/perguntas/${esc(q)}.md">${esc(q)}</a>`).join(', ')} <span style="color:var(--fraco)">(um registro por pergunta, com a resposta do dono e as subfases que dependem dela: <a href="../docs/decisoes/LEIA-ME.md">docs/decisoes</a>)</span></p></div>` : ''}
       ${est.plano || est.relatorio ? `<div><div class="r">Documentos</div><p>${est.plano ? 'Plano: ' + link(est.plano) : ''} ${est.relatorio ? ' · Relatório: ' + link(est.relatorio) : ''}</p></div>` : ''}
       ${diar.length ? `<div><div class="r">Diário desta subfase</div><div class="diario">${diar.slice().reverse().map(entradaHtml).join('')}</div></div>` : ''}
     </div>`;
