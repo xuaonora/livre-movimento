@@ -118,6 +118,20 @@ class Projeto(unittest.TestCase):
         self.escrever("x/app/build.gradle.kts", "android {\n    minSdk = 26\n}\n")
         self.assertEqual(len(versoes.conferir_projeto(REAL, self.raiz)), 1)
 
+    def test_workflow_com_versoes_certas_passa(self):
+        self.escrever(
+            ".github/workflows/ci.yml",
+            'python-version: "3.12"\njava-version: "21.0.13"\ntoolchain: "1.100.1"\n',
+        )
+        self.assertEqual(versoes.conferir_projeto(REAL, self.raiz), [])
+
+    def test_workflow_com_versoes_soltas(self):
+        self.escrever(
+            ".github/workflows/ci.yml",
+            'python-version: "3.13"\njava-version: "21"\ntoolchain: stable\n',
+        )
+        self.assertEqual(len(versoes.conferir_projeto(REAL, self.raiz)), 3)
+
     def test_pasta_build_ignorada(self):
         self.escrever("x/build/rust-toolchain.toml", '[toolchain]\nchannel = "stable"\n')
         self.assertEqual(versoes.conferir_projeto(REAL, self.raiz), [])
