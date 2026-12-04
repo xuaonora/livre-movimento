@@ -92,6 +92,14 @@ window.ANDAMENTO = {
    "relatorio": "docs/fases/relatorio-0.04.0.md",
    "fim": "2026-12-03",
    "tag": "v0.04.0"
+  },
+  "E1": {
+   "situacao": "em andamento",
+   "versao": "0.05.0",
+   "inicio": "2026-12-03",
+   "branch": "fase/0.05.0-e1",
+   "plano": "docs/fases/plano-0.05.0-E1-dados.md",
+   "tarefas": []
   }
  },
  "decisoes_abertas": [
@@ -489,6 +497,21 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido: decisoes.py mostra 37 perguntas com registro e 3 ADRs aceitos; o dono aprovou os ADRs no chat. 7 merges de etapa e o merge no main passaram pela verificação completa (9 partes, 3 puladas, 75 testes). conferir.py passa; nenhum link quebrado. Evidências em docs/fases/evidencias-0.04.0/.",
    "pendente": "As outras 21 decisões da seção 22 do Documento de Projeto ganham ADR quando a subfase delas chegar. Push do main e da tag, só com o dono. As duas linhas da captação seguem sem commit.",
    "proximo": "0.05.0 · E1 · Política de dados de desenvolvimento"
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.05.0",
+   "subfase": "E1",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.04.0 (A4) antes da E1",
+   "feito": [
+    "Verificação completa no main (76b875f): tudo certo, 8 partes passaram e 4 foram puladas (DCO no main, app, emulador e Rust, que ainda não existem).",
+    "O que o diário diz da A4 existe: docs/decisoes/ com o modelo de ADR, os 37 registros Q-01 a Q-37, ADR-0001, ADR-0002 e ADR-0006 aceitos, o rito do portão, o conferidor decisoes.py e o relatório com as evidências.",
+    "O 'pronto quando' da A4 foi medido: decisoes.py mostra 37 perguntas com registro e 3 ADRs aceitos; a aprovação do dono está no diário. A tag v0.04.0 aponta para o merge a0ebcab."
+   ],
+   "verificacao": "pwsh tools/verificar.ps1 e python tools/qualidade/decisoes.py rodados no começo da sessão; arquivos e tag conferidos com git.",
+   "pendente": "O main não estava limpo: as duas linhas da captação (docs/LEIA-ME.md e docs/metodo/organizacao.md) seguem sem commit, como a A4 já tinha anotado. Não são da E1 e ficam de fora dos commits desta sessão até o dono decidir. O main está 20 commits à frente do GitHub (push só com o dono).",
+   "proximo": "Plano da 0.05.0 · E1 · Política de dados de desenvolvimento."
   }
  ]
 };
