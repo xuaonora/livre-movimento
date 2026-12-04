@@ -20,10 +20,10 @@
 
 window.ANDAMENTO = {
  "atualizado": "2026-12-04",
- "versao_atual": "0.05.0",
+ "versao_atual": "0.06.0",
  "proxima": {
-  "subfase": "B1",
-  "versao": "0.06.0",
+  "subfase": "B2",
+  "versao": "0.07.0",
   "prompt": "entregue no chat; cópia em docs/metodo/proxima-sessao.md"
  },
  "subfases": {
@@ -110,7 +110,7 @@ window.ANDAMENTO = {
    "tag": "v0.05.0"
   },
   "B1": {
-   "situacao": "em revisão",
+   "situacao": "feito",
    "versao": "0.06.0",
    "inicio": "2026-12-04",
    "branch": "fase/0.06.0-b1",
@@ -121,7 +121,9 @@ window.ANDAMENTO = {
     3,
     4
    ],
-   "relatorio": "docs/fases/relatorio-0.06.0.md"
+   "relatorio": "docs/fases/relatorio-0.06.0.md",
+   "fim": "2026-12-04",
+   "tag": "v0.06.0"
   }
  },
  "decisoes_abertas": [
@@ -668,6 +670,23 @@ window.ANDAMENTO = {
    "verificacao": "Relatório docs/fases/relatorio-0.06.0.md e as evidências em docs/fases/evidencias-0.06.0/.",
    "pendente": "O push do main e da tag fica com o dono; é ele que faz o CI da máquina limpa rodar no Linux e no macOS.",
    "proximo": "Merge no main e tag v0.06.0."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.06.0",
+   "subfase": "B1",
+   "tipo": "entrega",
+   "titulo": "Máquina de desenvolvimento",
+   "feito": [
+    "Versões fixas em tools/ambiente/versoes.toml: JDK 21.0.13 (Temurin), Android 36 com build-tools 37.0.0, NDK r30 (30.0.16248370), cmdline-tools 24.0, Gradle 9.9.3, plugin do Android 9.5.3, Kotlin 2.5.0, Python 3.12 e Rust 1.100.1, com o link oficial e a soma de cada download em 5 sistemas; conferidas pela parte 'versoes' da verificação (o Gradle, o Rust e os workflows também).",
+    "Guia docs/guias/instalacao.md (Windows, Linux e macOS, 10 passos), instalador tools/ambiente/instalar.ps1, conferidor tools/verificar-ambiente.ps1 e a prova de compilação tools/ambiente/prova/ com o compilar-prova.ps1.",
+    "Workflow ambiente.yml (o guia do zero no GitHub, nos três sistemas) e as versões fixas no ci.yml.",
+    "Esta máquina: NDK e cmdline-tools 24.0 no B:/Android/Sdk; Rust e Python do projeto em B:/ferramentas (ligar com '. B:/ferramentas/ambiente.ps1').",
+    "Merge no main aprovado pelo dono (passou pelo gancho com a verificação completa) e tag v0.06.0."
+   ],
+   "verificacao": "Pronto quando medido no Windows: os 10 passos do guia numa máquina limpa simulada, na 2ª tentativa (a 1ª achou a mudança das licenças do Android SDK, corrigida). 8 merges de etapa e o merge no main pela verificação completa (11 partes, 3 puladas, 151 testes). conferir.py passa; nenhum link quebrado. Evidências em docs/fases/evidencias-0.06.0/.",
+   "pendente": "Linux e macOS só no CI, depois do push (com o dono). B:/maquina-limpa e B:/maquina-limpa-2 ficam para o dono apagar. O JAVA_HOME do Windows segue no Java 25 do Android Studio (o ambiente.ps1 corrige no terminal). As duas linhas da captação seguem sem commit.",
+   "proximo": "0.07.0 · B2 · Emuladores de referência"
   }
  ]
 };
