@@ -66,9 +66,9 @@ Como vai ser medido (se a proposta da prova de compilação for aceita):
 
 ## Andamento
 
-- [x] Plano escrito (04/12/2026). Auditoria da 0.05.0 registrada no diário. Esperando o "pode ir" do dono e as três respostas (o que a B1 compila, como fazer a máquina limpa, os downloads).
-- [ ] Etapa 1 · Arquivo de versões.
-- [ ] Etapa 2 · Script de verificação do ambiente.
+- [x] Plano escrito (04/12/2026). Auditoria da 0.05.0 registrada no diário. O dono deu o "pode ir" com as três propostas: a prova de compilação, a máquina limpa simulada aqui mais o CI, e os downloads.
+- [x] Etapa 1 · Arquivo de versões (04/12, PR 01): `tools/ambiente/versoes.toml` com os links oficiais e as somas de cada download para 5 sistemas; o conferidor `tools/ambiente/versoes.py` (16 testes) virou a parte `versoes` da verificação e do CI. Ele também confere que o wrapper do Gradle, o `rust-toolchain.toml` e os `build.gradle.kts` usam as mesmas versões. Achados: entrou o plugin do Android (9.5.3) e o Kotlin (2.5.0), que a prova precisa; o Rust no Windows usa o alvo GNU, porque esta máquina não tem o Visual Studio.
+- [x] Etapa 2 · Script de verificação do ambiente (04/12, PR 02): `tools/verificar-ambiente.ps1` (11 testes com pastas falsas de JDK e SDK). Nesta máquina ele achou 4 faltas reais: o `JAVA_HOME` aponta para o Java 25 do Android Studio (`B:\Android\Android Studio\jbr`), o cmdline-tools está na 23, não há NDK e não há Rust. O Java 8 do caminho vira só aviso, porque o Gradle usa o `JAVA_HOME`.
 - [ ] Etapa 3 · Guia de instalação.
 - [ ] Etapa 4 · Prova de compilação.
 - [ ] Etapa 5 · Job do CI.

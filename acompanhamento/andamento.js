@@ -115,7 +115,10 @@ window.ANDAMENTO = {
    "inicio": "2026-12-04",
    "branch": "fase/0.06.0-b1",
    "plano": "docs/fases/plano-0.06.0-B1-ambiente.md",
-   "tarefas": []
+   "tarefas": [
+    1,
+    3
+   ]
   }
  },
  "decisoes_abertas": [
