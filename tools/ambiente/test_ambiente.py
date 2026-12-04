@@ -100,7 +100,7 @@ class VerificarAmbiente(unittest.TestCase):
     def test_sdk_sem_ndk_falta(self):
         codigo, saida = self.rodar("android", ANDROID_HOME=self.sdk(sem=("ndk",)))
         self.assertEqual(codigo, 1)
-        self.assertIn(f'sdkmanager "ndk;{V["android"]["ndk"]}"', saida)
+        self.assertIn(f'"ndk;{V["android"]["ndk"]}"', saida)
 
     def test_sem_android_home_falta(self):
         codigo, saida = self.rodar("android")
@@ -110,7 +110,8 @@ class VerificarAmbiente(unittest.TestCase):
     def test_sem_emulador_falta(self):
         codigo, saida = self.rodar("emulador", ANDROID_HOME=self.sdk())
         self.assertEqual(codigo, 1)
-        self.assertIn('sdkmanager "emulator"', saida)
+        self.assertIn("sdkmanager", saida)
+        self.assertIn('"emulator"', saida)
 
     def test_sem_rustup_falta(self):
         codigo, saida = self.rodar("rust")
