@@ -20,10 +20,10 @@
 
 window.ANDAMENTO = {
  "atualizado": "2026-12-03",
- "versao_atual": "0.03.0",
+ "versao_atual": "0.04.0",
  "proxima": {
-  "subfase": "A4",
-  "versao": "0.04.0",
+  "subfase": "E1",
+  "versao": "0.05.0",
   "prompt": "entregue no chat; cópia em docs/metodo/proxima-sessao.md"
  },
  "subfases": {
@@ -77,7 +77,7 @@ window.ANDAMENTO = {
    "tag": "v0.03.0"
   },
   "A4": {
-   "situacao": "em revisão",
+   "situacao": "feito",
    "versao": "0.04.0",
    "inicio": "2026-12-03",
    "branch": "fase/0.04.0-a4",
@@ -89,7 +89,9 @@ window.ANDAMENTO = {
     4,
     5
    ],
-   "relatorio": "docs/fases/relatorio-0.04.0.md"
+   "relatorio": "docs/fases/relatorio-0.04.0.md",
+   "fim": "2026-12-03",
+   "tag": "v0.04.0"
   }
  },
  "decisoes_abertas": [
@@ -469,6 +471,24 @@ window.ANDAMENTO = {
    "verificacao": "decisoes.py: 37 perguntas com registro e 3 ADRs aceitos.",
    "pendente": "Nada da A4.",
    "proximo": "Merge, tag e fechamento."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.04.0",
+   "subfase": "A4",
+   "tipo": "entrega",
+   "titulo": "Registro de decisões e rastreio",
+   "feito": [
+    "docs/decisoes/ com o modelo de ADR e um LEIA-ME que lista tudo.",
+    "37 registros de pergunta (Q-01 a Q-37) como arquivos, por decisão do dono, com o rótulo decisão-do-autor, a resposta do dono e as subfases do catálogo; a Q-15 segue em aberto.",
+    "ADR-0001 (IA do zero), ADR-0002 (local primeiro) e ADR-0006 (confirmação antes de enviar), aceitos pelo dono; a numeração segue a seção 22 do Documento de Projeto, e ADR novo começa em 0024.",
+    "Quadro: as Q-xx do checklist.html ligam aos registros. Rito do portão combinado com o dono.",
+    "Conferidor tools/qualidade/decisoes.py (23 testes), na verificação e no CI.",
+    "Merge no main aprovado pelo dono (passou pelo gancho com a verificação completa) e tag v0.04.0."
+   ],
+   "verificacao": "Pronto quando medido: decisoes.py mostra 37 perguntas com registro e 3 ADRs aceitos; o dono aprovou os ADRs no chat. 7 merges de etapa e o merge no main passaram pela verificação completa (9 partes, 3 puladas, 75 testes). conferir.py passa; nenhum link quebrado. Evidências em docs/fases/evidencias-0.04.0/.",
+   "pendente": "As outras 21 decisões da seção 22 do Documento de Projeto ganham ADR quando a subfase delas chegar. Push do main e da tag, só com o dono. As duas linhas da captação seguem sem commit.",
+   "proximo": "0.05.0 · E1 · Política de dados de desenvolvimento"
   }
  ]
 };
