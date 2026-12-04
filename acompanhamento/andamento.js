@@ -85,7 +85,9 @@ window.ANDAMENTO = {
    "tarefas": [
     1,
     2,
-    4
+    3,
+    4,
+    5
    ],
    "relatorio": "docs/fases/relatorio-0.04.0.md"
   }
@@ -452,6 +454,21 @@ window.ANDAMENTO = {
    "verificacao": "decisoes.py: 37 perguntas com registro, 133 citações do catálogo ligadas, 3 ADRs; antes dos registros ele falhava. 7 merges seguidos passaram pela verificação completa no gancho. verificar.ps1: 9 partes passam, 3 puladas; 75 testes; conferir.py passa; nenhum link quebrado em 98 arquivos .md. Evidências em docs/fases/evidencias-0.04.0/.",
    "pendente": "O 'pronto quando' só fecha com a aprovação dos 3 ADRs pelo dono (D2). A tarefa 3 (ADRs) e a 5 (combinar o rito) ficam marcadas depois da resposta dele.",
    "proximo": "Aprovação do dono: os 3 ADRs, o rito do portão, o merge e a tag v0.04.0."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.04.0",
+   "subfase": "A4",
+   "tipo": "decisão",
+   "titulo": "O dono aprovou os 3 ADRs, o rito do portão e o fechamento da 0.04.0",
+   "feito": [
+    "Resposta do dono: 'Aprovado, pode fechar'. ADR-0001 (IA do zero), ADR-0002 (local primeiro) e ADR-0006 (confirmação antes de enviar) passam a 'aceito', com a data de 2026-12-03.",
+    "O rito do portão (docs/metodo/rito-do-portao.md) fica combinado.",
+    "Merge no main e tag v0.04.0 aprovados. Push não foi pedido."
+   ],
+   "verificacao": "decisoes.py: 37 perguntas com registro e 3 ADRs aceitos.",
+   "pendente": "Nada da A4.",
+   "proximo": "Merge, tag e fechamento."
   }
  ]
 };

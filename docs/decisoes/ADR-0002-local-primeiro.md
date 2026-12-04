@@ -2,11 +2,11 @@
 
 | Campo | Valor |
 | --- | --- |
-| Situação | proposto |
+| Situação | aceito |
 | Data | 2026-12-03 |
 | Dono | João Pedro Nora Bueno, o autor |
 | Perguntas | [Q-37](perguntas/Q-37.md) |
-| Aprovação | — |
+| Aprovação | 2026-12-03, pelo autor no chat da sessão da A4 (diário da 0.04.0) |
 
 No Documento de Projeto (seção 22), é a **ADR02**, "aceita pelo autor". Este registro a confirma com a resposta da Q-37.
 

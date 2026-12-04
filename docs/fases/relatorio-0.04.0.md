@@ -16,7 +16,7 @@ Agora toda decisão do projeto tem um registro com dono e situação, ligado à 
   - as subfases do catálogo que dependem dela.
 
   São 36 decididas e 1 em aberto (a Q-15).
-- **3 ADRs, propostos**, esperando a sua aprovação:
+- **3 ADRs, aceitos pelo autor em 03/12/2026:**
   - [ADR-0001 · Toda a IA é do projeto, feita do zero](../decisoes/ADR-0001-ia-do-zero.md) (Q-16, Q-18);
   - [ADR-0002 · Local primeiro](../decisoes/ADR-0002-local-primeiro.md) (Q-37);
   - [ADR-0006 · Confirmação antes de enviar](../decisoes/ADR-0006-confirmacao-antes-de-enviar.md) (Q-02, Q-26, Q-36).
@@ -35,7 +35,7 @@ Agora toda decisão do projeto tem um registro com dono e situação, ligado à 
 | Critério do catálogo | Como foi medido | Resultado |
 | --- | --- | --- |
 | As 37 perguntas têm issue | `python tools/qualidade/decisoes.py`: 37 registros (36 decididas, 1 em aberto), ligados a 133 citações do catálogo, código 0. Sem os registros, o mesmo comando falhava com as 37 faltando | **Passou** |
-| As 3 decisões fixas têm ADR aprovado pelo autor | Os 3 ADRs estão escritos e conferidos | **Falta a sua aprovação.** Eles estão "propostos". Com o seu "aprovado", passam a "aceito", com a data, e a aprovação vai para o diário |
+| As 3 decisões fixas têm ADR aprovado pelo autor | Os 3 ADRs foram mostrados ao autor, que respondeu "Aprovado, pode fechar" (03/12/2026, registrado no diário). O conferidor mostra 3 ADRs aceitos | **Passou** |
 
 Os 7 "PRs" entraram no branch da fase pelo gancho, cada um com a verificação completa passando:
 
@@ -79,7 +79,6 @@ Quando conferi, o CI e o Scorecard rodavam pela primeira vez no GitHub; não vi 
 
 ## Limitações e o que ficou pendente
 
-- **Os 3 ADRs esperam a sua aprovação** (abaixo). Sem ela, o "pronto quando" não fecha.
 - **As outras 21 decisões da seção 22 do Documento de Projeto** ainda não têm ADR nesta pasta. Cada uma entra quando a subfase que mexe nela chegar. Algumas mudaram com as suas respostas e vão entrar já corrigidas: por exemplo, a ADR18 dizia C++ e agora é Rust (Q-16, Q-17).
 - **Os registros não são issues do GitHub,** como você decidiu. Quem quiser comentar uma decisão abre uma issue comum de "ideia".
 - **Q-15 continua em aberto** (depende de financiamento).
@@ -88,9 +87,7 @@ Quando conferi, o CI e o Scorecard rodavam pela primeira vez no GitHub; não vi 
 
 ## Decisões que precisam do dono
 
-1. **Aprovar os 3 ADRs** (D2): [ADR-0001](../decisoes/ADR-0001-ia-do-zero.md), [ADR-0002](../decisoes/ADR-0002-local-primeiro.md) e [ADR-0006](../decisoes/ADR-0006-confirmacao-antes-de-enviar.md). Responda "aprovado" ou diga o que mudar.
-2. **Aprovar o [rito do portão](../metodo/rito-do-portao.md)** (tarefa 5: "combinar o rito").
-3. Aprovar o merge no `main` e a tag `v0.04.0`. Depois disso, o push, se você quiser.
+Já decididas em 03/12/2026 ("Aprovado, pode fechar"): os 3 ADRs, o [rito do portão](../metodo/rito-do-portao.md), o merge no `main` e a tag `v0.04.0`. Fica com o dono só o push, quando ele quiser.
 
 ## Próxima subfase
 

@@ -19,9 +19,9 @@ A numeração segue a seção 22 do Documento de Projeto, que já lista as decis
 
 | ADR | Decisão | Situação |
 | --- | --- | --- |
-| [ADR-0001](ADR-0001-ia-do-zero.md) | Toda a IA é do projeto, feita do zero | proposto |
-| [ADR-0002](ADR-0002-local-primeiro.md) | Local primeiro: tudo no celular, internet só pelo portão externo | proposto |
-| [ADR-0006](ADR-0006-confirmacao-antes-de-enviar.md) | Confirmação antes de enviar: nenhuma mensagem nova sai sem o "sim" | proposto |
+| [ADR-0001](ADR-0001-ia-do-zero.md) | Toda a IA é do projeto, feita do zero | aceito |
+| [ADR-0002](ADR-0002-local-primeiro.md) | Local primeiro: tudo no celular, internet só pelo portão externo | aceito |
+| [ADR-0006](ADR-0006-confirmacao-antes-de-enviar.md) | Confirmação antes de enviar: nenhuma mensagem nova sai sem o "sim" | aceito |
 
 ## Perguntas
 

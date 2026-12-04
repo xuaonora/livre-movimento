@@ -34,4 +34,11 @@ docs/decisoes/ADR-0002-local-primeiro.md: | Situação | proposto | | Aprovaçã
 docs/decisoes/ADR-0006-confirmacao-antes-de-enviar.md: | Situação | proposto | | Aprovação | — |
 ```
 
-Os três ADRs estão **propostos** e esperam a aprovação do autor. Quando ele aprovar, a situação passa a `aceito`, com a data, e este arquivo ganha a nova saída do conferidor.
+## Depois da aprovação do autor (03/12/2026, "Aprovado, pode fechar")
+
+```text
+Decisões: 37 perguntas com registro (36 decididas, 1 em aberto), 3 ADR(s) (3 aceito(s)), ligadas a 133 citações do catálogo.
+ADR-0001: aceito
+ADR-0002: aceito
+ADR-0006: aceito
+```

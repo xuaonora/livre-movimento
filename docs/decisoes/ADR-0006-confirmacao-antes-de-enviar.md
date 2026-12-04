@@ -2,11 +2,11 @@
 
 | Campo | Valor |
 | --- | --- |
-| Situação | proposto |
+| Situação | aceito |
 | Data | 2026-12-03 |
 | Dono | João Pedro Nora Bueno, o autor |
 | Perguntas | [Q-02](perguntas/Q-02.md), [Q-26](perguntas/Q-26.md), [Q-36](perguntas/Q-36.md) |
-| Aprovação | — |
+| Aprovação | 2026-12-03, pelo autor no chat da sessão da A4 (diário da 0.04.0) |
 
 No Documento de Projeto (seção 22), é a **ADR06**, "aceita pelo autor". O número segue o do documento, para a referência bater. Este registro a confirma com as respostas da Q-02, da Q-26 e da Q-36 e com os ajustes de 01/12/2026.
 
