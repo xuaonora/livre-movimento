@@ -35,6 +35,15 @@ ndk = "30.0.16248370"
 # Memória mínima da máquina para compilar e rodar um emulador de 4 GB ao lado (em GB).
 memoria_minima_gb = 8
 
+[android.imagens]
+# As imagens do sistema dos emuladores de referência (B2, tools/emuladores/perfis.toml). "revisao" é o
+# Pkg.Revision do source.properties da imagem; o sdkmanager só instala a mais nova, então, quando o Google
+# trocar a revisão, o emuladores.ps1 avisa e o número sobe aqui (como o platform_tools).
+# Android 10 SEM os serviços do Google (AOSP): prova que a assistente não depende do Google (ADR-0002).
+android10 = { pacote = "system-images;android-29;default;x86_64", api = 29, revisao = 8 }
+# Android 16 COM a Play Store: como os celulares de verdade; a B4 instala os apps pela loja.
+android16 = { pacote = "system-images;android-36;google_apis_playstore;x86_64", api = 36, revisao = 7 }
+
 [android.cmdline_tools_arquivos]
 # Só o primeiro passo: o sdkmanager que vem aqui instala os pacotes acima. sha1 publicado pelo Google
 # (dl.google.com/android/repository/repository2-3.xml).

@@ -67,6 +67,31 @@ class Regras(unittest.TestCase):
         v["jdk"]["versao"] = "21.0.12.1+1"
         self.assertTrue(any("não é da versão" in e for e in versoes.conferir_arquivo(v)))
 
+    def test_sem_imagens_dos_emuladores(self):
+        v = self.v()
+        del v["android"]["imagens"]
+        self.assertTrue(any("[android.imagens]" in e for e in versoes.conferir_arquivo(v)))
+
+    def test_imagem_com_pacote_errado(self):
+        v = self.v()
+        v["android"]["imagens"]["android10"]["pacote"] = "android-29-default"
+        self.assertTrue(any("android10: pacote" in e for e in versoes.conferir_arquivo(v)))
+
+    def test_imagem_com_api_diferente_do_pacote(self):
+        v = self.v()
+        v["android"]["imagens"]["android16"]["api"] = 35
+        self.assertTrue(any("android16: api" in e for e in versoes.conferir_arquivo(v)))
+
+    def test_imagem_sem_revisao_exata(self):
+        v = self.v()
+        v["android"]["imagens"]["android10"]["revisao"] = "latest"
+        self.assertTrue(any("revisao" in e for e in versoes.conferir_arquivo(v)))
+
+    def test_falta_imagem_da_api_minima(self):
+        v = self.v()
+        v["android"]["api_minima"] = 30
+        self.assertTrue(any("API mínima (30)" in e for e in versoes.conferir_arquivo(v)))
+
 
 class Projeto(unittest.TestCase):
     def setUp(self):

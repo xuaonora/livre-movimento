@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Buritelo
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# Os emuladores de referência do Livre Movimento (B2, 0.07.0): Android 10 e Android 16, cada um com
+# 4 GB e com 16 GB de memória. É a FONTE ÚNICA dos perfis: o emuladores.ps1 cria cada emulador a partir
+# daqui e o perfis.py confere este arquivo (parte "python" da verificação, test_emuladores.py).
+# As imagens do sistema (pacote e revisão) ficam no tools/ambiente/versoes.toml, [android.imagens].
+# Trocar um perfil é uma mudança de projeto: muda aqui, roda "emuladores.ps1 criar <perfil> -Recriar"
+# e anota no plano da subfase. O que o emulador não reproduz está em docs/guias/limites-do-emulador.md.
+
+[comum]
+# Tudo igual nos quatro perfis, para que a única diferença entre 4 GB e 16 GB seja a memória.
+# Tela do Samsung Galaxy A71, o primeiro aparelho real (Q-29): 1080 x 2400, 6,7 polegadas (~393 ppp).
+tela_largura = 1080
+tela_altura = 2400
+tela_densidade = 400
+nucleos = 4
+# Espaço interno do aparelho (a partição de dados), em GB.
+armazenamento_gb = 8
+# O aparelho novo já vem em português do Brasil e no fuso de Brasília.
+lingua = "pt-BR"
+fuso = "America/Sao_Paulo"
+# O snapshot limpo, criado pelo "emuladores.ps1 criar" logo depois de ligar o aparelho pela 1ª vez.
+snapshot_limpo = "aparelho-novo"
+# Nomes guardados para as próximas subfases: "agenda-carregada" é criado pela B3, quando a agenda
+# fictícia existir ("emuladores.ps1 salvar <perfil> agenda-carregada").
+snapshots_reservados = ["agenda-carregada"]
+
+# Cada perfil: a imagem (uma chave de [android.imagens] no versoes.toml), a memória em MB e a porta do
+# console do emulador (par, de 5554 a 5584). Com portas fixas, o nome do aparelho no adb é sempre o
+# mesmo: emulator-<porta>.
+[perfis.lm-android10-4gb]
+imagem = "android10"
+memoria_mb = 4096
+porta = 5570
+
+[perfis.lm-android10-16gb]
+imagem = "android10"
+memoria_mb = 16384
+porta = 5572
+
+[perfis.lm-android16-4gb]
+imagem = "android16"
+memoria_mb = 4096
+porta = 5574
+
+[perfis.lm-android16-16gb]
+imagem = "android16"
+memoria_mb = 16384
+porta = 5576

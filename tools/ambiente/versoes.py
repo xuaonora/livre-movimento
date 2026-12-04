@@ -8,6 +8,7 @@ Uso:
 
 Confere:
 - o arquivo tem todos os campos, e cada versão é exata (nada de "latest", "+" de faixa ou "*");
+- as imagens dos emuladores (B2): uma da API mínima e uma da plataforma atual, com a revisão exata;
 - cada sistema atendido tem o link (https, do site oficial) e a soma de verificação do download;
 - os arquivos do projeto que também dizem uma versão usam a mesma: o gradle-wrapper.properties
   (versão e soma do Gradle), o rust-toolchain.toml (versão, alvos e componentes do Rust) e os
@@ -104,6 +105,7 @@ def conferir_arquivo(v: dict) -> list[str]:
         erros.append("[gradle] sha256 não é uma soma sha256 (64 letras de 0-9 e a-f)")
     if not v["rust"]["alvos"]:
         erros.append("[rust] alvos está vazio")
+    erros += conferir_imagens(v)
 
     downloads = [
         ("jdk", v.get("jdk", {}).get("arquivos", {}), "sha256", SHA256),
@@ -125,6 +127,36 @@ def conferir_arquivo(v: dict) -> list[str]:
             for sistema, item in tabela.items():
                 if nome_arquivo not in item.get("url", ""):
                     erros.append(f"jdk {sistema}: o link não é da versão {v['jdk']['versao']}")
+    return erros
+
+
+PACOTE_IMAGEM = re.compile(r"^system-images;android-(\d+);([a-z_]+);(x86_64|arm64-v8a)$")
+
+
+def conferir_imagens(v: dict) -> list[str]:
+    """As imagens dos emuladores de referência (B2): uma por ponta, a mínima e a atual."""
+    erros: list[str] = []
+    imagens = v.get("android", {}).get("imagens")
+    if not isinstance(imagens, dict) or not imagens:
+        return ["falta [android.imagens] (as imagens dos emuladores, B2)"]
+    apis = set()
+    for nome, img in imagens.items():
+        m = PACOTE_IMAGEM.match(str(img.get("pacote", "")))
+        if not m:
+            erros.append(f"[android.imagens] {nome}: pacote devia ser 'system-images;android-<API>;<tipo>;<cpu>'")
+            continue
+        if img.get("api") != int(m.group(1)):
+            erros.append(f"[android.imagens] {nome}: api não bate com o pacote ({m.group(1)})")
+        revisao = img.get("revisao")
+        if not isinstance(revisao, int) or isinstance(revisao, bool) or revisao < 1:
+            erros.append(f"[android.imagens] {nome}: revisao devia ser um número inteiro exato")
+        apis.add(img.get("api"))
+    minima = v.get("android", {}).get("api_minima")
+    atual = int(str(v.get("android", {}).get("plataforma", "android-0")).split("-")[-1] or 0)
+    if minima not in apis:
+        erros.append(f"[android.imagens]: falta uma imagem da API mínima ({minima})")
+    if atual not in apis:
+        erros.append(f"[android.imagens]: falta uma imagem da plataforma atual ({atual})")
     return erros
 
 
