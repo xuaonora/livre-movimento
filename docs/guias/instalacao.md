@@ -68,7 +68,7 @@ pwsh tools/ambiente/instalar.ps1 -Pasta <pasta>
 O que ele faz, nesta ordem (e o que você faria à mão, se preferir: veja "Instalar à mão", no fim):
 
 - **Passo 3 · JDK:** baixa o Eclipse Temurin da versão fixa, confere a soma sha256 e abre em `<pasta>/jdk-<versão>`.
-- **Passo 4 · Android SDK:** baixa as cmdline-tools do Google, confere a soma e instala, pelo `sdkmanager`, a plataforma, as build-tools, as platform-tools, o emulador e o **NDK**, em `<pasta>/android-sdk`. Na primeira vez, o Google pede que você **leia e aceite as licenças** do Android SDK: responda `y` a cada uma.
+- **Passo 4 · Android SDK:** baixa as cmdline-tools do Google, confere a soma e instala, pelo `sdkmanager`, a plataforma, as build-tools, as platform-tools, o emulador e o **NDK**, em `<pasta>/android-sdk`. Antes, o script mostra o link dos [termos do Android SDK](https://developer.android.com/studio/terms) e pergunta se você **leu e aceita**: responda `s`. (Desde a versão 24.0, o próprio `sdkmanager` aceita os termos sozinho na primeira instalação, sem perguntar; por isso a pergunta vem do script.)
 - **Passo 5 · Rust e Python:** instala o `rustup` e o Rust da versão fixa, com os alvos Android, o `rustfmt` e o `clippy`, em `<pasta>/rust`. Também cria um Python só do projeto, em `<pasta>/python`, com o `ruff` e o `reuse` que a verificação usa.
 
 O script **não muda nada fora da `<pasta>`**: nem as variáveis do sistema, nem o PATH fixo, nem um Rust ou um Java que você já tenha. Ele instala só o que falta, então pode rodar de novo sem medo. Já tem um Android SDK? Use `-AndroidSdk <pasta do SDK>`, e o script só completa o que falta. Para um JDK que já esteja instalado na versão certa, use `-Jdk <pasta do JDK>`.
@@ -142,7 +142,7 @@ O `instalar.ps1` só junta os passos abaixo. Quem quiser, ou precisar, faz assim
 
 1. **JDK:** baixe o arquivo do seu sistema em `[jdk.arquivos]` e confira a soma (`Get-FileHash <arquivo> -Algorithm SHA256`). Abra-o numa pasta e aponte o `JAVA_HOME` para ela (no macOS, para `Contents/Home`).
 2. **cmdline-tools:** baixe o arquivo de `[android.cmdline_tools_arquivos]` e confira a soma (`-Algorithm SHA1`). Abra-o e mova a pasta `cmdline-tools` para `<sdk>/cmdline-tools/latest`.
-3. **Pacotes do Android:** `sdkmanager --sdk_root=<sdk> --licenses`, e depois `sdkmanager --sdk_root=<sdk> "platforms;<plataforma>" "build-tools;<build_tools>" platform-tools emulator "ndk;<ndk>"` (no PowerShell do Windows, cada pacote entre `'"…"'`). Aponte o `ANDROID_HOME` para `<sdk>`.
+3. **Pacotes do Android:** leia os [termos do Android SDK](https://developer.android.com/studio/terms) (instalar um pacote é aceitá-los) e rode `sdkmanager --sdk_root=<sdk> "platforms;<plataforma>" "build-tools;<build_tools>" platform-tools emulator "ndk;<ndk>"` (no PowerShell do Windows, cada pacote entre `'"…"'`). Aponte o `ANDROID_HOME` para `<sdk>`.
 4. **Rust:** instale o `rustup` pelo [rustup.rs](https://rustup.rs) com `--default-toolchain <versão>` (no Windows, também `--default-host x86_64-pc-windows-gnu`, que não precisa do Visual Studio). Depois, `rustup target add <alvos>` e `rustup component add rustfmt clippy`.
 5. **Python:** `python3.12 -m venv <pasta>/python`, e depois o `pip install` das versões de `[python.pacotes]` dentro dele.
 6. Ponha no PATH: `<venv>/bin` (no Windows, `Scripts`), `$JAVA_HOME/bin`, o `bin` do cargo, `<sdk>/platform-tools`, `<sdk>/emulator` e `<sdk>/cmdline-tools/latest/bin`. Depois, siga do passo 6.
