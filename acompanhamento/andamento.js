@@ -609,6 +609,20 @@ window.ANDAMENTO = {
    "verificacao": "pwsh tools/verificar.ps1 no main; git rev-parse v0.05.0; leitura do relatório e das evidências.",
    "pendente": "Nenhum problema na entrega. O main segue com as duas linhas da captação sem commit (docs/LEIA-ME.md e docs/metodo/organizacao.md), como o dono deixou; esta sessão não as leva em nenhum commit.",
    "proximo": "Plano da 0.06.0 · B1 · Máquina de desenvolvimento."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.06.0",
+   "subfase": "B1",
+   "tipo": "decisão",
+   "titulo": "O dono deu o 'pode ir' da B1 e autorizou aceitar as licenças do Android SDK na máquina limpa",
+   "feito": [
+    "Resposta do dono ao plano: 'Pode ir, como propôs'. Entram a prova de compilação em tools/ambiente/prova/ (a C1 troca pelo app), a máquina limpa simulada aqui (B:\\maquina-limpa) mais o CI em Windows, Linux e macOS, e os downloads das ferramentas (uns 3 a 4 GB, fora da pasta do projeto).",
+    "Resposta do dono sobre as licenças: 'Pode aceitar por mim'. O instalador roda com -AceitarLicencas na máquina limpa; são as licenças do Android SDK do Google, já aceitas por ele no B:\\Android\\Sdk."
+   ],
+   "verificacao": "Respostas do dono no chat, em 04/12/2026.",
+   "pendente": "Nada desta decisão.",
+   "proximo": "Seguir o guia na máquina limpa (etapa 6)."
   }
  ]
 };
