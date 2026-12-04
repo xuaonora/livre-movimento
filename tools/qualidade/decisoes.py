@@ -10,7 +10,8 @@ Em docs/decisoes/:
   Data, Dono, Subfases e ADR, e as seções "Pergunta" e "Resposta do dono" preenchidas;
 - as Subfases de cada registro são exatamente as do catálogo que citam aquela pergunta;
 - uma pergunta "em aberto" está nas decisões abertas do andamento.js, e uma "decidida" não está;
-- ADR-NNNN-<tema>.md: números em ordem, sem pular nem repetir; título "# ADR-NNNN · ..."; os campos Situação,
+- ADR-NNNN-<tema>.md: número sem repetir (ADR-0000 a ADR-0023 seguem a seção 22 do Documento de Projeto);
+  título "# ADR-NNNN · ..."; os campos Situação,
   Data, Dono, Perguntas e Aprovação; as seções Contexto, Decisão e Consequências preenchidas; um ADR aceito
   tem aprovação com data, um proposto ainda não tem;
 - pergunta e ADR apontam um para o outro;
@@ -147,9 +148,6 @@ def conferir(raiz=RAIZ):
         for secao in ("Contexto", "Decisão", "Consequências"):
             if not secoes.get(secao):
                 achados.append(f"{caminho.name}: falta a seção '## {secao}' preenchida")
-    numeros = sorted(int(n) for n in adrs)
-    if numeros and numeros != list(range(1, len(numeros) + 1)):
-        achados.append(f"os ADRs precisam ir de ADR-0001 em diante, sem pular: há {', '.join(f'{n:04d}' for n in numeros)}")
     for numero, (caminho, campos) in sorted(adrs.items()):
         situacao = campos.get("Situação", "")
         aprovacao = campos.get("Aprovação", "")

@@ -11,12 +11,17 @@ O **registro de decisões** do Livre Movimento (A4): cada decisão tem registro,
 
 **Por que as issues são arquivos, e não issues do GitHub** (decisão do dono, 03/12/2026): o repositório já é público, então qualquer pessoa lê; tudo continua pelo terminal, sem depender de login no GitHub; e o histórico de cada decisão fica no git, junto com o código. Cada registro leva o rótulo `decisão-do-autor`.
 
-**Como propor uma decisão nova:** copie o [modelo](modelo-adr.md) com o próximo número, situação `proposto`, e leve ao dono. Pergunta nova para o dono entra como `perguntas/Q-38.md` em diante. Rode `python tools/qualidade/decisoes.py`: ele confere os campos, as ligações entre perguntas, ADRs e subfases do catálogo, e se esta lista está completa.
+**Como propor uma decisão nova:** copie o [modelo](modelo-adr.md) com o próximo número livre (de `ADR-0024` em diante), situação `proposto`, e leve ao dono. Pergunta nova para o dono entra como `perguntas/Q-38.md` em diante. Rode `python tools/qualidade/decisoes.py`: ele confere os campos, as ligações entre perguntas, ADRs e subfases do catálogo, e se esta lista está completa.
 
 ## ADRs
 
+A numeração segue a seção 22 do Documento de Projeto, que já lista as decisões ADR00 a ADR23: a ADR06 de lá é a `ADR-0006` daqui. Os números de 0000 a 0023 ficam reservados a elas e entram nesta pasta quando a subfase que mexe em cada uma chegar. ADR novo começa em `ADR-0024`.
+
 | ADR | Decisão | Situação |
 | --- | --- | --- |
+| [ADR-0001](ADR-0001-ia-do-zero.md) | Toda a IA é do projeto, feita do zero | proposto |
+| [ADR-0002](ADR-0002-local-primeiro.md) | Local primeiro: tudo no celular, internet só pelo portão externo | proposto |
+| [ADR-0006](ADR-0006-confirmacao-antes-de-enviar.md) | Confirmação antes de enviar: nenhuma mensagem nova sai sem o "sim" | proposto |
 
 ## Perguntas
 

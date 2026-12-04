@@ -170,10 +170,16 @@ class Adrs(Base):
         self.escrever_q("Q-20", adr="ADR-0009")
         self.assertAchado("aponta para ADR-0009, que não existe")
 
-    def test_numero_pulado(self):
+    def test_numero_com_intervalo_passa(self):
         self.com_adr()
-        self.escrever_adr("ADR-0003-x.md", adr("0003", "—"))
-        self.assertAchado("sem pular")
+        self.escrever_adr("ADR-0006-x.md", adr("0006", "—"))
+        self.escrever_indice([("ADR-0001-ia-do-zero.md", "proposto"), ("ADR-0006-x.md", "proposto")])
+        self.assertEqual(self.achados(), [])
+
+    def test_numero_repetido(self):
+        self.com_adr()
+        self.escrever_adr("ADR-0001-outro.md", adr("0001", "—"))
+        self.assertAchado("se repete")
 
     def test_situacao_invalida(self):
         self.com_adr("talvez")
