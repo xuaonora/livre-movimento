@@ -2,11 +2,11 @@
 
 | Campo | Valor |
 | --- | --- |
-| Situação | proposto |
+| Situação | aceito |
 | Data | 2026-12-03 |
 | Dono | João Pedro Nora Bueno, o autor |
 | Perguntas | [Q-13](perguntas/Q-13.md), [Q-15](perguntas/Q-15.md), [Q-18](perguntas/Q-18.md) |
-| Aprovação | — |
+| Aprovação | 2026-12-04, pelo autor no chat da sessão da E1 (diário da 0.05.0) |
 
 Nasce na E1 (0.05.0). É a primeira decisão nova do registro: não está entre as ADR00 a ADR23 da seção 22 do Documento de Projeto, mas junta o que ele diz nas seções 13 (governança dos dados), 17 (LGPD) e 23 ("nenhum dado pessoal de usuário entra no repositório").
 

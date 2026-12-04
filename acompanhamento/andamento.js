@@ -19,7 +19,7 @@
 // - Escreva em português simples, como para o dono, que não é programador.
 
 window.ANDAMENTO = {
- "atualizado": "2026-12-03",
+ "atualizado": "2026-12-04",
  "versao_atual": "0.04.0",
  "proxima": {
   "subfase": "E1",
@@ -102,7 +102,8 @@ window.ANDAMENTO = {
    "tarefas": [
     1,
     2,
-    3
+    3,
+    4
    ],
    "relatorio": "docs/fases/relatorio-0.05.0.md"
   }
@@ -548,6 +549,20 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando (parte do CI): 7 arquivos fora da política recusados pelo gancho; a verificação falhou com eles e passou sem eles. 5 merges pelo gancho. verificar.ps1: 10 partes passam, 3 puladas, 122 testes; conferir.py passa; 113 .md sem link quebrado. Evidências em docs/fases/evidencias-0.05.0/.",
    "pendente": "A aprovação do ADR-0024 pelo dono (tarefa 4 e a outra metade do pronto quando). O CI do GitHub só roda depois do push.",
    "proximo": "Aprovação do dono: o ADR-0024, o merge e a tag v0.05.0."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.05.0",
+   "subfase": "E1",
+   "tipo": "decisão",
+   "titulo": "O dono aprovou o ADR-0024, o merge e a tag",
+   "feito": [
+    "Resposta do dono no chat: 'Aprovado, pode fechar'.",
+    "ADR-0024 · Política de dados de desenvolvimento passou de proposto para aceito."
+   ],
+   "verificacao": "decisoes.py: 37 perguntas, 4 ADRs, todos aceitos.",
+   "pendente": "Nada da E1. O push do main e da tag fica com o dono.",
+   "proximo": "Merge no main e tag v0.05.0."
   }
  ]
 };

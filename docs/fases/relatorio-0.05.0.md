@@ -28,7 +28,7 @@ Agora está escrito o que pode e o que não pode entrar no projeto como dado, e 
 
 | Critério do catálogo | Como foi medido | Resultado |
 | --- | --- | --- |
-| A política está aprovada pelo autor | O ADR-0024 está `proposto`, esperando a sua resposta | **Espera você** |
+| A política está aprovada pelo autor | Você respondeu "Aprovado, pode fechar" no chat (04/12); o ADR-0024 passou a `aceito` e `decisoes.py` mostra 4 ADRs aceitos | **Passou** |
 | O CI barra arquivo fora dela | Tentei commitar 7 arquivos proibidos, um de cada vez: um peso `.onnx`, um dado de teste sem a marca, uma ficha "a conferir", uma base NC marcada para treino, um CPF, uma conversa exportada e um `.parquet`. O gancho recusou os 7. Com eles no índice, a verificação (o mesmo script que o CI roda) falhou; sem eles, passou. Detalhes em [pronto-quando.md](evidencias-0.05.0/pronto-quando.md) | **Passou** |
 
 Os 5 "PRs" entraram no branch da fase pelo gancho, cada um com a verificação completa passando:
@@ -44,7 +44,7 @@ Os 5 "PRs" entraram no branch da fase pelo gancho, cada um com a verificação c
 ## Verificação
 
 - `pwsh tools/verificar.ps1`: tudo certo. 10 partes passaram, uma delas nova (a política de dados), e 3 foram puladas (app, emulador e Rust, que ainda não existem). Rodaram 122 testes Python em 6 arquivos, contra 75 na 0.04.0.
-- `python acompanhamento/conferir.py`: Tudo certo. `python tools/qualidade/decisoes.py`: 37 perguntas e 4 ADRs (3 aceitos e o ADR-0024 proposto).
+- `python acompanhamento/conferir.py`: Tudo certo. `python tools/qualidade/decisoes.py`: 37 perguntas e 4 ADRs, todos aceitos (o ADR-0024 desde a sua aprovação, 04/12).
 - Todos os commits do branch estão assinados (DCO). Os links dos 113 arquivos `.md` foram conferidos e nenhum está quebrado.
 - Evidências em [evidencias-0.05.0/](evidencias-0.05.0/):
   - [pronto-quando.md](evidencias-0.05.0/pronto-quando.md): os 7 casos recusados, a verificação falhando e depois passando;
@@ -77,8 +77,8 @@ O `main` tinha as duas linhas da captação sem commit, como você tinha decidid
 
 ## Decisões que precisam do dono
 
-- **Aprovar o ADR-0024** (a política inteira). É o que falta para o "pronto quando".
-- Depois disso, o merge no `main` e a tag `v0.05.0`. O push fica com você, quando quiser.
+- **ADR-0024:** aprovado por você em 04/12, com o merge no `main` e a tag `v0.05.0`.
+- **O push** do `main` e da tag fica com você, quando quiser.
 
 ## Próxima subfase
 

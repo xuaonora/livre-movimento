@@ -37,7 +37,7 @@ Este plano só tem o que está nas tarefas do catálogo, nas decisões do dono (
 | Pesos de modelo no git | Barrados, os prontos e os do projeto: os do projeto serão publicados como anexo de versão, numa subfase futura |
 | **Bases com licença "não comercial" (NC)** | **Decidido pelo dono (03/12):** proibidas para treinar os modelos do produto, porque a licença dupla (Q-19) vende o motor e os pesos; podem ser usadas só para medir (avaliação), sem os pesos aprenderem com elas |
 | **Prazo de guarda da fala de voluntários** | **Decidido pelo dono (03/12):** o prazo do protocolo aprovado no CEP, no máximo 5 anos depois do fim da pesquisa (a guarda que a Resolução CNS 466/2012 pede, a confirmar com o CEP), e apagamento em até 30 dias quando a pessoa retira o consentimento, inclusive das cópias de trabalho. Modelos já treinados não são refeitos, mas o próximo treino já sai sem os dados dela |
-| **Aprovação do ADR-0024** | **Espera o dono** (tarefa 4 e "pronto quando") |
+| **Aprovação do ADR-0024** | **Aprovado pelo dono (04/12):** "Aprovado, pode fechar"; o ADR passou a `aceito` |
 
 Decisões de peso grande (CLAUDE.md, seção 3, item 3) ficam marcadas "espera o dono" até ele responder.
 
@@ -72,4 +72,4 @@ Cada etapa entra no branch da fase como um "PR" (`pr/e1-NN-<tema>`, `git merge -
 - [x] Etapa 5 · Documentos (03/12, PR 05): CONTRIBUTING, `tools/LEIA-ME.md`, LEIA-ME da raiz e a organização (só a linha de `data\`; as linhas da captação seguem sem commit, como estavam).
 - [x] Etapa 6 · Pronto quando medido (03/12): os 7 arquivos fora da política foram recusados pelo gancho; com eles no índice a verificação falhou, sem eles passou (`evidencias-0.05.0/pronto-quando.md`). Falta a aprovação do ADR-0024.
 - [x] Revisão e relatório (03/12): verificação completa (10 partes, 3 puladas, 122 testes), `conferir.py`, 113 `.md` sem link quebrado; `relatorio-0.05.0.md`. Esperando o dono aprovar o ADR-0024.
-- [ ] Aprovação do dono, merge e tag `v0.05.0`.
+- [x] Aprovação do dono (04/12): ADR-0024 `aceito`; `decisoes.py` mostra 4 ADRs aceitos. Merge no `main` e tag `v0.05.0`.
