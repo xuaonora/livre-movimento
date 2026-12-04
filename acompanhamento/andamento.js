@@ -94,7 +94,7 @@ window.ANDAMENTO = {
    "tag": "v0.04.0"
   },
   "E1": {
-   "situacao": "em andamento",
+   "situacao": "em revisão",
    "versao": "0.05.0",
    "inicio": "2026-12-03",
    "branch": "fase/0.05.0-e1",
@@ -103,7 +103,8 @@ window.ANDAMENTO = {
     1,
     2,
     3
-   ]
+   ],
+   "relatorio": "docs/fases/relatorio-0.05.0.md"
   }
  },
  "decisoes_abertas": [
@@ -531,6 +532,22 @@ window.ANDAMENTO = {
    "verificacao": "Resposta do dono no chat, em 03/12/2026.",
    "pendente": "A aprovação do ADR-0024 em si, no fim da subfase.",
    "proximo": "Etapa 1 · Barreira."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.05.0",
+   "subfase": "E1",
+   "tipo": "andamento",
+   "titulo": "E1 entregue para revisão do dono",
+   "feito": [
+    "ADR-0024 · Política de dados de desenvolvimento, proposto: regra base (só dados fictícios), bases abertas (ficha com origem e licença conferida; NC só para avaliação) e voluntários (nada antes da Q-15 e do CEP; guarda de até 5 anos; apagamento em 30 dias).",
+    "Barreira de commit: também pesos de modelo, arquivos de base, compactados, CPF sem 'fictício' e conversas exportadas.",
+    "Conferidor novo tools/qualidade/dados.py (22 testes) no gancho de commit, na verificação e no CI.",
+    "Modelo de ficha em data/bases/, pastas data/ficticios e data/bases com LEIA-ME; Q-13, Q-15 e Q-18 ligadas ao ADR-0024; documentos atualizados."
+   ],
+   "verificacao": "Pronto quando (parte do CI): 7 arquivos fora da política recusados pelo gancho; a verificação falhou com eles e passou sem eles. 5 merges pelo gancho. verificar.ps1: 10 partes passam, 3 puladas, 122 testes; conferir.py passa; 113 .md sem link quebrado. Evidências em docs/fases/evidencias-0.05.0/.",
+   "pendente": "A aprovação do ADR-0024 pelo dono (tarefa 4 e a outra metade do pronto quando). O CI do GitHub só roda depois do push.",
+   "proximo": "Aprovação do dono: o ADR-0024, o merge e a tag v0.05.0."
   }
  ]
 };

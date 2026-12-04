@@ -70,6 +70,6 @@ Cada etapa entra no branch da fase como um "PR" (`pr/e1-NN-<tema>`, `git merge -
 - [x] Etapa 3 · Modelo da ficha (03/12, PR 03): `data/bases/modelo-ficha.md` e os LEIA-ME de `data/`, `data/ficticios/` e `data/bases/`.
 - [x] Etapa 4 · ADR-0024 (03/12, PR 04): `proposto`; Q-13, Q-15 e Q-18 apontam para ele; `decisoes.py` mostra 4 ADRs.
 - [x] Etapa 5 · Documentos (03/12, PR 05): CONTRIBUTING, `tools/LEIA-ME.md`, LEIA-ME da raiz e a organização (só a linha de `data\`; as linhas da captação seguem sem commit, como estavam).
-- [ ] Etapa 6 · Pronto quando medido.
-- [ ] Revisão e relatório.
+- [x] Etapa 6 · Pronto quando medido (03/12): os 7 arquivos fora da política foram recusados pelo gancho; com eles no índice a verificação falhou, sem eles passou (`evidencias-0.05.0/pronto-quando.md`). Falta a aprovação do ADR-0024.
+- [x] Revisão e relatório (03/12): verificação completa (10 partes, 3 puladas, 122 testes), `conferir.py`, 113 `.md` sem link quebrado; `relatorio-0.05.0.md`. Esperando o dono aprovar o ADR-0024.
 - [ ] Aprovação do dono, merge e tag `v0.05.0`.
