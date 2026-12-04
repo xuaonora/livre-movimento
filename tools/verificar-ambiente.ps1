@@ -133,6 +133,12 @@ function Pasta-Sdk {
     return $null
 }
 
+function Comando-Sdkmanager([string]$Pacote) {
+    # No PowerShell do Windows, o sdkmanager.bat corta o nome no ";" se ele não for entre aspas duplas.
+    $id = if ($IsWindows) { "'`"$Pacote`"'" } else { "`"$Pacote`"" }
+    return "rode de novo o tools/ambiente/instalar.ps1, ou: sdkmanager $id"
+}
+
 function Pasta-CmdlineTools([string]$Sdk, [string]$Versao) {
     # O sdkmanager põe a versão fixa em cmdline-tools/<versão>; a primeira instalação, à mão, fica em latest.
     foreach ($pasta in @($Versao, 'latest')) {
@@ -161,9 +167,9 @@ function Parte-Android($V) {
         $nome, $arquivo, $quer, $id = $p
         $tem = Ler-Propriedade $arquivo 'Pkg.Revision'
         if (-not $tem) {
-            Anotar 'falta' "Android: $nome" 'não instalado' "sdkmanager `"$id`""
+            Anotar 'falta' "Android: $nome" 'não instalado' (Comando-Sdkmanager $id)
         } elseif ($quer -and $tem -ne $quer -and -not $tem.StartsWith("$quer.") -and -not $quer.StartsWith("$tem.")) {
-            Anotar 'falta' "Android: $nome" "$tem (o projeto usa $quer)" "sdkmanager `"$id`""
+            Anotar 'falta' "Android: $nome" "$tem (o projeto usa $quer)" (Comando-Sdkmanager $id)
         } else {
             Anotar 'ok' "Android: $nome" $tem
         }
@@ -175,7 +181,7 @@ function Parte-Emulador($V) {
     $exe = if ($IsWindows) { 'emulator.exe' } else { 'emulator' }
     $emulador = if ($sdk) { Join-Path $sdk "emulator/$exe" } else { $null }
     if (-not $emulador -or -not (Test-Path -LiteralPath $emulador)) {
-        Anotar 'falta' 'Emulador' 'não instalado' 'sdkmanager "emulator"'
+        Anotar 'falta' 'Emulador' 'não instalado' (Comando-Sdkmanager 'emulator')
         return
     }
     Anotar 'ok' 'Emulador' (Ler-Propriedade (Join-Path $sdk 'emulator/source.properties') 'Pkg.Revision')
