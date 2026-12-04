@@ -108,6 +108,14 @@ window.ANDAMENTO = {
    "relatorio": "docs/fases/relatorio-0.05.0.md",
    "fim": "2026-12-04",
    "tag": "v0.05.0"
+  },
+  "B1": {
+   "situacao": "em andamento",
+   "versao": "0.06.0",
+   "inicio": "2026-12-04",
+   "branch": "fase/0.06.0-b1",
+   "plano": "docs/fases/plano-0.06.0-B1-ambiente.md",
+   "tarefas": []
   }
  },
  "decisoes_abertas": [
@@ -582,6 +590,21 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido: o dono aprovou o ADR-0024 no chat (decisoes.py: 4 ADRs aceitos); 7 arquivos fora da política recusados pelo gancho, a verificação falhou com eles e passou sem eles. 5 merges de etapa e o merge no main passaram pela verificação completa (10 partes, 3 puladas, 122 testes). conferir.py passa; nenhum link quebrado. Evidências em docs/fases/evidencias-0.05.0/.",
    "pendente": "O CI do GitHub só roda com estas regras depois do push, que é com o dono. O prazo de 5 anos precisa ser confirmado com o CEP quando houver protocolo. A F1 define onde ficam as bases baixadas. As duas linhas da captação seguem sem commit.",
    "proximo": "0.06.0 · B1 · Máquina de desenvolvimento"
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.06.0",
+   "subfase": "B1",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.05.0 (política de dados)",
+   "feito": [
+    "Rodei a verificação completa no main (4108213): tudo certo, 9 partes passaram e 4 foram puladas (DCO no main, app, emulador e Rust), 122 testes Python.",
+    "Conferi que existe o que o diário diz: o ADR-0024 (aceito), tools/qualidade/dados.py com os testes, data/bases/modelo-ficha.md, as evidências (pronto-quando.md, verificacao.md, merge-main.md e os 5 merges) e a tag v0.05.0, que aponta para o merge da 0.05.0.",
+    "O 'pronto quando' da E1 foi medido: a aprovação do dono está no diário e os 7 arquivos fora da política foram recusados, com a saída em evidencias-0.05.0/pronto-quando.md."
+   ],
+   "verificacao": "pwsh tools/verificar.ps1 no main; git rev-parse v0.05.0; leitura do relatório e das evidências.",
+   "pendente": "Nenhum problema na entrega. O main segue com as duas linhas da captação sem commit (docs/LEIA-ME.md e docs/metodo/organizacao.md), como o dono deixou; esta sessão não as leva em nenhum commit.",
+   "proximo": "Plano da 0.06.0 · B1 · Máquina de desenvolvimento."
   }
  ]
 };
