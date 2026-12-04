@@ -110,7 +110,7 @@ window.ANDAMENTO = {
    "tag": "v0.05.0"
   },
   "B1": {
-   "situacao": "em andamento",
+   "situacao": "em revisão",
    "versao": "0.06.0",
    "inicio": "2026-12-04",
    "branch": "fase/0.06.0-b1",
@@ -118,8 +118,10 @@ window.ANDAMENTO = {
    "tarefas": [
     1,
     2,
-    3
-   ]
+    3,
+    4
+   ],
+   "relatorio": "docs/fases/relatorio-0.06.0.md"
   }
  },
  "decisoes_abertas": [
@@ -623,6 +625,23 @@ window.ANDAMENTO = {
    "verificacao": "Respostas do dono no chat, em 04/12/2026.",
    "pendente": "Nada desta decisão.",
    "proximo": "Seguir o guia na máquina limpa (etapa 6)."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.06.0",
+   "subfase": "B1",
+   "tipo": "andamento",
+   "titulo": "B1 entregue para a revisão do dono",
+   "feito": [
+    "Arquivo de versões tools/ambiente/versoes.toml (JDK 21.0.13, Android 36, NDK r30, Gradle 9.9.3, plugin do Android 9.5.3, Kotlin 2.5.0, Python 3.12, Rust 1.100.1), conferido pela parte 'versoes' da verificação.",
+    "Guia docs/guias/instalacao.md para Windows, Linux e macOS; instalador tools/ambiente/instalar.ps1; conferidor tools/verificar-ambiente.ps1; prova de compilação em tools/ambiente/prova/ (app que chama uma função Rust).",
+    "Workflow ambiente.yml (o guia do zero em Windows, Linux e macOS do GitHub) e as versões fixas no ci.yml.",
+    "Máquina limpa no Windows: a 1ª tentativa falhou nas licenças do Android SDK (o cmdline-tools 24.0 não pergunta mais); instalador e guia corrigidos; a 2ª passou nos 10 passos.",
+    "Esta máquina pronta: NDK e cmdline-tools 24.0 no SDK de sempre; Rust e Python do projeto numa pasta própria (B:/ferramentas), sem tocar no Rust do Buritelo."
+   ],
+   "verificacao": "Pronto quando medido no Windows: os 10 passos do guia numa máquina limpa simulada (evidencias-0.06.0/maquina-limpa-windows.md). 8 merges de etapa pela verificação completa (11 partes, 3 puladas, 165 testes). conferir.py passa; 129 arquivos .md sem link quebrado. A prova rodou no emulador (captura nas evidências).",
+   "pendente": "Linux e macOS só no CI, que roda depois do push (com o dono). As pastas B:/maquina-limpa e B:/maquina-limpa-2 ficam para o dono apagar. As linhas da captação seguem sem commit.",
+   "proximo": "Aprovação do dono, merge no main e tag v0.06.0."
   }
  ]
 };
