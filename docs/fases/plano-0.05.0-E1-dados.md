@@ -35,8 +35,8 @@ Este plano só tem o que está nas tarefas do catálogo, nas decisões do dono (
 | Como se marca um dado fictício | Arquivo de dado dentro de `data/ficticios/` com a palavra "fictício" no cabeçalho; número de telefone ou CPF só com "fictício" na mesma linha (a regra que a barreira já usa para telefone) |
 | Onde ficam as bases baixadas | Fora da pasta do projeto, num lugar que a F1 define; no git, só a ficha e o resumo (hash) de cada arquivo |
 | Pesos de modelo no git | Barrados, os prontos e os do projeto: os do projeto serão publicados como anexo de versão, numa subfase futura |
-| **Bases com licença "não comercial" (NC)** | **Espera o dono.** Proposta: proibidas para treinar os modelos do produto, porque a licença dupla (Q-19) vende o motor e os pesos; podem ser usadas só para medir (avaliação), sem os pesos aprenderem com elas |
-| **Prazo de guarda da fala de voluntários** | **Espera o dono.** Proposta: o prazo do protocolo aprovado no CEP, no máximo 5 anos depois do fim da pesquisa (a guarda que a Resolução CNS 466/2012 pede, a confirmar com o CEP), e apagamento em até 30 dias quando a pessoa retira o consentimento, inclusive das cópias de trabalho. Modelos já treinados não são refeitos, mas o próximo treino já sai sem os dados dela |
+| **Bases com licença "não comercial" (NC)** | **Decidido pelo dono (03/12):** proibidas para treinar os modelos do produto, porque a licença dupla (Q-19) vende o motor e os pesos; podem ser usadas só para medir (avaliação), sem os pesos aprenderem com elas |
+| **Prazo de guarda da fala de voluntários** | **Decidido pelo dono (03/12):** o prazo do protocolo aprovado no CEP, no máximo 5 anos depois do fim da pesquisa (a guarda que a Resolução CNS 466/2012 pede, a confirmar com o CEP), e apagamento em até 30 dias quando a pessoa retira o consentimento, inclusive das cópias de trabalho. Modelos já treinados não são refeitos, mas o próximo treino já sai sem os dados dela |
 | **Aprovação do ADR-0024** | **Espera o dono** (tarefa 4 e "pronto quando") |
 
 Decisões de peso grande (CLAUDE.md, seção 3, item 3) ficam marcadas "espera o dono" até ele responder.
@@ -64,7 +64,7 @@ Cada etapa entra no branch da fase como um "PR" (`pr/e1-NN-<tema>`, `git merge -
 
 ## Andamento
 
-- [x] Plano escrito (03/12/2026). Auditoria da A4 registrada no diário. Esperando o "pode ir" do dono.
+- [x] Plano escrito (03/12/2026). Auditoria da A4 registrada no diário. O dono deu o "pode ir" e aprovou as duas propostas (NC só para medir; guarda de até 5 anos e apagamento em 30 dias).
 - [ ] Etapa 1 · Barreira.
 - [ ] Etapa 2 · Conferidor de dados.
 - [ ] Etapa 3 · Modelo da ficha.

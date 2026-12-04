@@ -512,6 +512,21 @@ window.ANDAMENTO = {
    "verificacao": "pwsh tools/verificar.ps1 e python tools/qualidade/decisoes.py rodados no começo da sessão; arquivos e tag conferidos com git.",
    "pendente": "O main não estava limpo: as duas linhas da captação (docs/LEIA-ME.md e docs/metodo/organizacao.md) seguem sem commit, como a A4 já tinha anotado. Não são da E1 e ficam de fora dos commits desta sessão até o dono decidir. O main está 20 commits à frente do GitHub (push só com o dono).",
    "proximo": "Plano da 0.05.0 · E1 · Política de dados de desenvolvimento."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.05.0",
+   "subfase": "E1",
+   "tipo": "decisão",
+   "titulo": "O dono aprovou o plano da E1 e as duas propostas",
+   "feito": [
+    "Resposta do dono: 'Pode ir', para o plano e para as duas propostas como estavam.",
+    "Bases com licença 'não comercial' (NC): proibidas para treinar os modelos do produto; só podem servir para medir (avaliação), sem os pesos aprenderem com elas.",
+    "Fala de voluntários: guarda pelo prazo do protocolo aprovado no CEP, no máximo 5 anos depois do fim da pesquisa (a confirmar com o CEP); quem retira o consentimento tem os dados apagados em até 30 dias, inclusive das cópias de trabalho; o próximo treino já sai sem eles."
+   ],
+   "verificacao": "Resposta do dono no chat, em 03/12/2026.",
+   "pendente": "A aprovação do ADR-0024 em si, no fim da subfase.",
+   "proximo": "Etapa 1 · Barreira."
   }
  ]
 };
