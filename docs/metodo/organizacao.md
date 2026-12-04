@@ -29,7 +29,7 @@ B:\buritelo - livre movimento\
 ├── ml\                  treino dos modelos M1 a M8, em Python
 ├── runtime\             execução dos modelos no celular, em Rust
 ├── tools\               scripts (pwsh e Python): a verificação (verificar.ps1), os ganchos do git e os conferidores (qualidade\, inclusive o das decisões)
-├── data\                só manifestos e dados fictícios, nunca áudio
+├── data\                só dados fictícios (ficticios\) e as fichas das bases abertas (bases\), pela política de dados (ADR-0024); nunca áudio
 ├── docs\
 │   ├── metodo\          como trabalhamos: prompt padrão, modelos, ajustes, esta organização, o rito do portão
 │   ├── projeto\         o que o dono decidiu (decisões Q-01 a Q-37), como ele escreveu

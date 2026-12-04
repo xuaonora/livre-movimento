@@ -65,11 +65,11 @@ Cada etapa entra no branch da fase como um "PR" (`pr/e1-NN-<tema>`, `git merge -
 ## Andamento
 
 - [x] Plano escrito (03/12/2026). Auditoria da A4 registrada no diário. O dono deu o "pode ir" e aprovou as duas propostas (NC só para medir; guarda de até 5 anos e apagamento em 30 dias).
-- [ ] Etapa 1 · Barreira.
-- [ ] Etapa 2 · Conferidor de dados.
-- [ ] Etapa 3 · Modelo da ficha.
-- [ ] Etapa 4 · ADR-0024.
-- [ ] Etapa 5 · Documentos.
+- [x] Etapa 1 · Barreira (03/12, PR 01): pesos (pela extensão e pelo começo do arquivo), bases, compactados, CPF e conversas exportadas; 45 testes da barreira passam. Achado: a regra da conversa conta 3 linhas no formato de exportação, para não barrar diários com datas.
+- [x] Etapa 2 · Conferidor de dados (03/12, PR 02): `tools/qualidade/dados.py`, 22 testes (um deles faz um commit de verdade pelo gancho); entrou no `pre-commit`, na `verificar.ps1` (parte `dados`) e no `ci.yml`.
+- [x] Etapa 3 · Modelo da ficha (03/12, PR 03): `data/bases/modelo-ficha.md` e os LEIA-ME de `data/`, `data/ficticios/` e `data/bases/`.
+- [x] Etapa 4 · ADR-0024 (03/12, PR 04): `proposto`; Q-13, Q-15 e Q-18 apontam para ele; `decisoes.py` mostra 4 ADRs.
+- [x] Etapa 5 · Documentos (03/12, PR 05): CONTRIBUTING, `tools/LEIA-ME.md`, LEIA-ME da raiz e a organização (só a linha de `data\`; as linhas da captação seguem sem commit, como estavam).
 - [ ] Etapa 6 · Pronto quando medido.
 - [ ] Revisão e relatório.
 - [ ] Aprovação do dono, merge e tag `v0.05.0`.
