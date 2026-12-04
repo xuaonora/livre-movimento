@@ -711,6 +711,21 @@ window.ANDAMENTO = {
    "verificacao": "pwsh tools/verificar.ps1 e pwsh tools/verificar-ambiente.ps1 no main (1b2ab6b), em 04/12/2026.",
    "pendente": "Nenhum problema novo. Seguem as pendências da B1: Linux e macOS só no CI depois do push (com o dono) e as duas linhas da captação sem commit no main (guardadas de lado nos commits desta subfase).",
    "proximo": "Plano da 0.07.0 · B2 · Emuladores de referência."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.07.0",
+   "subfase": "B2",
+   "tipo": "decisão",
+   "titulo": "O dono deu o 'pode ir' no plano da B2",
+   "feito": [
+    "Resposta do dono no chat: 'Pode ir', aceitando o plano como estava, com as duas propostas.",
+    "Snapshot 'agenda carregada': a B2 deixa pronto o comando que salva e volta a qualquer snapshot com nome e reserva o nome; a B3 cria esse snapshot quando a agenda fictícia existir.",
+    "Download: a imagem do Android 10 sem serviços do Google (AOSP x86_64), do site oficial do Google, fora da pasta do projeto."
+   ],
+   "verificacao": "Resposta do dono no chat, em 04/12/2026, sobre docs/fases/plano-0.07.0-B2-emuladores.md.",
+   "pendente": "O ADR-0025 (versão mínima Android 10) entra 'proposto' e espera a aprovação do dono na entrega.",
+   "proximo": "Etapa 1 do plano: o ADR-0025."
   }
  ]
 };
