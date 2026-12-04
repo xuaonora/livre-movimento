@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 Buritelo
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# Versões fixas das ferramentas do Livre Movimento (B1, 0.06.0). É a FONTE ÚNICA: o guia de instalação
+# (docs/guias/instalacao.md), o instalar.ps1, o verificar-ambiente.ps1 e o CI (ambiente.yml) leem daqui.
+# Trocar uma versão é uma mudança de projeto: muda aqui, roda tools/ambiente/test_versoes.py e o
+# verificar-ambiente.ps1, compila a prova e anota no plano da subfase.
+#
+# Sistemas atendidos: Windows x64, Linux x64 e arm64, macOS x64 e arm64 (Apple Silicon).
+# Windows em ARM fica de fora: o JDK 21 desta versão não sai para ele.
+
+[jdk]
+# Eclipse Temurin (Adoptium), o JDK aberto mais usado. O Gradle e o plugin do Android precisam dele.
+distribuicao = "Eclipse Temurin"
+versao = "21.0.13.1+2"
+maior = 21
+
+[jdk.arquivos]
+# sha256 publicado pela Adoptium (api.adoptium.net). O instalar.ps1 recusa o arquivo se a soma não bater.
+windows-x64 = { url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip", sha256 = "bbebea1469996b276683c9299c227b294f85c847039c82633218186a4ad4fbf2" }
+linux-x64 = { url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz", sha256 = "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e" }
+linux-arm64 = { url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz", sha256 = "8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1" }
+macos-x64 = { url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_mac_hotspot_21.0.13.1_2.tar.gz", sha256 = "1b5eff1741bb83d32e2e19aade71452bb42e40f047c01d3e178d438304c9a26d" }
+macos-arm64 = { url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13.1_2.tar.gz", sha256 = "48067f2b7c958ed104a9d8a5749be7d25220b0a356b4d2d1bcfaab3e16ad0b14" }
+
+[android]
+# A versão mínima do app é o Android 10 (API 29), decisão do dono (ajuste de 01/12). A B2 cria os emuladores.
+api_minima = 29
+plataforma = "android-36"
+build_tools = "37.0.0"
+platform_tools = "37.0.3"
+cmdline_tools = "24.0"
+# NDK: compila o código nativo (Rust) para o celular. 30.0.16248370 = r30, a última estável.
+ndk = "30.0.16248370"
+# Memória mínima da máquina para compilar e rodar um emulador de 4 GB ao lado (em GB).
+memoria_minima_gb = 8
+
+[android.cmdline_tools_arquivos]
+# Só o primeiro passo: o sdkmanager que vem aqui instala os pacotes acima. sha1 publicado pelo Google
+# (dl.google.com/android/repository/repository2-3.xml).
+windows-x64 = { url = "https://dl.google.com/android/repository/commandlinetools-win-17093898_latest.zip", sha1 = "967ec3b35648fec8bb5720e2745b04073767a1ce" }
+linux-x64 = { url = "https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip", sha1 = "004febf4fc1c08a429c3a8bb9811ce5b48c69652" }
+linux-arm64 = { url = "https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip", sha1 = "004febf4fc1c08a429c3a8bb9811ce5b48c69652" }
+macos-x64 = { url = "https://dl.google.com/android/repository/commandlinetools-mac_x86_64-17093898_latest.zip", sha1 = "cb496b3939f2e07eb999cf766d5201641c485d2f" }
+macos-arm64 = { url = "https://dl.google.com/android/repository/commandlinetools-mac_arm64-17093898_latest.zip", sha1 = "5b48dd166df0f8c1fd468a2420f1b763df069a9c" }
+
+[gradle]
+# O Gradle não se instala: o wrapper (gradlew) do projeto baixa esta versão sozinho e confere a soma.
+versao = "9.9.3"
+sha256 = "4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
+plugin_android = "9.5.3"
+kotlin = "2.5.0"
+
+[python]
+# Só o número maior.menor: a correção (3.12.x) muda de um sistema para outro sem mudar o resultado.
+versao = "3.12"
+
+[python.pacotes]
+# Ferramentas da verificação (tools/verificar.ps1). O instalar.ps1 instala estas versões com o pip.
+ruff = "0.17.6"
+reuse = "6.3.0"
+
+[rust]
+# Rust do projeto, instalado pelo rustup numa pasta própria (nunca o Rust de outro projeto da máquina).
+versao = "1.100.1"
+# No Windows, o Rust usa o alvo GNU, que não precisa do Visual Studio.
+host_windows = "x86_64-pc-windows-gnu"
+# Os alvos Android: arm64-v8a (os celulares) e x86_64 (o emulador).
+alvos = ["aarch64-linux-android", "x86_64-linux-android"]
+componentes = ["rustfmt", "clippy"]
