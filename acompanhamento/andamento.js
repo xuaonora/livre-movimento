@@ -75,6 +75,14 @@ window.ANDAMENTO = {
    "relatorio": "docs/fases/relatorio-0.03.0.md",
    "fim": "2026-12-03",
    "tag": "v0.03.0"
+  },
+  "A4": {
+   "situacao": "em andamento",
+   "versao": "0.04.0",
+   "inicio": "2026-12-03",
+   "branch": "fase/0.04.0-a4",
+   "plano": "docs/fases/plano-0.04.0-A4-decisoes.md",
+   "tarefas": []
   }
  },
  "decisoes_abertas": [
@@ -392,6 +400,22 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido: 10 merges seguidos passaram pela verificação completa no gancho, com o relatório de cada um; um teste quebrado de propósito teve o merge recusado (código 1) e o branch não mudou. verificar.ps1 passa (8 partes, 3 puladas); 52 testes; 20 commits assinados; conferir.py; nenhum link quebrado. Evidências em docs/fases/evidencias-0.03.0/.",
    "pendente": "Tarefas 1 a 3 (Gradle, lint do Android, emulador) só se medem na C1. O CI e o Scorecard rodam no GitHub a partir do push do main (espera o dono). Alertas do Dependabot e proteção do main são configurações do GitHub, com o dono. As versões de JDK, Python e Rust do CI são provisórias (B1). As duas linhas sobre a captação nos LEIA-ME seguem sem commit.",
    "proximo": "0.04.0 · A4 · Registro de decisões e rastreio"
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.04.0",
+   "subfase": "A4",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.03.0 (integração contínua e qualidade)",
+   "feito": [
+    "Rodei pwsh tools/verificar.ps1 no main: tudo certo, 7 partes passaram e 4 ficaram puladas (DCO no main, app, emulador e Rust, como esperado).",
+    "Conferi que existe o que o diário da A3 diz: verificar.ps1, os conferidores de formatação e de workflows, a configuração do ruff, .editorconfig, .gitattributes, ci.yml, dco.yml, scorecard.yml, dependabot.yml, as insígnias no README e os 10 relatórios de merge e as outras evidências em docs/fases/evidencias-0.03.0/.",
+    "O 'pronto quando' da A3 foi medido: 10 merges com relatório gravado e o teste quebrado barrado, com evidência. Os commits da versão têm a assinatura DCO; os de merge não têm, e a regra só confere os commits do branch.",
+    "O main e a tag já foram enviados ao GitHub: o origin/main está no mesmo commit do main. No GitHub, o CI e o Scorecard estavam rodando pela primeira vez (consulta pública à API, sem login)."
+   ],
+   "verificacao": "verificar.ps1 (tudo certo), conferência dos arquivos um a um, git log com as assinaturas, git rev-parse main origin/main e a lista pública de execuções do Actions.",
+   "pendente": "Nenhum problema na 0.03.0. Dois pontos para a A4: (1) o ajuste da A4 em ajustes-ao-checklist.md diz que, 'sem remoto', as issues viram arquivos, mas desde a 0.02.1 há remoto: o dono decide entre arquivos e issues de verdade no GitHub; (2) o gh (linha de comando do GitHub) não está instalado. As duas linhas da captação seguem sem commit, como o dono decidiu. O resultado final do primeiro CI no GitHub ainda não tinha saído.",
+   "proximo": "Plano da A4 e o 'pode ir' do dono."
   }
  ]
 };
