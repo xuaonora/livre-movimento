@@ -10,3 +10,12 @@ docs/captacao/
 __pycache__/
 *.pyc
 .claude/settings.local.json
+
+# Saídas de compilação (B1): Gradle, Android e Rust. Nunca entram.
+build/
+.gradle/
+.kotlin/
+target/
+local.properties
+*.apk
+*.aab

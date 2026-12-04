@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Buritelo
+# SPDX-License-Identifier: GPL-3.0-only
+# O Rust da prova: a versão de tools/ambiente/versoes.toml (o versoes.py confere).
+[toolchain]
+channel = "1.100.1"
+targets = ["aarch64-linux-android", "x86_64-linux-android"]
+components = ["rustfmt", "clippy"]
+profile = "minimal"
