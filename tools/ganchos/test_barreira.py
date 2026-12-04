@@ -154,7 +154,63 @@ class ConferenciaDoPush(unittest.TestCase):
         self.assertTrue(barreira.problemas_do_push(self.URL, [self.linha("refs/heads/main", "0" * 40)]))
 
 
+class PoliticaDeDados(RepositorioDeTeste):
+    """O que a política de dados de desenvolvimento (E1, ADR-0024) acrescentou à barreira."""
+
+    def test_pesos_de_modelo_barrados(self):
+        for ext in (".pt", ".pth", ".safetensors", ".onnx", ".tflite", ".pte", ".gguf", ".h5"):
+            with self.subTest(ext=ext):
+                self.assert_barrado(f"ml/modelo{ext}", b"pesos", "pesos de modelo")
+                rodar(self.pasta, "reset", "-q")
+
+    def test_pesos_com_nome_trocado_barrados(self):
+        self.assert_barrado("ml/modelo.dat", b"GG" + b"UF" + bytes(16), "pesos de modelo")
+        rodar(self.pasta, "reset", "-q")
+        self.assert_barrado("ml/outro.dat", b"\0\0\0\0" + b"TF" + b"L3" + bytes(16), "pesos de modelo")
+
+    def test_arquivo_de_base_barrado(self):
+        for ext in (".parquet", ".arrow", ".tfrecord", ".npy", ".pkl"):
+            with self.subTest(ext=ext):
+                self.assert_barrado(f"data/base{ext}", b"dados", "base de dados")
+                rodar(self.pasta, "reset", "-q")
+
+    def test_compactado_barrado(self):
+        for ext in (".zip", ".tar", ".gz", ".7z"):
+            with self.subTest(ext=ext):
+                self.assert_barrado(f"data/pacote{ext}", b"qualquer coisa", "compactado")
+                rodar(self.pasta, "reset", "-q")
+
+    def test_cpf_sem_marca_barrado(self):
+        self.assert_barrado("data/pessoa.md", "CPF " + "123.456" + ".789-09\n", "CPF")
+
+    def test_cpf_ficticio_passa(self):
+        self.assert_passa("data/ficticios/pessoa.md", "CPF " + "123.456" + ".789-09 (fictício)\n")
+
+    def test_conversa_exportada_barrada(self):
+        conversa = "".join(f"0{d}/12/2026 14:0{d} - {quem}: oi\n" for d, quem in ((1, "Ana"), (2, "Zé"), (3, "Ana")))
+        self.assert_barrado("data/conversa.txt", conversa, "conversa exportada")
+        iphone = "".join(f"[0{d}/12/2026, 14:0{d}:00] Ana: oi\n" for d in (1, 2, 3))
+        rodar(self.pasta, "reset", "-q")
+        self.assert_barrado("data/outra.txt", iphone, "conversa exportada")
+
+    def test_conversa_ficticia_passa(self):
+        conversa = "Conversa de teste fictícia (B3).\n" + "".join(f"0{d}/12/2026 14:0{d} - Ana: oi\n" for d in (1, 2, 3))
+        self.assert_passa("data/ficticios/conversa.txt", conversa)
+
+    def test_nome_de_conversa_exportada_barrado(self):
+        self.assert_barrado("data/Conversa do WhatsApp com Ana.txt", "oi\n", "conversa exportada do WhatsApp")
+
+
 class ConferenciaDireta(unittest.TestCase):
+    def test_texto_com_datas_nao_e_conversa(self):
+        texto = "Diário\n03/12/2026: auditoria\n04/12/2026: plano\n05/12/2026: entrega\n"
+        self.assertEqual(barreira.problemas_do_arquivo("x.md", texto.encode("utf-8")), [])
+
+    def test_versoes_nao_sao_cpf(self):
+        for linha in ("versão 123.456.789-10a", "ip 10.0.0.1", "0.23.0 e 1.00.0"):
+            with self.subTest(linha=linha):
+                self.assertEqual(barreira.problemas_do_arquivo("x.txt", linha.encode("utf-8")), [])
+
     def test_numeros_que_nao_sao_telefone(self):
         for linha in ("timestamp 1733212345", "hash a1198765432b", "versão 0.23.0 → 2300", "preço 1.250,00"):
             with self.subTest(linha=linha):

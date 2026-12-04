@@ -11,9 +11,11 @@ Isto vale para código, testes, issues e PRs:
 - **Áudio de qualquer tipo**, nem de teste. Voz é dado biométrico sensível (LGPD).
 - **Contato real, conversa real, número de telefone real.** Use só os dados fictícios do projeto (as duas Anas, a agenda e as conversas de teste). Número de teste leva a palavra "fictício" na mesma linha.
 - **Chave, senha, token** ou qualquer segredo.
+- **CPF, documento ou foto de pessoa real.** CPF de teste leva "fictício" na mesma linha.
 - **Modelo ou peso pronto de terceiros.** Toda a IA é treinada pelo projeto, do zero. Biblioteca só entra se não aprende nem decide.
+- **Pesos de modelo, arquivos de base de dados ou compactados** (`.onnx`, `.pt`, `.parquet`, `.zip` e afins), nem os do projeto. De uma base de dados aberta, só entra a ficha dela, em `data/bases/`.
 
-A barreira de commit recusa áudio, contatos e chaves sozinha. Mesmo assim, a responsabilidade é de quem envia.
+A regra completa é a [política de dados de desenvolvimento](docs/decisoes/ADR-0024-politica-de-dados.md) (ADR-0024). Dado de teste fica em `data/ficticios/`, com a palavra "fictício" nas primeiras linhas. A barreira de commit e o conferidor da pasta `data/` recusam o que estiver fora dela sozinhos. Mesmo assim, a responsabilidade é de quem envia.
 
 ## Abrir uma issue
 
@@ -84,7 +86,7 @@ Tudo pelo terminal, com um comando só. Ele precisa terminar com "Resultado: tud
 pwsh tools/verificar.ps1
 ```
 
-Ele confere a organização da pasta, as licenças, a barreira, a assinatura dos commits do seu branch, a formatação dos textos (veja o `.editorconfig`), as versões fixas dos workflows, o Python (ruff e testes) e, quando existirem, o app (lint do Android, formatação e testes) e o runtime em Rust. O que ainda não existe aparece como "pulado", com o motivo. Opções úteis:
+Ele confere a organização da pasta, as licenças, a barreira, a pasta `data/` (a política de dados), a assinatura dos commits do seu branch, a formatação dos textos (veja o `.editorconfig`), as versões fixas dos workflows, o Python (ruff e testes) e, quando existirem, o app (lint do Android, formatação e testes) e o runtime em Rust. O que ainda não existe aparece como "pulado", com o motivo. Opções úteis:
 
 - `-Partes python,ruff`: só algumas partes;
 - `-Emulador`: também os testes do app num emulador ligado;

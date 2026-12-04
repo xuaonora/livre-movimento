@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Barreira de commit do Livre Movimento (A1, CLAUDE.md seção 8).
 
-Recusa que entre no git: áudio, contatos reais e chaves ou senhas.
+Recusa que entre no git: áudio, contatos reais e chaves ou senhas. Desde a E1 (política de dados,
+ADR-0024), também pesos de modelo, arquivos de base de dados, compactados, CPF sem a marca
+"fictício" e conversas exportadas.
 E só deixa sair do computador o que o dono aprovou: push só para o repositório público
 decidido por ele (github.com/xuaonora/livre-movimento, desde a 0.02.1) e só do main e das
 tags de versão. Branch de fase em andamento nunca sobe.
@@ -76,6 +78,40 @@ SEGREDOS = [
     ("token do Slack", re.compile(rb"xox[baprs]-[A-Za-z0-9-]{10,}")),
 ]
 
+# --- Política de dados de desenvolvimento (E1, ADR-0024). ---
+# Pesos de modelo: nenhum peso pronto entra no produto (ADR-0001) e nem os do projeto vão para o git.
+EXT_PESOS = {
+    ".pt",
+    ".pth",
+    ".ckpt",
+    ".safetensors",
+    ".onnx",
+    ".ort",
+    ".tflite",
+    ".lite",
+    ".pte",
+    ".gguf",
+    ".ggml",
+    ".h5",
+    ".hdf5",
+    ".keras",
+    ".pb",
+    ".mlmodel",
+    ".caffemodel",
+    ".nemo",
+}
+ASSINATURAS_PESOS = [(0, b"GGUF"), (4, b"TFL3")]
+# Bases de dados: a base fica fora do projeto; no git, só a ficha dela (data/bases/).
+EXT_BASES = {".parquet", ".arrow", ".feather", ".tfrecord", ".tfrecords", ".lmdb", ".npy", ".npz", ".pkl", ".pickle"}
+# Compactados podem esconder uma base, áudio ou contatos.
+EXT_COMPACTADOS = {".zip", ".tar", ".tgz", ".gz", ".bz2", ".xz", ".zst", ".7z", ".rar"}
+# CPF formatado (000.000.000-00). Passa se a linha disser "fictício", como o telefone.
+CPF = re.compile(r"(?<![\w.])\d{3}\.\d{3}\.\d{3}-\d{2}(?![\w])")
+# Conversa exportada do WhatsApp ("03/12/2026 14:05 - Ana: ..." ou "[03/12/2026, 14:05:22] Ana: ...").
+LINHA_DE_CONVERSA = re.compile(r"^\[?\d{1,2}/\d{1,2}/\d{2,4},? \d{1,2}:\d{2}(?::\d{2})?\]?(?: -)? [^:\n]{1,60}: ")
+NOME_CONVERSA = re.compile(r"conversa do whatsapp|whatsapp chat", re.I)
+MINIMO_DE_LINHAS_DE_CONVERSA = 3
+
 # --- Push: só o que o dono aprovou sai do computador (decisão de 03/12/2026, 0.02.1). ---
 REMOTO_APROVADO = re.compile(r"github\.com[:/]xuaonora/livre-movimento(?:\.git)?/?$", re.I)
 REFS_APROVADAS = re.compile(r"^refs/(?:heads/main|tags/v\d+\.\d{2}\.\d+)$")
@@ -130,18 +166,41 @@ def problemas_do_arquivo(caminho, conteudo):
         if padrao.search(conteudo):
             motivos.append(f"tem o que parece ser uma {descricao}")
 
+    if ext in EXT_PESOS or any(conteudo[pos : pos + len(marca)] == marca for pos, marca in ASSINATURAS_PESOS):
+        motivos.append("é um arquivo de pesos de modelo (nenhum peso vai para o git, ADR-0024)")
+    if ext in EXT_BASES:
+        motivos.append("é um arquivo de base de dados (a base fica fora do projeto; no git, só a ficha, ADR-0024)")
+    if ext in EXT_COMPACTADOS:
+        motivos.append("é um arquivo compactado (pode esconder uma base, áudio ou contatos, ADR-0024)")
+    if NOME_CONVERSA.search(nome):
+        motivos.append("o nome é de uma conversa exportada do WhatsApp (conversa real nunca entra, ADR-0024)")
+
     if b"\0" not in conteudo[:8000]:
         texto = conteudo.decode("utf-8", errors="replace")
+        arquivo_ficticio = bool(FICTICIO.search(texto))
+        linhas_de_conversa = 0
         for n, linha in enumerate(texto.splitlines(), 1):
             if (CELULAR.search(linha) or FIXO.search(linha)) and not FICTICIO.search(linha):
                 motivos.append(f"tem um número de telefone na linha {n} sem a marca 'fictício'")
+            if CPF.search(linha) and not FICTICIO.search(linha):
+                motivos.append(f"tem um CPF na linha {n} sem a marca 'fictício'")
+            if LINHA_DE_CONVERSA.match(linha):
+                linhas_de_conversa += 1
+        if linhas_de_conversa >= MINIMO_DE_LINHAS_DE_CONVERSA and not arquivo_ficticio:
+            motivos.append(
+                f"parece uma conversa exportada ({linhas_de_conversa} linhas com data, hora e nome) sem a marca 'fictício'"
+            )
     return motivos
 
 
 def relatar(achados, dica):
     saida = sys.stderr
     print("\nBarreira do Livre Movimento: commit recusado.", file=saida)
-    print("Nunca entra no git: áudio, contato real, conversa real, chave ou senha (CLAUDE.md, seção 8).\n", file=saida)
+    print(
+        "Nunca entra no git: áudio, contato real, conversa real, chave ou senha, peso de modelo ou base de dados\n"
+        "(CLAUDE.md, seção 8, e a política de dados: docs/decisoes/ADR-0024-politica-de-dados.md).\n",
+        file=saida,
+    )
     for caminho, motivos in achados:
         for motivo in motivos:
             print(f"  - {caminho}: {motivo}", file=saida)
@@ -177,7 +236,7 @@ def conferir_tudo():
     if achados:
         relatar(achados, "Esses arquivos já estão no git e precisam sair (com o dono).")
         return 1
-    print("Barreira: nenhum áudio, contato real ou chave nos arquivos do git.")
+    print("Barreira: nenhum áudio, contato real, chave, peso de modelo ou base de dados nos arquivos do git.")
     return 0
 
 

@@ -19,7 +19,7 @@
 // - Escreva em português simples, como para o dono, que não é programador.
 
 window.ANDAMENTO = {
- "atualizado": "2026-12-03",
+ "atualizado": "2026-12-04",
  "versao_atual": "0.04.0",
  "proxima": {
   "subfase": "E1",
@@ -92,6 +92,20 @@ window.ANDAMENTO = {
    "relatorio": "docs/fases/relatorio-0.04.0.md",
    "fim": "2026-12-03",
    "tag": "v0.04.0"
+  },
+  "E1": {
+   "situacao": "em revisão",
+   "versao": "0.05.0",
+   "inicio": "2026-12-03",
+   "branch": "fase/0.05.0-e1",
+   "plano": "docs/fases/plano-0.05.0-E1-dados.md",
+   "tarefas": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "relatorio": "docs/fases/relatorio-0.05.0.md"
   }
  },
  "decisoes_abertas": [
@@ -489,6 +503,66 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido: decisoes.py mostra 37 perguntas com registro e 3 ADRs aceitos; o dono aprovou os ADRs no chat. 7 merges de etapa e o merge no main passaram pela verificação completa (9 partes, 3 puladas, 75 testes). conferir.py passa; nenhum link quebrado. Evidências em docs/fases/evidencias-0.04.0/.",
    "pendente": "As outras 21 decisões da seção 22 do Documento de Projeto ganham ADR quando a subfase delas chegar. Push do main e da tag, só com o dono. As duas linhas da captação seguem sem commit.",
    "proximo": "0.05.0 · E1 · Política de dados de desenvolvimento"
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.05.0",
+   "subfase": "E1",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.04.0 (A4) antes da E1",
+   "feito": [
+    "Verificação completa no main (76b875f): tudo certo, 8 partes passaram e 4 foram puladas (DCO no main, app, emulador e Rust, que ainda não existem).",
+    "O que o diário diz da A4 existe: docs/decisoes/ com o modelo de ADR, os 37 registros Q-01 a Q-37, ADR-0001, ADR-0002 e ADR-0006 aceitos, o rito do portão, o conferidor decisoes.py e o relatório com as evidências.",
+    "O 'pronto quando' da A4 foi medido: decisoes.py mostra 37 perguntas com registro e 3 ADRs aceitos; a aprovação do dono está no diário. A tag v0.04.0 aponta para o merge a0ebcab."
+   ],
+   "verificacao": "pwsh tools/verificar.ps1 e python tools/qualidade/decisoes.py rodados no começo da sessão; arquivos e tag conferidos com git.",
+   "pendente": "O main não estava limpo: as duas linhas da captação (docs/LEIA-ME.md e docs/metodo/organizacao.md) seguem sem commit, como a A4 já tinha anotado. Não são da E1 e ficam de fora dos commits desta sessão até o dono decidir. O main está 20 commits à frente do GitHub (push só com o dono).",
+   "proximo": "Plano da 0.05.0 · E1 · Política de dados de desenvolvimento."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.05.0",
+   "subfase": "E1",
+   "tipo": "decisão",
+   "titulo": "O dono aprovou o plano da E1 e as duas propostas",
+   "feito": [
+    "Resposta do dono: 'Pode ir', para o plano e para as duas propostas como estavam.",
+    "Bases com licença 'não comercial' (NC): proibidas para treinar os modelos do produto; só podem servir para medir (avaliação), sem os pesos aprenderem com elas.",
+    "Fala de voluntários: guarda pelo prazo do protocolo aprovado no CEP, no máximo 5 anos depois do fim da pesquisa (a confirmar com o CEP); quem retira o consentimento tem os dados apagados em até 30 dias, inclusive das cópias de trabalho; o próximo treino já sai sem eles."
+   ],
+   "verificacao": "Resposta do dono no chat, em 03/12/2026.",
+   "pendente": "A aprovação do ADR-0024 em si, no fim da subfase.",
+   "proximo": "Etapa 1 · Barreira."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.05.0",
+   "subfase": "E1",
+   "tipo": "andamento",
+   "titulo": "E1 entregue para revisão do dono",
+   "feito": [
+    "ADR-0024 · Política de dados de desenvolvimento, proposto: regra base (só dados fictícios), bases abertas (ficha com origem e licença conferida; NC só para avaliação) e voluntários (nada antes da Q-15 e do CEP; guarda de até 5 anos; apagamento em 30 dias).",
+    "Barreira de commit: também pesos de modelo, arquivos de base, compactados, CPF sem 'fictício' e conversas exportadas.",
+    "Conferidor novo tools/qualidade/dados.py (22 testes) no gancho de commit, na verificação e no CI.",
+    "Modelo de ficha em data/bases/, pastas data/ficticios e data/bases com LEIA-ME; Q-13, Q-15 e Q-18 ligadas ao ADR-0024; documentos atualizados."
+   ],
+   "verificacao": "Pronto quando (parte do CI): 7 arquivos fora da política recusados pelo gancho; a verificação falhou com eles e passou sem eles. 5 merges pelo gancho. verificar.ps1: 10 partes passam, 3 puladas, 122 testes; conferir.py passa; 113 .md sem link quebrado. Evidências em docs/fases/evidencias-0.05.0/.",
+   "pendente": "A aprovação do ADR-0024 pelo dono (tarefa 4 e a outra metade do pronto quando). O CI do GitHub só roda depois do push.",
+   "proximo": "Aprovação do dono: o ADR-0024, o merge e a tag v0.05.0."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.05.0",
+   "subfase": "E1",
+   "tipo": "decisão",
+   "titulo": "O dono aprovou o ADR-0024, o merge e a tag",
+   "feito": [
+    "Resposta do dono no chat: 'Aprovado, pode fechar'.",
+    "ADR-0024 · Política de dados de desenvolvimento passou de proposto para aceito."
+   ],
+   "verificacao": "decisoes.py: 37 perguntas, 4 ADRs, todos aceitos.",
+   "pendente": "Nada da E1. O push do main e da tag fica com o dono.",
+   "proximo": "Merge no main e tag v0.05.0."
   }
  ]
 };
