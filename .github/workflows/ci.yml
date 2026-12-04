@@ -5,7 +5,8 @@
 # Os jobs do app e do Rust só rodam quando esses projetos existirem (C1 e o runtime, depois da B1).
 # Cada job escreve o relatório dele no resumo da execução (relatório de testes por PR).
 # Toda action tem a versão fixa pelo código (SHA), lida em 03/12/2026; a etiqueta fica no comentário.
-# As versões de JDK, Python e Rust daqui são provisórias: a B1 fixa as do projeto.
+# As versões de JDK, Python e Rust são as de tools/ambiente/versoes.toml (B1); a parte "versoes" confere que batem.
+# O JDK vai até o terceiro número (21.0.13), que o setup-java resolve para o Temurin dessa versão.
 name: CI
 
 on:
@@ -55,7 +56,7 @@ jobs:
         run: python -m pip install "reuse[charset-normalizer]==6.3.0" "ruff==0.17.6"
       - name: Verificação
         shell: pwsh
-        run: ./tools/verificar.ps1 -Partes organizacao,decisoes,licencas,barreira,dados,dco,formatacao,workflows,ruff -Base $env:BASE_DCO -Relatorio $env:GITHUB_STEP_SUMMARY
+        run: ./tools/verificar.ps1 -Partes organizacao,decisoes,licencas,barreira,dados,versoes,dco,formatacao,workflows,ruff -Base $env:BASE_DCO -Relatorio $env:GITHUB_STEP_SUMMARY
 
   python:
     name: Testes Python (ferramentas e treino)
@@ -83,7 +84,7 @@ jobs:
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "21.0.13"
       # Cache do Gradle e validação do Gradle Wrapper (confere que o gradle-wrapper.jar é o oficial).
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
       - name: Lint, formatação e testes
@@ -109,7 +110,7 @@ jobs:
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "21.0.13"
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
       - name: Ligar a aceleração do emulador (KVM)
         run: |
@@ -140,7 +141,7 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master em 03/12/2026
         with:
-          toolchain: stable
+          toolchain: "1.100.1"
           components: rustfmt, clippy
       - name: Formatação, lint e testes
         shell: pwsh

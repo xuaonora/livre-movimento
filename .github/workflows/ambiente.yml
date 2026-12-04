@@ -1,0 +1,85 @@
+# SPDX-FileCopyrightText: 2026 Buritelo
+# SPDX-License-Identifier: GPL-3.0-only
+# Máquina limpa (B1). Segue o guia docs/guias/instalacao.md do zero em máquinas novas do GitHub, uma de cada
+# sistema: instala as ferramentas pelo tools/ambiente/instalar.ps1 (sem usar o Java, o Android SDK nem o Rust
+# que já vêm nelas), confere com o tools/verificar-ambiente.ps1 e compila a prova (tools/ambiente/compilar-prova.ps1).
+# Roda quando o guia, as versões ou os scripts mudam, toda segunda-feira (os links de download podem sair do ar)
+# e à mão. As licenças do Android SDK são aceitas pelo -AceitarLicencas, como em toda máquina de CI.
+# Toda action tem a versão fixa pelo código (SHA), lida em 03/12/2026; a etiqueta fica no comentário.
+name: Máquina limpa
+
+on:
+  pull_request:
+    paths:
+      - "tools/ambiente/**"
+      - "tools/verificar-ambiente.ps1"
+      - "docs/guias/instalacao.md"
+      - ".github/workflows/ambiente.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/ambiente/**"
+      - "tools/verificar-ambiente.ps1"
+      - "docs/guias/instalacao.md"
+      - ".github/workflows/ambiente.yml"
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ambiente-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guia:
+    name: Guia de instalação em ${{ matrix.nome }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nome: Windows
+            sistema: windows-latest
+            aceleracao: "-SemAceleracao"
+          - nome: Linux
+            sistema: ubuntu-latest
+            aceleracao: ""
+          - nome: macOS
+            sistema: macos-latest
+            aceleracao: "-SemAceleracao"
+    runs-on: ${{ matrix.sistema }}
+    env:
+      # Máquina limpa: o JDK e o Android SDK que o GitHub já deixa instalados não contam.
+      JAVA_HOME: ""
+      ANDROID_HOME: ""
+      ANDROID_SDK_ROOT: ""
+      ANDROID_NDK_HOME: ""
+    steps:
+      # Passos 1 e 2 do guia: git, PowerShell 7 e Python 3.12 (o git e o pwsh já vêm na máquina) e o projeto.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Passos 3 a 5 · instalar as ferramentas
+        shell: pwsh
+        run: ./tools/ambiente/instalar.ps1 -Pasta (Join-Path $env:RUNNER_TEMP 'lm') -AceitarLicencas
+      - name: Passo 6 · aceleração do emulador (KVM, só no Linux)
+        if: runner.os == 'Linux'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Passos 7 e 8 · ligar as ferramentas e conferir a máquina
+        shell: pwsh
+        run: |
+          . (Join-Path $env:RUNNER_TEMP 'lm/ambiente.ps1')
+          ./tools/verificar-ambiente.ps1 ${{ matrix.aceleracao }}
+      - name: Passo 9 · compilar a prova
+        shell: pwsh
+        run: |
+          . (Join-Path $env:RUNNER_TEMP 'lm/ambiente.ps1')
+          ./tools/ambiente/compilar-prova.ps1

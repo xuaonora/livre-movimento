@@ -108,6 +108,20 @@ window.ANDAMENTO = {
    "relatorio": "docs/fases/relatorio-0.05.0.md",
    "fim": "2026-12-04",
    "tag": "v0.05.0"
+  },
+  "B1": {
+   "situacao": "em revisão",
+   "versao": "0.06.0",
+   "inicio": "2026-12-04",
+   "branch": "fase/0.06.0-b1",
+   "plano": "docs/fases/plano-0.06.0-B1-ambiente.md",
+   "tarefas": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "relatorio": "docs/fases/relatorio-0.06.0.md"
   }
  },
  "decisoes_abertas": [
@@ -582,6 +596,78 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido: o dono aprovou o ADR-0024 no chat (decisoes.py: 4 ADRs aceitos); 7 arquivos fora da política recusados pelo gancho, a verificação falhou com eles e passou sem eles. 5 merges de etapa e o merge no main passaram pela verificação completa (10 partes, 3 puladas, 122 testes). conferir.py passa; nenhum link quebrado. Evidências em docs/fases/evidencias-0.05.0/.",
    "pendente": "O CI do GitHub só roda com estas regras depois do push, que é com o dono. O prazo de 5 anos precisa ser confirmado com o CEP quando houver protocolo. A F1 define onde ficam as bases baixadas. As duas linhas da captação seguem sem commit.",
    "proximo": "0.06.0 · B1 · Máquina de desenvolvimento"
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.06.0",
+   "subfase": "B1",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.05.0 (política de dados)",
+   "feito": [
+    "Rodei a verificação completa no main (4108213): tudo certo, 9 partes passaram e 4 foram puladas (DCO no main, app, emulador e Rust), 122 testes Python.",
+    "Conferi que existe o que o diário diz: o ADR-0024 (aceito), tools/qualidade/dados.py com os testes, data/bases/modelo-ficha.md, as evidências (pronto-quando.md, verificacao.md, merge-main.md e os 5 merges) e a tag v0.05.0, que aponta para o merge da 0.05.0.",
+    "O 'pronto quando' da E1 foi medido: a aprovação do dono está no diário e os 7 arquivos fora da política foram recusados, com a saída em evidencias-0.05.0/pronto-quando.md."
+   ],
+   "verificacao": "pwsh tools/verificar.ps1 no main; git rev-parse v0.05.0; leitura do relatório e das evidências.",
+   "pendente": "Nenhum problema na entrega. O main segue com as duas linhas da captação sem commit (docs/LEIA-ME.md e docs/metodo/organizacao.md), como o dono deixou; esta sessão não as leva em nenhum commit.",
+   "proximo": "Plano da 0.06.0 · B1 · Máquina de desenvolvimento."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.06.0",
+   "subfase": "B1",
+   "tipo": "decisão",
+   "titulo": "O dono deu o 'pode ir' da B1 e autorizou aceitar as licenças do Android SDK na máquina limpa",
+   "feito": [
+    "Resposta do dono ao plano: 'Pode ir, como propôs'. Entram a prova de compilação em tools/ambiente/prova/ (a C1 troca pelo app), a máquina limpa simulada aqui (B:\\maquina-limpa) mais o CI em Windows, Linux e macOS, e os downloads das ferramentas (uns 3 a 4 GB, fora da pasta do projeto).",
+    "Resposta do dono sobre as licenças: 'Pode aceitar por mim'. O instalador roda com -AceitarLicencas na máquina limpa; são as licenças do Android SDK do Google, já aceitas por ele no B:\\Android\\Sdk."
+   ],
+   "verificacao": "Respostas do dono no chat, em 04/12/2026.",
+   "pendente": "Nada desta decisão.",
+   "proximo": "Seguir o guia na máquina limpa (etapa 6)."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.06.0",
+   "subfase": "B1",
+   "tipo": "andamento",
+   "titulo": "B1 entregue para a revisão do dono",
+   "feito": [
+    "Arquivo de versões tools/ambiente/versoes.toml (JDK 21.0.13, Android 36, NDK r30, Gradle 9.9.3, plugin do Android 9.5.3, Kotlin 2.5.0, Python 3.12, Rust 1.100.1), conferido pela parte 'versoes' da verificação.",
+    "Guia docs/guias/instalacao.md para Windows, Linux e macOS; instalador tools/ambiente/instalar.ps1; conferidor tools/verificar-ambiente.ps1; prova de compilação em tools/ambiente/prova/ (app que chama uma função Rust).",
+    "Workflow ambiente.yml (o guia do zero em Windows, Linux e macOS do GitHub) e as versões fixas no ci.yml.",
+    "Máquina limpa no Windows: a 1ª tentativa falhou nas licenças do Android SDK (o cmdline-tools 24.0 não pergunta mais); instalador e guia corrigidos; a 2ª passou nos 10 passos.",
+    "Esta máquina pronta: NDK e cmdline-tools 24.0 no SDK de sempre; Rust e Python do projeto numa pasta própria (B:/ferramentas), sem tocar no Rust do Buritelo."
+   ],
+   "verificacao": "Pronto quando medido no Windows: os 10 passos do guia numa máquina limpa simulada (evidencias-0.06.0/maquina-limpa-windows.md). 8 merges de etapa pela verificação completa (11 partes, 3 puladas, 165 testes). conferir.py passa; 129 arquivos .md sem link quebrado. A prova rodou no emulador (captura nas evidências).",
+   "pendente": "Linux e macOS só no CI, que roda depois do push (com o dono). As pastas B:/maquina-limpa e B:/maquina-limpa-2 ficam para o dono apagar. As linhas da captação seguem sem commit.",
+   "proximo": "Aprovação do dono, merge no main e tag v0.06.0."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.06.0",
+   "subfase": "B1",
+   "tipo": "correção",
+   "titulo": "Número de testes da entrada anterior",
+   "feito": [
+    "A entrada 'B1 entregue para a revisão do dono' diz 165 testes; a verificação final contou 151 testes Python em 8 arquivos (eram 122 em 6 na 0.05.0)."
+   ],
+   "verificacao": "pwsh tools/verificar.ps1 (evidencias-0.06.0/verificacao.md).",
+   "pendente": "Nada.",
+   "proximo": "Aprovação do dono, merge no main e tag v0.06.0."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.06.0",
+   "subfase": "B1",
+   "tipo": "decisão",
+   "titulo": "O dono aprovou a B1, o merge e a tag",
+   "feito": [
+    "Resposta do dono no chat: 'Aprovado, pode fechar'."
+   ],
+   "verificacao": "Relatório docs/fases/relatorio-0.06.0.md e as evidências em docs/fases/evidencias-0.06.0/.",
+   "pendente": "O push do main e da tag fica com o dono; é ele que faz o CI da máquina limpa rodar no Linux e no macOS.",
+   "proximo": "Merge no main e tag v0.06.0."
   }
  ]
 };
