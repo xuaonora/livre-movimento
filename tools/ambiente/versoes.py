@@ -11,7 +11,8 @@ Confere:
 - cada sistema atendido tem o link (https, do site oficial) e a soma de verificação do download;
 - os arquivos do projeto que também dizem uma versão usam a mesma: o gradle-wrapper.properties
   (versão e soma do Gradle), o rust-toolchain.toml (versão, alvos e componentes do Rust) e os
-  build.gradle.kts (plugin do Android, Kotlin, plataforma, build-tools, NDK e API mínima).
+  build.gradle.kts (plugin do Android, Kotlin, plataforma, build-tools, NDK e API mínima) e os workflows
+  do GitHub (python-version, java-version e o toolchain do Rust).
 Sai com código 1 e diz o que corrigir se algo não bater.
 """
 
@@ -157,6 +158,19 @@ def conferir_projeto(v: dict, raiz: Path = RAIZ) -> list[str]:
             erros.append(f"{rel}: targets devia ser {v['rust']['alvos']}")
         if sorted(t.get("components", [])) != sorted(v["rust"]["componentes"]):
             erros.append(f"{rel}: components devia ser {v['rust']['componentes']}")
+
+    for p in sorted((raiz / ".github" / "workflows").glob("*.yml")):
+        rel = p.relative_to(raiz).as_posix()
+        texto = p.read_text(encoding="utf-8")
+        for achado in re.findall(r'python-version:\s*"([^"]+)"', texto):
+            if achado != v["python"]["versao"]:
+                erros.append(f"{rel}: python-version '{achado}' devia ser '{v['python']['versao']}'")
+        for achado in re.findall(r'java-version:\s*"([^"]+)"', texto):
+            if achado.count(".") < 2 or not v["jdk"]["versao"].startswith(achado):
+                erros.append(f"{rel}: java-version '{achado}' devia ser o começo de '{v['jdk']['versao']}' (até o 3º número)")
+        for achado in re.findall(r'toolchain:\s*"?([^"\s]+)"?', texto):
+            if achado != v["rust"]["versao"]:
+                erros.append(f"{rel}: toolchain '{achado}' do Rust devia ser '{v['rust']['versao']}'")
 
     plataforma = int(v["android"]["plataforma"].split("-")[1])
     esperado = {
