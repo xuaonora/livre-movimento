@@ -195,5 +195,11 @@ class Adrs(Base):
         self.assertAchado("nome fora do padrão")
 
 
+class Projeto(unittest.TestCase):
+    def test_registro_do_projeto_passa(self):
+        achados, _ = decisoes.conferir()
+        self.assertEqual(achados, [])
+
+
 if __name__ == "__main__":
     unittest.main()
