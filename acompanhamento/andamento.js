@@ -75,6 +75,21 @@ window.ANDAMENTO = {
    "relatorio": "docs/fases/relatorio-0.03.0.md",
    "fim": "2026-12-03",
    "tag": "v0.03.0"
+  },
+  "A4": {
+   "situacao": "em revisão",
+   "versao": "0.04.0",
+   "inicio": "2026-12-03",
+   "branch": "fase/0.04.0-a4",
+   "plano": "docs/fases/plano-0.04.0-A4-decisoes.md",
+   "tarefas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "relatorio": "docs/fases/relatorio-0.04.0.md"
   }
  },
  "decisoes_abertas": [
@@ -392,6 +407,68 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido: 10 merges seguidos passaram pela verificação completa no gancho, com o relatório de cada um; um teste quebrado de propósito teve o merge recusado (código 1) e o branch não mudou. verificar.ps1 passa (8 partes, 3 puladas); 52 testes; 20 commits assinados; conferir.py; nenhum link quebrado. Evidências em docs/fases/evidencias-0.03.0/.",
    "pendente": "Tarefas 1 a 3 (Gradle, lint do Android, emulador) só se medem na C1. O CI e o Scorecard rodam no GitHub a partir do push do main (espera o dono). Alertas do Dependabot e proteção do main são configurações do GitHub, com o dono. As versões de JDK, Python e Rust do CI são provisórias (B1). As duas linhas sobre a captação nos LEIA-ME seguem sem commit.",
    "proximo": "0.04.0 · A4 · Registro de decisões e rastreio"
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.04.0",
+   "subfase": "A4",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.03.0 (integração contínua e qualidade)",
+   "feito": [
+    "Rodei pwsh tools/verificar.ps1 no main: tudo certo, 7 partes passaram e 4 ficaram puladas (DCO no main, app, emulador e Rust, como esperado).",
+    "Conferi que existe o que o diário da A3 diz: verificar.ps1, os conferidores de formatação e de workflows, a configuração do ruff, .editorconfig, .gitattributes, ci.yml, dco.yml, scorecard.yml, dependabot.yml, as insígnias no README e os 10 relatórios de merge e as outras evidências em docs/fases/evidencias-0.03.0/.",
+    "O 'pronto quando' da A3 foi medido: 10 merges com relatório gravado e o teste quebrado barrado, com evidência. Os commits da versão têm a assinatura DCO; os de merge não têm, e a regra só confere os commits do branch.",
+    "O main e a tag já foram enviados ao GitHub: o origin/main está no mesmo commit do main. No GitHub, o CI e o Scorecard estavam rodando pela primeira vez (consulta pública à API, sem login)."
+   ],
+   "verificacao": "verificar.ps1 (tudo certo), conferência dos arquivos um a um, git log com as assinaturas, git rev-parse main origin/main e a lista pública de execuções do Actions.",
+   "pendente": "Nenhum problema na 0.03.0. Dois pontos para a A4: (1) o ajuste da A4 em ajustes-ao-checklist.md diz que, 'sem remoto', as issues viram arquivos, mas desde a 0.02.1 há remoto: o dono decide entre arquivos e issues de verdade no GitHub; (2) o gh (linha de comando do GitHub) não está instalado. As duas linhas da captação seguem sem commit, como o dono decidiu. O resultado final do primeiro CI no GitHub ainda não tinha saído.",
+   "proximo": "Plano da A4 e o 'pode ir' do dono."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.04.0",
+   "subfase": "A4",
+   "tipo": "decisão",
+   "titulo": "Issues de decisão ficam como arquivos no repositório",
+   "feito": [
+    "O dono deu o 'pode ir' da A4 e decidiu (D1): as 37 'issues' de decisão ficam como arquivos em docs/decisoes/perguntas/, e não como issues no GitHub. O ajuste da A4 em ajustes-ao-checklist.md é reescrito com o motivo (o repositório já é público; tudo pelo terminal; sem login no GitHub; o histórico fica no git)."
+   ],
+   "verificacao": "Resposta do dono no chat: 'Pode ir, arquivos'.",
+   "pendente": "D2: aprovação dos 3 ADRs no fim da subfase.",
+   "proximo": "Etapa 1: pasta docs/decisoes/ e o modelo de ADR."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.04.0",
+   "subfase": "A4",
+   "tipo": "andamento",
+   "titulo": "A4 entregue para revisão do dono",
+   "feito": [
+    "docs/decisoes/ com o modelo de ADR e o LEIA-ME que lista tudo.",
+    "37 registros de pergunta (Q-01 a Q-37) como arquivos, com o rótulo decisão-do-autor, a resposta do dono e as subfases do catálogo; 36 decididas e a Q-15 em aberto.",
+    "3 ADRs propostos: ADR-0001 IA do zero, ADR-0002 local primeiro e ADR-0006 confirmação antes de enviar (o número segue a seção 22 do Documento de Projeto).",
+    "Quadro: no checklist.html, as Q-xx ligam ao registro de cada pergunta.",
+    "Rito do portão em docs/metodo/rito-do-portao.md, com o modelo do relatório de limitações.",
+    "Conferidor tools/qualidade/decisoes.py (23 testes), na verificação e no CI; documentos e o ajuste da A4 atualizados."
+   ],
+   "verificacao": "decisoes.py: 37 perguntas com registro, 133 citações do catálogo ligadas, 3 ADRs; antes dos registros ele falhava. 7 merges seguidos passaram pela verificação completa no gancho. verificar.ps1: 9 partes passam, 3 puladas; 75 testes; conferir.py passa; nenhum link quebrado em 98 arquivos .md. Evidências em docs/fases/evidencias-0.04.0/.",
+   "pendente": "O 'pronto quando' só fecha com a aprovação dos 3 ADRs pelo dono (D2). A tarefa 3 (ADRs) e a 5 (combinar o rito) ficam marcadas depois da resposta dele.",
+   "proximo": "Aprovação do dono: os 3 ADRs, o rito do portão, o merge e a tag v0.04.0."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.04.0",
+   "subfase": "A4",
+   "tipo": "decisão",
+   "titulo": "O dono aprovou os 3 ADRs, o rito do portão e o fechamento da 0.04.0",
+   "feito": [
+    "Resposta do dono: 'Aprovado, pode fechar'. ADR-0001 (IA do zero), ADR-0002 (local primeiro) e ADR-0006 (confirmação antes de enviar) passam a 'aceito', com a data de 2026-12-03.",
+    "O rito do portão (docs/metodo/rito-do-portao.md) fica combinado.",
+    "Merge no main e tag v0.04.0 aprovados. Push não foi pedido."
+   ],
+   "verificacao": "decisoes.py: 37 perguntas com registro e 3 ADRs aceitos.",
+   "pendente": "Nada da A4.",
+   "proximo": "Merge, tag e fechamento."
   }
  ]
 };
