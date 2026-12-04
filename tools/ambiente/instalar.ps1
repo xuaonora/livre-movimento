@@ -11,7 +11,7 @@
 #     -AndroidSdk <pasta>   usa (e completa) um Android SDK que já existe, em vez de <pasta>/android-sdk
 #     -Jdk <pasta>          usa um JDK que já existe (precisa ser a versão do versoes.toml)
 #     -AceitarLicencas      aceita as licenças do Android SDK sem perguntar (só para o CI: leia-as antes)
-#     -SemPython            não instala as ferramentas Python (ruff e reuse)
+#     -SemPython            não cria o Python do projeto (<pasta>/python, com o ruff e o reuse)
 #
 # No fim, grava <pasta>/ambiente.ps1, que liga as variáveis (JAVA_HOME, ANDROID_HOME, PATH...) no terminal:
 #   . <pasta>/ambiente.ps1
@@ -83,8 +83,17 @@ function Extrair([string]$Arquivo, [string]$Destino) {
 # --- Começo ---
 
 Write-Output "Instalador do Livre Movimento · $((Get-Date).ToString('yyyy-MM-dd HH:mm:ss')) · $(Sistema-Atual)"
-$json = & python (Join-Path $Raiz 'tools/ambiente/versoes.py') --json 2>&1
-if ($LASTEXITCODE) { Parar 'preciso do Python para ler tools/ambiente/versoes.toml (passo 1 do guia).' }
+# O Python da máquina: no Linux e no macOS ele costuma se chamar python3 (às vezes só python3.12).
+$PythonBase = $null
+foreach ($candidato in @('python3.12', 'python3', 'python')) {
+    if (Get-Command $candidato -ErrorAction SilentlyContinue) {
+        $ver = & $candidato -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>$null
+        if (-not $LASTEXITCODE -and "$ver".Trim() -eq '3.12') { $PythonBase = $candidato; break }
+    }
+}
+if (-not $PythonBase) { Parar 'preciso do Python 3.12 (python3.12, python3 ou python no caminho): veja o passo 1 do guia.' }
+$json = & $PythonBase (Join-Path $Raiz 'tools/ambiente/versoes.py') --json 2>&1
+if ($LASTEXITCODE) { Parar "não consegui ler tools/ambiente/versoes.toml: $json" }
 $V = ($json -join "`n") | ConvertFrom-Json
 $Sistema = Sistema-Atual
 if (-not $V.jdk.arquivos.$Sistema) { Parar "o sistema $Sistema não é atendido (veja tools/ambiente/versoes.toml)." }
@@ -149,6 +158,7 @@ if (-not $Sdkmanager) {
         Info "cmdline-tools de outra versão; instalando o $($a.cmdline_tools) ao lado"
         $Sdkmanager = $existente
         $instalarCmdline = $true
+        $SdkmanagerFixo = Join-Path $Sdk "cmdline-tools/$($a.cmdline_tools)/bin/sdkmanager$ext"
     } else {
         $item = $a.cmdline_tools_arquivos.$Sistema
         $arquivo = Join-Path $Downloads (Split-Path -Leaf $item.url)
@@ -185,6 +195,7 @@ $lista = Join-Path $Downloads 'pacotes-android.txt'
 Set-Content -LiteralPath $lista -Value $pacotes -Encoding ascii
 & $Sdkmanager "--sdk_root=$Sdk" "--package_file=$lista"
 if ($LASTEXITCODE) { Parar 'o sdkmanager falhou (veja a mensagem acima).' }
+if ($instalarCmdline -and (Test-Path -LiteralPath $SdkmanagerFixo)) { $Sdkmanager = $SdkmanagerFixo }
 $pt = Ler-Propriedade (Join-Path $Sdk 'platform-tools/source.properties') 'Pkg.Revision'
 if ($pt -ne $a.platform_tools) {
     Info "aviso: o Google só entrega o platform-tools mais novo ($pt); o versoes.toml fixa o $($a.platform_tools)."
@@ -192,13 +203,23 @@ if ($pt -ne $a.platform_tools) {
 
 # --- Python ---
 
+# Um Python só do projeto (venv) em <pasta>/python, com o ruff e o reuse: não mexe no Python da máquina
+# (no Ubuntu, o pip nem deixa instalar nele) e dá o comando "python" nos três sistemas.
+$Venv = Join-Path $Pasta 'python'
+$VenvBin = Join-Path $Venv $(if ($IsWindows) { 'Scripts' } else { 'bin' })
 if (-not $SemPython) {
-    Passo 'Ferramentas Python da verificação'
+    Passo "Python $($V.python.versao) do projeto, com as ferramentas da verificação"
+    $pythonVenv = Join-Path $VenvBin $(if ($IsWindows) { 'python.exe' } else { 'python' })
+    if (-not (Test-Path -LiteralPath $pythonVenv)) {
+        Info "criando $Venv"
+        & $PythonBase -m venv $Venv
+        if ($LASTEXITCODE) { Parar 'não consegui criar o Python do projeto (no Linux, instale o python3.12-venv: passo 1 do guia).' }
+    }
     $specs = @($V.python.pacotes.PSObject.Properties | ForEach-Object {
             if ($_.Name -eq 'reuse') { "reuse[charset-normalizer]==$($_.Value)" } else { "$($_.Name)==$($_.Value)" }
         })
-    Info "python -m pip install $($specs -join ' ')"
-    & python -m pip install --disable-pip-version-check --quiet @specs
+    Info "pip install $($specs -join ' ')"
+    & $pythonVenv -m pip install --disable-pip-version-check --quiet @specs
     if ($LASTEXITCODE) { Parar 'o pip falhou (veja a mensagem acima).' }
 }
 
@@ -245,12 +266,13 @@ if ($LASTEXITCODE) { Parar 'o rustup falhou (veja a mensagem acima).' }
 Passo 'Variáveis do terminal'
 $GradleHome = Join-Path $Pasta 'gradle'
 $caminhos = @(
+    $(if (-not $SemPython) { $VenvBin }),
     (Join-Path $JavaHome 'bin'),
     $cargoBin,
     (Join-Path $Sdk 'platform-tools'),
     (Join-Path $Sdk 'emulator'),
     (Split-Path -Parent $Sdkmanager)
-)
+) | Where-Object { $_ }
 $linhas = @(
     '# Gerado por tools/ambiente/instalar.ps1 (Livre Movimento). Liga as ferramentas neste terminal:',
     "#   . $(Join-Path $Pasta 'ambiente.ps1')",
