@@ -124,6 +124,14 @@ window.ANDAMENTO = {
    "relatorio": "docs/fases/relatorio-0.06.0.md",
    "fim": "2026-12-04",
    "tag": "v0.06.0"
+  },
+  "B2": {
+   "situacao": "em andamento",
+   "versao": "0.07.0",
+   "inicio": "2026-12-04",
+   "branch": "fase/0.07.0-b2",
+   "plano": "docs/fases/plano-0.07.0-B2-emuladores.md",
+   "tarefas": []
   }
  },
  "decisoes_abertas": [
@@ -687,6 +695,22 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido no Windows: os 10 passos do guia numa máquina limpa simulada, na 2ª tentativa (a 1ª achou a mudança das licenças do Android SDK, corrigida). 8 merges de etapa e o merge no main pela verificação completa (11 partes, 3 puladas, 151 testes). conferir.py passa; nenhum link quebrado. Evidências em docs/fases/evidencias-0.06.0/.",
    "pendente": "Linux e macOS só no CI, depois do push (com o dono). B:/maquina-limpa e B:/maquina-limpa-2 ficam para o dono apagar. O JAVA_HOME do Windows segue no Java 25 do Android Studio (o ambiente.ps1 corrige no terminal). As duas linhas da captação seguem sem commit.",
    "proximo": "0.07.0 · B2 · Emuladores de referência"
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.07.0",
+   "subfase": "B2",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.06.0 (máquina de desenvolvimento)",
+   "feito": [
+    "Rodei a verificação completa no main: tudo certo (10 partes, 4 puladas, 151 testes em 8 arquivos).",
+    "Rodei o conferidor da máquina: ambiente certo (depois de '. B:/ferramentas/ambiente.ps1').",
+    "Existe tudo o que o diário diz: versoes.toml, o guia de instalação, o instalador, o conferidor da máquina, a prova de compilação, o workflow ambiente.yml e as evidências (máquina limpa, captura da prova, 8 merges e a verificação final). A tag v0.06.0 aponta para o merge da B1.",
+    "O 'pronto quando' da B1 foi medido: os 10 passos do guia numa máquina limpa simulada no Windows (evidencias-0.06.0/maquina-limpa-windows.md)."
+   ],
+   "verificacao": "pwsh tools/verificar.ps1 e pwsh tools/verificar-ambiente.ps1 no main (1b2ab6b), em 04/12/2026.",
+   "pendente": "Nenhum problema novo. Seguem as pendências da B1: Linux e macOS só no CI depois do push (com o dono) e as duas linhas da captação sem commit no main (guardadas de lado nos commits desta subfase).",
+   "proximo": "Plano da 0.07.0 · B2 · Emuladores de referência."
   }
  ]
 };
