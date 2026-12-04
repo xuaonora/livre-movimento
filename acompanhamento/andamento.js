@@ -20,10 +20,10 @@
 
 window.ANDAMENTO = {
  "atualizado": "2026-12-04",
- "versao_atual": "0.04.0",
+ "versao_atual": "0.05.0",
  "proxima": {
-  "subfase": "E1",
-  "versao": "0.05.0",
+  "subfase": "B1",
+  "versao": "0.06.0",
   "prompt": "entregue no chat; cópia em docs/metodo/proxima-sessao.md"
  },
  "subfases": {
@@ -94,7 +94,7 @@ window.ANDAMENTO = {
    "tag": "v0.04.0"
   },
   "E1": {
-   "situacao": "em revisão",
+   "situacao": "feito",
    "versao": "0.05.0",
    "inicio": "2026-12-03",
    "branch": "fase/0.05.0-e1",
@@ -105,7 +105,9 @@ window.ANDAMENTO = {
     3,
     4
    ],
-   "relatorio": "docs/fases/relatorio-0.05.0.md"
+   "relatorio": "docs/fases/relatorio-0.05.0.md",
+   "fim": "2026-12-04",
+   "tag": "v0.05.0"
   }
  },
  "decisoes_abertas": [
@@ -563,6 +565,23 @@ window.ANDAMENTO = {
    "verificacao": "decisoes.py: 37 perguntas, 4 ADRs, todos aceitos.",
    "pendente": "Nada da E1. O push do main e da tag fica com o dono.",
    "proximo": "Merge no main e tag v0.05.0."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.05.0",
+   "subfase": "E1",
+   "tipo": "entrega",
+   "titulo": "Política de dados de desenvolvimento",
+   "feito": [
+    "ADR-0024 · Política de dados de desenvolvimento, aceito pelo dono: regra base (só dados fictícios), bases abertas (ficha com origem, SHA-256 e licença conferida; NC só para avaliação) e voluntários (nada antes da Q-15 e do CEP; guarda de até 5 anos; apagamento em 30 dias).",
+    "Barreira de commit: também pesos de modelo (pela extensão e pelo começo do arquivo), arquivos de base, compactados, CPF sem 'fictício' e conversas exportadas.",
+    "Conferidor tools/qualidade/dados.py (22 testes), no gancho de commit, na verificação (parte dados) e no CI.",
+    "Modelo de ficha em data/bases/, pastas data/ficticios e data/bases com LEIA-ME; Q-13, Q-15 e Q-18 ligadas ao ADR-0024.",
+    "Merge no main aprovado pelo dono (passou pelo gancho com a verificação completa) e tag v0.05.0."
+   ],
+   "verificacao": "Pronto quando medido: o dono aprovou o ADR-0024 no chat (decisoes.py: 4 ADRs aceitos); 7 arquivos fora da política recusados pelo gancho, a verificação falhou com eles e passou sem eles. 5 merges de etapa e o merge no main passaram pela verificação completa (10 partes, 3 puladas, 122 testes). conferir.py passa; nenhum link quebrado. Evidências em docs/fases/evidencias-0.05.0/.",
+   "pendente": "O CI do GitHub só roda com estas regras depois do push, que é com o dono. O prazo de 5 anos precisa ser confirmado com o CEP quando houver protocolo. A F1 define onde ficam as bases baixadas. As duas linhas da captação seguem sem commit.",
+   "proximo": "0.06.0 · B1 · Máquina de desenvolvimento"
   }
  ]
 };
