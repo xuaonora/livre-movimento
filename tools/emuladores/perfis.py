@@ -128,6 +128,12 @@ def config(p: dict, v: dict, nome: str) -> dict[str, str]:
         "hw.lcd.density": str(comum["tela_densidade"]),
         "disk.dataPartition.size": f"{comum['armazenamento_gb']}G",
         "hw.keyboard": "yes",
+        # Botões na tela e sem direcional ou trackball, como um celular de hoje.
+        "hw.mainKeys": "no",
+        "hw.dPad": "no",
+        "hw.trackBall": "no",
+        # Memória de cada app (o padrão do avdmanager, 32 MB, é de celular antigo); 512 MB é o de um aparelho real.
+        "vm.heapSize": "512M",
         "hw.audioInput": "yes",
         "hw.gpu.enabled": "yes",
         "hw.gpu.mode": "auto",
@@ -154,10 +160,10 @@ def aplicar(arquivo: Path, valores: dict[str, str]) -> None:
     for linha in linhas:
         chave = linha.split("=", 1)[0].strip()
         if "=" in linha and chave in faltam:
-            saida.append(f"{chave} = {faltam.pop(chave)}")
+            saida.append(f"{chave}={faltam.pop(chave)}")
         else:
             saida.append(linha)
-    saida += [f"{k} = {val}" for k, val in faltam.items()]
+    saida += [f"{k}={val}" for k, val in faltam.items()]
     arquivo.write_text("\n".join(saida) + "\n", encoding="utf-8", newline="\n")
 
 

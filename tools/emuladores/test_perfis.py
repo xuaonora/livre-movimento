@@ -117,8 +117,8 @@ class Aplicar(unittest.TestCase):
             perfis.aplicar(ini, {"hw.ramSize": "4096", "hw.keyboard": "yes"})
             linhas = ini.read_text(encoding="utf-8").splitlines()
             self.assertEqual(linhas[0], "image.sysdir.1=system-images\\android-29\\")
-            self.assertIn("hw.ramSize = 4096", linhas)
-            self.assertIn("hw.keyboard = yes", linhas)
+            self.assertIn("hw.ramSize=4096", linhas)
+            self.assertIn("hw.keyboard=yes", linhas)
             self.assertEqual(len(linhas), 3)
 
     def test_linha_de_comando(self):
