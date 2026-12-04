@@ -19,6 +19,6 @@ Assistente de voz que roda inteira no celular Android, de código aberto, para q
 | [ml/](ml/LEIA-ME.md) | O treino dos modelos M1 a M8, em Python |
 | [runtime/](runtime/LEIA-ME.md) | A execução dos modelos no celular, em Rust |
 | [tools/](tools/LEIA-ME.md) | Os scripts e os ganchos do git (a barreira de commit) |
-| [data/](data/LEIA-ME.md) | Só manifestos e dados fictícios, nunca áudio |
+| [data/](data/LEIA-ME.md) | Só dados fictícios (`ficticios/`) e as fichas das bases abertas (`bases/`), pela [política de dados](docs/decisoes/ADR-0024-politica-de-dados.md). Nunca áudio |
 
 As regras de organização estão em [docs/metodo/organizacao.md](docs/metodo/organizacao.md).

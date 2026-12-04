@@ -99,7 +99,11 @@ window.ANDAMENTO = {
    "inicio": "2026-12-03",
    "branch": "fase/0.05.0-e1",
    "plano": "docs/fases/plano-0.05.0-E1-dados.md",
-   "tarefas": []
+   "tarefas": [
+    1,
+    2,
+    3
+   ]
   }
  },
  "decisoes_abertas": [
