@@ -13,7 +13,8 @@
 #     -AceitarLicencas      diz que você já leu e aceita os termos do Android SDK, sem perguntar (CI)
 #     -SemPython            não cria o Python do projeto (<pasta>/python, com o ruff e o reuse)
 #
-# No fim, grava <pasta>/ambiente.ps1, que liga as variáveis (JAVA_HOME, ANDROID_HOME, PATH...) no terminal:
+# No fim, grava <pasta>/ambiente.ps1, que liga as variáveis (JAVA_HOME, ANDROID_HOME, ANDROID_AVD_HOME, PATH...)
+# no terminal (os emuladores de referência da B2 ficam em <pasta>/avd):
 #   . <pasta>/ambiente.ps1
 #   pwsh tools/verificar-ambiente.ps1
 # Nada fora de <pasta> (e do -AndroidSdk, se der) é mudado: nem as variáveis do sistema, nem o PATH fixo.
@@ -282,6 +283,7 @@ $linhas = @(
     "`$env:JAVA_HOME = '$JavaHome'",
     "`$env:ANDROID_HOME = '$Sdk'",
     "`$env:GRADLE_USER_HOME = '$GradleHome'",
+    "`$env:ANDROID_AVD_HOME = '$(Join-Path $Pasta 'avd')'",
     "`$env:RUSTUP_HOME = '$($env:RUSTUP_HOME)'",
     "`$env:CARGO_HOME = '$($env:CARGO_HOME)'",
     "`$env:PATH = '$($caminhos -join [System.IO.Path]::PathSeparator)' + [System.IO.Path]::PathSeparator + `$env:PATH"
