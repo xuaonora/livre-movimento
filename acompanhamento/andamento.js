@@ -117,6 +117,7 @@ window.ANDAMENTO = {
    "plano": "docs/fases/plano-0.06.0-B1-ambiente.md",
    "tarefas": [
     1,
+    2,
     3
    ]
   }
