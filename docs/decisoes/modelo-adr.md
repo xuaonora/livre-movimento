@@ -4,7 +4,7 @@ Um ADR guarda **uma** decisão de arquitetura ou de produto: o que levou a ela, 
 
 Regras:
 
-- **Número:** quatro dígitos, em ordem, sem pular e sem reaproveitar.
+- **Número:** quatro dígitos, sem reaproveitar. De `ADR-0000` a `ADR-0023` são as decisões da seção 22 do Documento de Projeto, com o mesmo número (ADR06 = `ADR-0006`). ADR novo começa em `ADR-0024`.
 - **Situação:** `proposto` (escrito, esperando o dono), `aceito` (o dono aprovou), `rejeitado` ou `substituído pelo ADR-NNNN`. Só o dono aceita um ADR; a aprovação vai para o diário (`andamento.js`) como uma entrada `decisão`.
 - **Nada se apaga.** Um ADR que deixou de valer muda a situação para `substituído pelo ADR-NNNN`, e o novo diz qual substitui.
 - **Perguntas:** as Q-xx do questionário em que a decisão se apoia, com link para o registro em `perguntas/`. O registro da pergunta aponta de volta para o ADR.
