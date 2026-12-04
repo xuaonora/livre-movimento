@@ -1,0 +1,4 @@
+Quadro (checklist.html): o trecho 'Decisões do questionário' avaliado no node com as perguntas Q-02 e Q-26 (03/12/2026).
+node --check no código da página: sem erro.
+
+<div><div class="r">Decisões do questionário</div><p><a href="../docs/decisoes/perguntas/Q-02.md">Q-02</a>, <a href="../docs/decisoes/perguntas/Q-26.md">Q-26</a> <span style="color:var(--fraco)">(um registro por pergunta, com a resposta do dono e as subfases que dependem dela: <a href="../docs/decisoes/LEIA-ME.md">docs/decisoes</a>)</span></p></div>

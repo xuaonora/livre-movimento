@@ -77,12 +77,17 @@ window.ANDAMENTO = {
    "tag": "v0.03.0"
   },
   "A4": {
-   "situacao": "em andamento",
+   "situacao": "em revisão",
    "versao": "0.04.0",
    "inicio": "2026-12-03",
    "branch": "fase/0.04.0-a4",
    "plano": "docs/fases/plano-0.04.0-A4-decisoes.md",
-   "tarefas": []
+   "tarefas": [
+    1,
+    2,
+    4
+   ],
+   "relatorio": "docs/fases/relatorio-0.04.0.md"
   }
  },
  "decisoes_abertas": [
@@ -429,6 +434,24 @@ window.ANDAMENTO = {
    "verificacao": "Resposta do dono no chat: 'Pode ir, arquivos'.",
    "pendente": "D2: aprovação dos 3 ADRs no fim da subfase.",
    "proximo": "Etapa 1: pasta docs/decisoes/ e o modelo de ADR."
+  },
+  {
+   "data": "2026-12-03",
+   "versao": "0.04.0",
+   "subfase": "A4",
+   "tipo": "andamento",
+   "titulo": "A4 entregue para revisão do dono",
+   "feito": [
+    "docs/decisoes/ com o modelo de ADR e o LEIA-ME que lista tudo.",
+    "37 registros de pergunta (Q-01 a Q-37) como arquivos, com o rótulo decisão-do-autor, a resposta do dono e as subfases do catálogo; 36 decididas e a Q-15 em aberto.",
+    "3 ADRs propostos: ADR-0001 IA do zero, ADR-0002 local primeiro e ADR-0006 confirmação antes de enviar (o número segue a seção 22 do Documento de Projeto).",
+    "Quadro: no checklist.html, as Q-xx ligam ao registro de cada pergunta.",
+    "Rito do portão em docs/metodo/rito-do-portao.md, com o modelo do relatório de limitações.",
+    "Conferidor tools/qualidade/decisoes.py (23 testes), na verificação e no CI; documentos e o ajuste da A4 atualizados."
+   ],
+   "verificacao": "decisoes.py: 37 perguntas com registro, 133 citações do catálogo ligadas, 3 ADRs; antes dos registros ele falhava. 7 merges seguidos passaram pela verificação completa no gancho. verificar.ps1: 9 partes passam, 3 puladas; 75 testes; conferir.py passa; nenhum link quebrado em 98 arquivos .md. Evidências em docs/fases/evidencias-0.04.0/.",
+   "pendente": "O 'pronto quando' só fecha com a aprovação dos 3 ADRs pelo dono (D2). A tarefa 3 (ADRs) e a 5 (combinar o rito) ficam marcadas depois da resposta dele.",
+   "proximo": "Aprovação do dono: os 3 ADRs, o rito do portão, o merge e a tag v0.04.0."
   }
  ]
 };

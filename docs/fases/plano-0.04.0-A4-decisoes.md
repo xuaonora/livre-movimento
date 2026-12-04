@@ -64,13 +64,13 @@ Cada etapa entra no branch da fase como um "PR" (`pr/a4-NN-<tema>`, merge `--no-
 ## Andamento
 
 - [x] Auditoria da 0.03.0 (03/12): verificação passou, entregas existem, "pronto quando" medido. Nenhum problema.
-- [ ] Plano escrito (03/12). Esperando o "pode ir" do dono e as decisões D1 e D2.
-- [ ] Etapa 1 · modelo e pasta.
-- [ ] Etapa 2 · conferidor.
-- [ ] Etapa 3 · registros das 37 perguntas.
-- [ ] Etapa 4 · os 3 ADRs.
-- [ ] Etapa 5 · quadro.
-- [ ] Etapa 6 · rito do portão.
-- [ ] Etapa 7 · documentos.
-- [ ] Revisão e relatório.
-- [ ] Aprovação do dono (ADRs, merge e tag `v0.04.0`).
+- [x] Plano escrito (03/12). "Pode ir" do dono, com a D1: as issues ficam como arquivos.
+- [x] Etapa 1 · modelo e pasta (PR 01).
+- [x] Etapa 2 · conferidor, com 21 testes (PR 02). Sem os registros, ele falhava com as 37 perguntas faltando.
+- [x] Etapa 3 · registros das 37 perguntas, e o conferidor ligado à verificação e ao CI (PR 03). As subfases de cada pergunta saíram do catálogo por script: 133 citações.
+- [x] Etapa 4 · os 3 ADRs, propostos (PR 04). **Achado:** a seção 22 do Documento de Projeto já numera 24 decisões (ADR00 a ADR23). Para a referência bater, a confirmação ficou `ADR-0006` (a ADR06 de lá), não `ADR-0003` como no plano; os números 0000 a 0023 ficam reservados e ADR novo começa em 0024. O conferidor passou a aceitar intervalo na numeração (nunca número repetido); 23 testes.
+- [x] Etapa 5 · quadro: no `checklist.html`, as Q-xx viram links para os registros (PR 05).
+- [x] Etapa 6 · rito do portão (PR 06).
+- [x] Etapa 7 · documentos e o ajuste da A4 reescrito (PR 07). **Achado:** o mapa da organização tinha um caractere de controle no lugar de `\v` em `tools\verificar.ps1`; corrigido.
+- [x] Revisão e relatório (03/12). **Achado:** o texto "por que importa" do questionário fala do "tio", a pessoa que inspirou o projeto; nos registros públicos ficou "o titular", sem detalhe de ninguém real.
+- [ ] Aprovação do dono: os 3 ADRs (D2), o rito do portão, o merge e a tag `v0.04.0`.
