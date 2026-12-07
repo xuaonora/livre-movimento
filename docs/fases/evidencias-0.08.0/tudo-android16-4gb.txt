@@ -1,0 +1,26 @@
+1/5 Conferindo os arquivos
+Dados fictícios: 8 contatos, 4 conversas, tudo certo.
+2/5 Voltando lm-android16-4gb ao aparelho novo
+   lm-android16-4gb de volta ao 'aparelho-novo' em 7 s (emulator-5574)
+3/5 Carregando a agenda
+   contato LMFIC-C01: Ana (filha)
+   contato LMFIC-C02: Ana (farmácia)
+   contato LMFIC-C03: Amanda (amiga)
+   contato LMFIC-C04: Marta (esposa)
+   contato LMFIC-C05: João (sem rótulo)
+   contato LMFIC-C06: Pedro (sem rótulo)
+   contato LMFIC-C07: Lucas (sem rótulo)
+   contato LMFIC-C08: Cida (irmã)
+4/5 Mandando os SMS e as chamadas
+   SMS de LMFIC-C01: LMFIC Oi pai, tudo bem por ai?
+   pulado (saída, precisa de app de SMS): LMFIC Tudo bem, filha.
+   SMS de LMFIC-C01: LMFIC Voce vem jantar aqui hoje? Me responde ate a
+   SMS de LMFIC-C02: LMFIC Seu remedio chegou, pode retirar amanha a pa
+   SMS de LMFIC-R01: LMFIC BANCO FICTICIO: compra aprovada de R$ 0,01 n
+   chamada perdida de LMFIC-C01
+   chamada perdida de LMFIC-C02
+5/5 Conferindo o aparelho e salvando o snapshot 'agenda-carregada'
+Aparelho confere: 8 contatos (2 Anas distintas), 4 SMS e 2 chamadas, tudo com LMFIC.
+   lm-android16-4gb salvo no snapshot 'agenda-carregada'
+Pronto: lm-android16-4gb com a agenda e as conversas fictícias em 77 s (snapshot 'agenda-carregada').
+saida: 0

@@ -87,6 +87,9 @@ def conferir_arquivos(agenda, conversas, roteiro):
             erros.append(f"o número de {c['id']} está fora do bloco fictício +55 14 9 0000-0xxx")
         if PREFIXO in c["nome"]:
             erros.append(f"o nome de {c['id']} não leva o prefixo (é o que a pessoa ouve)")
+        for campo in ("nome", "rotulo", "empresa", "nota"):
+            if ":" in c.get(campo, ""):
+                erros.append(f"o campo '{campo}' de {c['id']} tem ':', que o Android 16 recusa no 'content insert'")
         if c.get("relacao") and c["relacao"] not in RELACAO_ANDROID:
             erros.append(f"a relação '{c['relacao']}' de {c['id']} não tem tipo no Android")
     erros += duas_anas(contatos)
@@ -183,7 +186,7 @@ def shell(serial, comando):
 def inserir(serial, uri, valores):
     binds = " ".join(f"--bind {aspas(f'{k}:{t}:{v}')}" for k, (t, v) in valores.items())
     saida = shell(serial, f"content insert --uri {uri} {binds}")
-    if "Error" in saida or "Exception" in saida:
+    if any(palavra in saida.lower() for palavra in ("error", "exception", "usage:")):
         raise RuntimeError(saida.strip())
 
 
@@ -207,7 +210,24 @@ def consultar(serial, uri, colunas, onde=None):
     comando = f"content query --uri {uri} --projection {':'.join(colunas)}"
     if onde:
         comando += f" --where {aspas(onde)}"
-    return ler_linhas(shell(serial, comando))
+    saida = shell(serial, comando)
+    if "Exception" in saida or "Error while" in saida:
+        raise RuntimeError(f"o aparelho recusou a leitura de {uri}: {saida.strip().splitlines()[0]}")
+    return ler_linhas(saida)
+
+
+def ler_chamadas(saida_do_telecom):
+    """As chamadas de entrada perdidas no 'dumpsys telecom'.
+
+    O shell do adb não pode ler o registro de chamadas (pede READ_CALL_LOG), então a conferência usa o
+    histórico do serviço de telefonia, que mostra o número mascarado: só os últimos dígitos ficam visíveis.
+    """
+    chamadas = []
+    for bloco in re.split(r"\n(?=\s*CallTC@)", saida_do_telecom):
+        m = re.search(r"To address: tel:\**(\d*)", bloco)
+        if m and "INCOMING_MISSED" in bloco:
+            chamadas.append({"number": m.group(1), "type": "perdida"})
+    return chamadas
 
 
 def carregar_agenda(serial, agenda):
@@ -328,9 +348,14 @@ def conferir_aparelho(contatos, sms, chamadas, agenda, conversas, roteiro):
         if not s.get("body", "").startswith(PREFIXO):
             erros.append(f"há SMS sem o prefixo {PREFIXO} no aparelho: {s.get('body', '')[:40]}")
     perdidas = [so_digitos(c.get("number", "")) for c in chamadas]
-    for numero in esperado_chamadas:
-        if numero not in perdidas:
-            erros.append(f"a chamada de {numero} não está no registro do aparelho")
+    if perdidas and not any(perdidas):
+        # O Android 16 esconde o número inteiro: aí só dá para conferir quantas chamadas perdidas chegaram.
+        if len(perdidas) < len(esperado_chamadas):
+            erros.append(f"chegaram {len(perdidas)} chamadas perdidas, e o roteiro manda {len(esperado_chamadas)}")
+    else:
+        for numero in esperado_chamadas:
+            if not any(p and numero.endswith(p) for p in perdidas):
+                erros.append(f"a chamada de {numero} não está no registro do aparelho")
     return erros
 
 
@@ -348,7 +373,7 @@ def ler_aparelho(serial):
     for lin in contatos:
         lin["sync1"] = ids.get(lin["raw_contact_id"])
     sms = consultar(serial, "content://sms/inbox", ["address", "body"])
-    chamadas = consultar(serial, "content://call_log/calls", ["number", "type"])
+    chamadas = ler_chamadas(shell(serial, "dumpsys telecom"))
     return contatos, sms, chamadas
 
 

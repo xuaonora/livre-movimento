@@ -156,6 +156,40 @@ class Aparelho(unittest.TestCase):
         self.assertEqual(linhas[0]["data1"], "Ana")
         self.assertEqual(linhas[1]["body"], "LMFIC a, b")
 
+    def test_chamadas_perdidas_do_telecom(self):
+        saida = "\n".join(
+            [
+                "Historical Events:",
+                "  CallTC@1 [7 de dez](MT - incoming)",
+                "  \tTo address: tel:***********01 Presentation: Allowed",
+                "    13:50:12 - SET_DISCONNECTED (Reason: (INCOMING_MISSED))",
+                "  CallTC@2 [7 de dez](MO - outgoing)",
+                "  \tTo address: tel:***********07 Presentation: Allowed",
+            ]
+        )
+        self.assertEqual(f.ler_chamadas(saida), [{"number": "01", "type": "perdida"}])
+
+    def test_chamadas_com_o_numero_todo_escondido(self):
+        saida = "\n".join(
+            [
+                "  CallTC@1 [7 de dez. de 2026](MT - incoming)",
+                "    \tTo address: tel:************* Verstat: not Presentation: Allowed",
+                "      14:45:25 - SET_DISCONNECTED (Reason: (INCOMING_MISSED))",
+            ]
+        )
+        chamadas = f.ler_chamadas(saida)
+        self.assertEqual(chamadas, [{"number": "", "type": "perdida"}])
+        contatos, sms, _ = aparelho_certo()
+        erros = f.conferir_aparelho(contatos, sms, chamadas, AGENDA, CONVERSAS, ROTEIRO)
+        self.assertTrue(any("chegaram 1 chamadas" in e for e in erros))
+        erros = f.conferir_aparelho(contatos, sms, chamadas * 2, AGENDA, CONVERSAS, ROTEIRO)
+        self.assertEqual(erros, [])
+
+    def test_dois_pontos_na_nota(self):
+        a = copy.deepcopy(AGENDA)
+        a["contatos"][0]["nota"] = "LMFIC contato fictício: Ana"
+        self.assertTrue(any("':'" in e for e in f.conferir_arquivos(a, CONVERSAS, ROTEIRO)))
+
     def test_aspas_para_o_shell(self):
         self.assertEqual(f.aspas("d'Ana"), "'d'\\''Ana'")
 

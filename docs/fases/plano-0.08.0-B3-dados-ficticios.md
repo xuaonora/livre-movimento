@@ -55,10 +55,10 @@ Como vai ser medido: nos 2 perfis de 4 GB, `pwsh tools/dados/ficticios.ps1 tudo 
 ## Andamento
 
 - [x] Auditoria da 0.07.0 registrada no diário (07/12/2026).
-- [ ] Plano escrito (07/12/2026). Esperando o "pode ir" do dono.
-- [ ] Etapa 1 · Dados.
-- [ ] Etapa 2 · Carga.
+- [x] Plano escrito (07/12/2026). O dono deu o "pode ir".
+- [x] Etapa 1 · Dados (07/12): agenda, conversas e roteiro em data/ficticios/, conferidor e 23 testes. Achado: os JSON não aceitam cabeçalho de licença; entraram no REUSE.toml.
+- [x] Etapa 2 · Carga (07/12): tools/dados/ficticios.ps1 tudo passou no Android 10 de 4 GB em 32 s. Achado: o shell do adb não lê o registro de chamadas (pede READ_CALL_LOG); as chamadas são conferidas pelo dumpsys telecom, que mostra só os últimos dígitos.
 - [ ] Etapa 3 · Snapshot e prova.
-- [ ] Etapa 4 · Documentos.
+- [x] Etapa 4 · Documentos (07/12).
 - [ ] Revisão e relatório.
 - [ ] Aprovação do dono, merge e tag `v0.08.0`.
