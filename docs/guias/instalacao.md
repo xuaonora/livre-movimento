@@ -75,7 +75,7 @@ O script **não muda nada fora da `<pasta>`**: nem as variáveis do sistema, nem
 
 ## Passo 6 · A aceleração do emulador
 
-O emulador do Android só fica usável com a virtualização do processador. A B2 cria os emuladores do projeto; aqui só se liga a aceleração.
+O emulador do Android só fica usável com a virtualização do processador. Os emuladores do projeto vêm depois, no passo 11; aqui só se liga a aceleração.
 
 - **Windows:** ligue a virtualização na BIOS (Intel VT-x ou AMD-V). Depois, num PowerShell **como administrador**, instale o driver de aceleração do Google:
 
@@ -123,6 +123,16 @@ pwsh tools/verificar.ps1
 ```
 
 É a verificação que o gancho de merge e o CI rodam. Precisa terminar com **"Resultado: tudo certo"**. Pronto: a máquina está igual à de todo mundo.
+
+## Passo 11 · Os emuladores de referência
+
+Para testar o app, o projeto usa 4 emuladores: Android 10 e Android 16, cada um com 4 GB e com 16 GB de memória (B2). Um comando cria todos, do zero, já em português e com o snapshot limpo `aparelho-novo`:
+
+```powershell
+pwsh tools/emuladores/emuladores.ps1 criar todos
+```
+
+Ele baixa as duas imagens do Android que faltarem (uns 1 a 2 GB cada) e guarda os emuladores em `<pasta>/avd`, fora do projeto. Cada perfil de 4 GB ocupa uns 5 GB no disco, e a primeira criação leva de 1 a 3 minutos por perfil. Os perfis de 16 GB pedem uns 18 GB livres na memória virtual (RAM mais arquivo de paginação): numa máquina de 16 GB, eles costumam ficar de fora, e o script avisa. Como usar cada comando: [tools/emuladores](../../tools/emuladores/LEIA-ME.md). O que o emulador não mostra: [limites do emulador](limites-do-emulador.md).
 
 ## Problemas comuns
 

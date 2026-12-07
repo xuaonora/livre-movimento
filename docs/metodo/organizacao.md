@@ -17,7 +17,6 @@ B:\buritelo - livre movimento\
 ├── CLA.md               o acordo de cessão de direitos, ainda rascunho (A2, Q-19)
 ├── DCO.txt              o texto oficial da certificação de origem 1.1 (A2)
 ├── REUSE.toml           a licença dos arquivos que não levam cabeçalho (padrão REUSE)
-├── .gitignore           o que fica fora do git (originais\, menos o LEIA-ME, e docs\captacao\)
 ├── .gitattributes       fim de linha LF para todo texto (A3)
 ├── .editorconfig        as regras de formatação que os editores seguem (A3)
 ├── LICENSES\            os textos das licenças, no padrão REUSE
@@ -28,12 +27,12 @@ B:\buritelo - livre movimento\
 ├── feature\             módulos Kotlin de cada função (WhatsApp, SMS, telefone…)
 ├── ml\                  treino dos modelos M1 a M8, em Python
 ├── runtime\             execução dos modelos no celular, em Rust
-├── tools\               scripts (pwsh e Python): a verificação (verificar.ps1), a da máquina (verificar-ambiente.ps1), os ganchos do git, os conferidores (qualidade\) e as versões fixas, o instalador e a prova de compilação (ambiente\, B1)
+├── tools\               scripts (pwsh e Python): a verificação (verificar.ps1), a da máquina (verificar-ambiente.ps1), os ganchos do git, os conferidores (qualidade\), as versões fixas, o instalador e a prova de compilação (ambiente\, B1) e os emuladores de referência (emuladores\, B2)
 ├── data\                só dados fictícios (ficticios\) e as fichas das bases abertas (bases\), pela política de dados (ADR-0024); nunca áudio
 ├── docs\
 │   ├── metodo\          como trabalhamos: prompt padrão, modelos, ajustes, esta organização, o rito do portão
 │   ├── projeto\         o que o dono decidiu (decisões Q-01 a Q-37), como ele escreveu
-│   ├── guias\           guias para quem contribui: o de instalação da máquina (B1)
+│   ├── guias\           guias para quem contribui: o de instalação da máquina (B1) e os limites do emulador (B2)
 │   ├── decisoes\        o registro de decisões: os ADRs e um registro por pergunta (perguntas\Q-01.md a Q-37.md) (A4)
 │   ├── fases\           um plano, um relatório e uma pasta de evidências por versão (nasce na 0.01.0)
 │   └── historico\       documentos que saíram de uso (nasce quando precisar)
@@ -42,7 +41,7 @@ B:\buritelo - livre movimento\
     └── impressao\       os PDFs, com ABNT\ e PARA A GRAFICA\
 ```
 
-As pastas do código entraram na A1 (0.01.0), como o Checklist de execução pede, cada uma com o seu `LEIA-ME.md`. Os arquivos de todo repositório aberto (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, `CLA.md`, `DCO.txt` e a pasta `.github\`) entraram na A2 (0.02.0). A `.github\` começa com ponto e não leva `LEIA-ME.md`: o GitHub e o Codeberg leem os modelos dali. A verificação (`tools\verificar.ps1`), os conferidores de `tools\qualidade\`, o `.editorconfig`, o `.gitattributes` com LF e os workflows do CI entraram na A3 (0.03.0). O registro de decisões (`docs\decisoes\`), o conferidor dele e o rito do portão entraram na A4 (0.04.0). As versões fixas das ferramentas, o instalador e a prova de compilação (`tools\ambiente\`), o `tools\verificar-ambiente.ps1` e o guia de instalação (`docs\guias\`) entraram na B1 (0.06.0). As ferramentas em si ficam **fora** da pasta do projeto, numa pasta própria (nesta máquina, `B:\ferramentas`), e as saídas de compilação (`build\`, `target\`, `.gradle\`) nunca entram no git.
+As pastas do código entraram na A1 (0.01.0), como o Checklist de execução pede, cada uma com o seu `LEIA-ME.md`. Os arquivos de todo repositório aberto (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, `CLA.md`, `DCO.txt` e a pasta `.github\`) entraram na A2 (0.02.0). A `.github\` começa com ponto e não leva `LEIA-ME.md`: o GitHub e o Codeberg leem os modelos dali. A verificação (`tools\verificar.ps1`), os conferidores de `tools\qualidade\`, o `.editorconfig`, o `.gitattributes` com LF e os workflows do CI entraram na A3 (0.03.0). O registro de decisões (`docs\decisoes\`), o conferidor dele e o rito do portão entraram na A4 (0.04.0). As versões fixas das ferramentas, o instalador e a prova de compilação (`tools\ambiente\`), o `tools\verificar-ambiente.ps1` e o guia de instalação (`docs\guias\`) entraram na B1 (0.06.0). Os emuladores de referência (`tools\emuladores\`) e a nota de limites do emulador (`docs\guias\limites-do-emulador.md`) entraram na B2 (0.07.0); os emuladores em si (imagens e snapshots, de 5 GB ou mais cada) ficam fora do projeto, em `<pasta das ferramentas>\avd`. As ferramentas em si ficam **fora** da pasta do projeto, numa pasta própria (nesta máquina, `B:\ferramentas`), e as saídas de compilação (`build\`, `target\`, `.gradle\`) nunca entram no git.
 
 ## As regras
 
