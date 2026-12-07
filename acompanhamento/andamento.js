@@ -141,6 +141,19 @@ window.ANDAMENTO = {
    "relatorio": "docs/fases/relatorio-0.07.0.md",
    "fim": "2026-12-07",
    "tag": "v0.07.0"
+  },
+  "B3": {
+   "situacao": "em andamento",
+   "versao": "0.08.0",
+   "inicio": "2026-12-07",
+   "branch": "fase/0.08.0-b3",
+   "plano": "docs/fases/plano-0.08.0-B3-dados-ficticios.md",
+   "tarefas": [
+    1,
+    2,
+    4,
+    5
+   ]
   }
  },
  "decisoes_abertas": [
