@@ -726,6 +726,21 @@ window.ANDAMENTO = {
    "verificacao": "Resposta do dono no chat, em 04/12/2026, sobre docs/fases/plano-0.07.0-B2-emuladores.md.",
    "pendente": "O ADR-0025 (versão mínima Android 10) entra 'proposto' e espera a aprovação do dono na entrega.",
    "proximo": "Etapa 1 do plano: o ADR-0025."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.07.0",
+   "subfase": "B2",
+   "tipo": "decisão",
+   "titulo": "Os perfis de 16 GB ficam como limitação nesta máquina",
+   "feito": [
+    "Achado: no Windows, o emulador reserva toda a memória do perfil de uma vez na memória virtual (RAM + arquivo de paginação de 16 GB). O perfil de 16 GB precisa de uns 18 GB livres; havia 14,7 GB. Sem espaço, o emulador fecha calado logo ao ligar.",
+    "Perguntei ao dono: aumentar o arquivo de paginação, fechar programas ou deixar como limitação. Resposta do dono: 'Deixar como limitação'.",
+    "O script passa a avisar antes (quanto precisa e quanto há) e o 'criar todos' pula só o perfil que não cabe."
+   ],
+   "verificacao": "Resposta do dono no chat, em 04/12/2026. Medido com Get-CimInstance Win32_OperatingSystem (FreeVirtualMemory).",
+   "pendente": "O 'pronto quando' fica provado só nos dois perfis de 4 GB; os de 16 GB ficam como pendência no relatório, para quando houver memória virtual (paginação maior ou outra máquina).",
+   "proximo": "Medir do zero os perfis que cabem e seguir o plano."
   }
  ]
 };
