@@ -71,12 +71,15 @@ Como vai ser medido:
 
 - [x] Auditoria da 0.06.0 (04/12/2026): verificação "tudo certo" no `main`, o que o diário diz existe e o "pronto quando" da B1 foi medido. Entrada no diário.
 - [x] Teste rápido antes do plano (04/12/2026): o emulador `Pixel_9_API_36` subiu aqui com 16 GB, sem gravar nada nele (`-read-only`), em 30 s; o Android viu 16 GB.
-- [ ] Plano escrito (04/12/2026). Esperando o "pode ir" do dono.
-- [ ] Etapa 1 · ADR da versão mínima.
-- [ ] Etapa 2 · Perfis e imagens em arquivo.
-- [ ] Etapa 3 · O script.
-- [ ] Etapa 4 · Os 4 perfis e o "aparelho novo".
-- [ ] Etapa 5 · Nota de limites.
-- [ ] Etapa 6 · Documentos.
+- [x] Plano escrito (04/12/2026). O dono deu o "pode ir" com as duas propostas: o snapshot "agenda carregada" fica para a B3 e a imagem do Android 10 sem Google pode ser baixada (657 MB, do Google).
+- [x] Etapa 1 · ADR da versão mínima (04/12): ADR-0025 `proposto`, ligado à Q-29 e listado. Espera a aprovação do dono na entrega.
+- [x] Etapa 2 · Perfis e imagens em arquivo (04/12): `perfis.toml`, `perfis.py`, as imagens em `versoes.toml` (`[android.imagens]`, conferidas pelo `versoes.py`) e 22 testes novos.
+- [x] Etapa 3 · O script (04/12): `emuladores.ps1` com `listar`, `criar`, `subir`, `limpar`, `salvar`, `parar`, `apagar` e `provar`, e 8 testes sem emulador. O instalador passa a gravar o `ANDROID_AVD_HOME` no `ambiente.ps1` (nesta máquina, acrescentado à mão em `B:\ferramentas\ambiente.ps1`). Achados:
+  - **o Android 10 trava sem janela** (`-no-window`) com o emulador 37.3; liga com a janela escondida (`-qt-hide-window`), e só se o emulador ficar no mesmo console (`-NoNewWindow`);
+  - **a língua**: o `-change-locale` só funciona na imagem sem Play Store; no Android 16, o script grava a língua nos ajustes e reinicia uma vez;
+  - **os perfis de 16 GB não ligam aqui**: o emulador reserva a memória toda de uma vez na memória virtual do Windows, e falta espaço (uns 15 GB livres, precisa de 18). O script avisa antes. **Decisão do dono: fica como limitação** (diário).
+- [ ] Etapa 4 · Os perfis do zero e o "pronto quando" (07/12, em andamento; a sessão foi cortada no meio da 1ª medição e a medição recomeçou do zero).
+- [x] Etapa 5 · Nota de limites (`docs/guias/limites-do-emulador.md`), com os achados desta máquina.
+- [x] Etapa 6 · Documentos: LEIA-ME de `tools/` e de `tools/emuladores/`, guia de instalação (passo 11), organização, LEIA-ME da raiz e de `docs/`. Falta o CLAUDE.md, no fechamento.
 - [ ] Revisão e relatório.
 - [ ] Aprovação do dono, merge e tag `v0.07.0`.
