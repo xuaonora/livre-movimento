@@ -857,6 +857,19 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido em 07/12/2026: tudo passou no Android 10 de 4 GB (30 s) e no Android 16 de 4 GB (77 s), com 8 contatos, 2 Anas distintas, 4 SMS e 2 chamadas conferidos no aparelho; o snapshot agenda-carregada liga em 3 s e confere. Verificação completa: tudo certo, 209 testes em 11 arquivos; 2 merges de etapa pelo gancho. Evidências em docs/fases/evidencias-0.08.0/.",
    "pendente": "Aprovação do dono para o merge e a tag. Só SMS recebido; grupo da família só no arquivo até a B4; no Android 16 a chamada é conferida só pela quantidade. As linhas da captação seguem sem commit.",
    "proximo": "Aprovação do dono, merge no main e tag v0.08.0."
+  },
+  {
+   "data": "2026-12-07",
+   "versao": "0.08.0",
+   "subfase": "B3",
+   "tipo": "decisão",
+   "titulo": "O dono aprovou a B3, o merge e a tag",
+   "feito": [
+    "Resposta do dono no chat: 'Aprovo, pode fechar', à pergunta 'Aprova a B3 para o merge no main e a tag v0.08.0?'."
+   ],
+   "verificacao": "Relatório docs/fases/relatorio-0.08.0.md e as evidências em docs/fases/evidencias-0.08.0/.",
+   "pendente": "O push do main e da tag fica com o dono.",
+   "proximo": "Merge no main e tag v0.08.0."
   }
  ]
 };
