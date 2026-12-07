@@ -36,5 +36,5 @@ Antes, em cada terminal: `. <pasta das ferramentas>/ambiente.ps1` (nesta máquin
 
 - A janela do emulador fica escondida; `-Janela` mostra a tela.
 - O emulador nunca grava o estado ao desligar: o snapshot limpo só muda pelo `criar` ou pelo `salvar ... aparelho-novo -Forcar`.
-- O nome `agenda-carregada` está guardado para a **B3**, que cria esse snapshot depois de carregar a agenda fictícia: `salvar <perfil> agenda-carregada`.
+- O snapshot `agenda-carregada` é criado pela B3: `pwsh tools/dados/ficticios.ps1 tudo <perfil>` volta ao aparelho novo, carrega a agenda e as conversas fictícias e salva ([tools/dados/](../dados/LEIA-ME.md)). Para ligar nele: `subir <perfil> agenda-carregada`.
 - Cada perfil precisa de um computador com a memória dele mais 4 GB de RAM: os de 16 GB, de 20 GB ou mais. O script também confere a memória virtual livre antes de ligar e a RAM livre antes de voltar ao snapshot (que carrega a memória inteira de uma vez). Se não couber, ele pula ou recusa e diz o motivo, para o computador não travar. Veja a [nota de limites](../../docs/guias/limites-do-emulador.md).

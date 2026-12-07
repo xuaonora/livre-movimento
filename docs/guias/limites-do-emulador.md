@@ -16,7 +16,7 @@ Regra prática: um teste que passa no emulador prova que a lógica está certa. 
 | **Falta de memória** | Num celular de 4 GB, o Android fecha apps em segundo plano quando falta memória e comprime páginas (zRAM). O emulador faz parecido, mas a velocidade e o momento em que isso acontece não são os de um celular | Aparelho real de 4 GB |
 | **Armazenamento** | O "disco" do emulador é um arquivo no SSD do computador. A velocidade e o desgaste não são os da memória do celular (que importam para os pesos mapeados, seção 15) | Aparelho real |
 | **Apps do fabricante** | As imagens são do Google (AOSP e Play Store), não da Samsung. O Relógio, a Câmera, o Telefone e as Mensagens de cada marca são outros apps, com outras telas | Aparelho real de pelo menos duas marcas |
-| **Rede do celular** | Não há chip nem operadora. SMS e ligações são simulados pelo console do emulador (B3) e a rede pode ser deixada lenta de propósito (B5), mas não é a rede de verdade | Aparelho real |
+| **Rede do celular** | Não há chip nem operadora. SMS e ligações são simulados pelo console do emulador (B3: só SMS recebido e sem acento, e a ligação só aparece pelo `dumpsys telecom`, porque o `adb` não lê o registro de chamadas) e a rede pode ser deixada lenta de propósito (B5), mas não é a rede de verdade | Aparelho real |
 | **Sensores e toque** | Acelerômetro, proximidade e localização são simulados; o toque é o mouse. O tremor da mão de quem tem Parkinson não aparece | Aparelho real, com pessoas (etapa de testes com pessoas) |
 
 ## O que o emulador mostra bem
