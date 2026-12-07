@@ -12,7 +12,8 @@ SPDX-License-Identifier = "GPL-3.0-only"
 [[annotations]]
 # O roteiro fixo (catálogo das 109 subfases): só muda com o dono, por isso não ganha linha nova no topo.
 # E os arquivos de configuração do git.
-path = ["acompanhamento/catalogo.js", ".gitignore", ".gitattributes"]
+# E os dados fictícios em JSON (B3), que não aceitam comentário.
+path = ["acompanhamento/catalogo.js", ".gitignore", ".gitattributes", "data/ficticios/*.json"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Buritelo"
 SPDX-License-Identifier = "GPL-3.0-only"

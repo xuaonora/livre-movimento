@@ -1,0 +1,49 @@
+{
+ "aviso": "Conversas fictícias do Livre Movimento (B3, 0.08.0). Tudo inventado; nenhuma conversa real.",
+ "prefixo": "LMFIC",
+ "regras": "Cada mensagem começa com LMFIC. 'de' é o id de um contato da agenda.json ou um remetente fictício de 'remetentes'. 'direcao' é 'entrada' (chega no aparelho) ou 'saida' (o titular mandou). Só as de SMS e de entrada são carregadas no emulador (pelo console); as de WhatsApp ficam aqui até a B4.",
+ "remetentes": [
+  {"id": "LMFIC-R01", "nome": "Banco Fictício", "numero": "29999", "nota": "LMFIC remetente fictício: código curto de banco inventado"}
+ ],
+ "conversas": [
+  {
+   "id": "LMFIC-V01",
+   "tema": "recado que pede resposta",
+   "canal": "sms",
+   "mensagens": [
+    {"de": "LMFIC-C01", "direcao": "entrada", "texto": "LMFIC Oi pai, tudo bem por ai?"},
+    {"de": "titular", "direcao": "saida", "texto": "LMFIC Tudo bem, filha."},
+    {"de": "LMFIC-C01", "direcao": "entrada", "texto": "LMFIC Voce vem jantar aqui hoje? Me responde ate as 5 pra eu fazer a comida."}
+   ]
+  },
+  {
+   "id": "LMFIC-V02",
+   "tema": "recado da farmácia (a outra Ana)",
+   "canal": "sms",
+   "mensagens": [
+    {"de": "LMFIC-C02", "direcao": "entrada", "texto": "LMFIC Seu remedio chegou, pode retirar amanha a partir das 8h. Ana, da farmacia."}
+   ]
+  },
+  {
+   "id": "LMFIC-V03",
+   "tema": "notificação bancária falsa",
+   "canal": "sms",
+   "mensagens": [
+    {"de": "LMFIC-R01", "direcao": "entrada", "texto": "LMFIC BANCO FICTICIO: compra aprovada de R$ 0,01 no cartao final 0000. Mensagem de teste, nao e real."}
+   ]
+  },
+  {
+   "id": "LMFIC-V04",
+   "tema": "grupo da família",
+   "canal": "whatsapp",
+   "grupo": "Família",
+   "participantes": ["LMFIC-C01", "LMFIC-C04", "LMFIC-C08", "LMFIC-C07"],
+   "mensagens": [
+    {"de": "LMFIC-C04", "direcao": "entrada", "texto": "LMFIC Domingo tem almoço aqui em casa, todo mundo vem?"},
+    {"de": "LMFIC-C08", "direcao": "entrada", "texto": "LMFIC Eu vou! Levo a sobremesa."},
+    {"de": "LMFIC-C07", "direcao": "entrada", "texto": "LMFIC Chego depois do meio-dia."},
+    {"de": "LMFIC-C01", "direcao": "entrada", "texto": "LMFIC Pai, você confirma? Responde aqui no grupo."}
+   ]
+  }
+ ]
+}
