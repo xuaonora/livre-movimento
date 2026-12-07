@@ -37,4 +37,4 @@ Antes, em cada terminal: `. <pasta das ferramentas>/ambiente.ps1` (nesta máquin
 - A janela do emulador fica escondida; `-Janela` mostra a tela.
 - O emulador nunca grava o estado ao desligar: o snapshot limpo só muda pelo `criar` ou pelo `salvar ... aparelho-novo -Forcar`.
 - O nome `agenda-carregada` está guardado para a **B3**, que cria esse snapshot depois de carregar a agenda fictícia: `salvar <perfil> agenda-carregada`.
-- Os perfis de 16 GB precisam de uns 18 GB livres na memória virtual do Windows; o script avisa antes. Veja a [nota de limites](../../docs/guias/limites-do-emulador.md).
+- Cada perfil precisa de um computador com a memória dele mais 4 GB de RAM: os de 16 GB, de 20 GB ou mais. O script também confere a memória virtual livre antes de ligar e a RAM livre antes de voltar ao snapshot (que carrega a memória inteira de uma vez). Se não couber, ele pula ou recusa e diz o motivo, para o computador não travar. Veja a [nota de limites](../../docs/guias/limites-do-emulador.md).

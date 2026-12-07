@@ -183,8 +183,16 @@ function Falta-Memoria([string]$Nome) {
     # No Windows, o emulador reserva toda a memória do perfil de uma vez na memória virtual (RAM + arquivo de
     # paginação). Se não couber, ele fecha calado logo ao ligar (achado da B2): melhor avisar antes.
     if (-not $IsWindows) { return $null }
+    $so = Get-CimInstance Win32_OperatingSystem
+    # O perfil precisa de um computador com a memória dele e mais 4 GB para o Windows e os programas. Num
+    # computador de 16 GB, o Android 16 de 16 GB esgotou a RAM ao ligar (achado da B2): não se arrisca.
+    $total = [math]::Round($so.TotalVisibleMemorySize / 1MB, 1)
+    $minimo = [math]::Ceiling($Perfis[$Nome].memoria_mb / 1024 + 4)
+    if ($total -lt $minimo) {
+        return "o $Nome precisa de um computador com pelo menos $minimo GB de RAM, e este tem $total GB (com menos, o computador pode travar)"
+    }
     $precisa = [math]::Ceiling($Perfis[$Nome].memoria_mb / 1024 + 1.5)
-    $livre = [math]::Round((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory / 1MB, 1)
+    $livre = [math]::Round($so.FreeVirtualMemory / 1MB, 1)
     if ($livre -ge $precisa) { return $null }
     return "o $Nome precisa de uns $precisa GB livres na memória virtual do Windows (RAM + arquivo de paginação), e há $livre GB"
 }
@@ -350,7 +358,7 @@ function Cmd-Criar {
     }
     if ($pulados) {
         Write-Output ''
-        Write-Output "Faltou memória virtual para: $($pulados -join ', '). Feche programas ou aumente o arquivo de paginação e rode de novo (veja docs/guias/limites-do-emulador.md)."
+        Write-Output "Faltou memória para: $($pulados -join ', ') (o motivo de cada um está acima; veja docs/guias/limites-do-emulador.md)."
         exit 1
     }
 }

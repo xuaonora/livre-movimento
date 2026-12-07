@@ -77,14 +77,13 @@ O script **não muda nada fora da `<pasta>`**: nem as variáveis do sistema, nem
 
 O emulador do Android só fica usável com a virtualização do processador. Os emuladores do projeto vêm depois, no passo 11; aqui só se liga a aceleração.
 
-- **Windows:** ligue a virtualização na BIOS (Intel VT-x ou AMD-V). Depois, num PowerShell **como administrador**, instale o driver de aceleração do Google:
+- **Windows:** ligue a virtualização na BIOS (Intel VT-x ou AMD-V). Depois, num PowerShell **como administrador**, ligue a Plataforma do Hipervisor do Windows (WHPX) e **reinicie o computador**:
 
   ```powershell
-  & "<pasta>\android-sdk\cmdline-tools\latest\bin\sdkmanager.bat" '"extras;google;Android_Emulator_Hypervisor_Driver"'
-  & "<pasta>\android-sdk\extras\google\Android_Emulator_Hypervisor_Driver\silent_install.bat"
+  dism.exe /Online /Enable-Feature /FeatureName:HypervisorPlatform /All /NoRestart
   ```
 
-  Se o Hyper-V estiver ligado (WSL 2, Docker), o emulador usa a Plataforma do Hipervisor do Windows (WHPX) no lugar do driver.
+  Use o `dism.exe`: no PowerShell 7, o `Enable-WindowsOptionalFeature` pode falhar com "Classe não registrada". **Não use o driver AEHD do Google** (`Android_Emulator_Hypervisor_Driver`): o Google está aposentando esse driver, e na B2 ele travou de vez o computador do projeto ao ligar um emulador. Se ele já estiver instalado, desligue-o (`sc.exe config aehd start= disabled`, como administrador) antes de reiniciar. O passo 8 avisa se o emulador ainda estiver usando o AEHD.
 - **Linux:** o KVM. Confira com `ls /dev/kvm` e entre no grupo dele: `sudo usermod -aG kvm $USER` (saia e entre de novo na sessão).
 - **macOS:** nada a fazer; o emulador usa o Hypervisor.framework do próprio sistema.
 
@@ -132,7 +131,7 @@ Para testar o app, o projeto usa 4 emuladores: Android 10 e Android 16, cada um 
 pwsh tools/emuladores/emuladores.ps1 criar todos
 ```
 
-Ele baixa as duas imagens do Android que faltarem (uns 1 a 2 GB cada) e guarda os emuladores em `<pasta>/avd`, fora do projeto. Cada perfil de 4 GB ocupa uns 5 GB no disco, e a primeira criação leva de 1 a 3 minutos por perfil. Os perfis de 16 GB pedem uns 18 GB livres na memória virtual (RAM mais arquivo de paginação): numa máquina de 16 GB, eles costumam ficar de fora, e o script avisa. Como usar cada comando: [tools/emuladores](../../tools/emuladores/LEIA-ME.md). O que o emulador não mostra: [limites do emulador](limites-do-emulador.md).
+Ele baixa as duas imagens do Android que faltarem (uns 1 a 2 GB cada) e guarda os emuladores em `<pasta>/avd`, fora do projeto. Cada perfil de 4 GB ocupa uns 5 GB no disco, e a primeira criação leva de 1 a 3 minutos por perfil. Os perfis de 16 GB pedem um computador com pelo menos 20 GB de RAM: numa máquina de 16 GB, o script os pula com um aviso, para o computador não travar. Como usar cada comando: [tools/emuladores](../../tools/emuladores/LEIA-ME.md). O que o emulador não mostra: [limites do emulador](limites-do-emulador.md).
 
 ## Problemas comuns
 

@@ -188,7 +188,10 @@ function Parte-Emulador($V) {
     if ($SemAceleracao) { Anotar 'aviso' 'Aceleração do emulador' 'não conferida (-SemAceleracao)'; return }
     $r = Rodar $emulador @('-accel-check')
     $linha = ($r.Saida -split "`n" | Where-Object { $_ -match 'usable|is installed|is not|KVM|Hypervisor|HAXM|AEHD|WHPX|requires|ERROR' } | Select-Object -First 1)
-    if ($r.Codigo -eq 0) { Anotar 'ok' 'Aceleração do emulador' "$linha".Trim() }
+    if ($r.Codigo -eq 0 -and "$linha" -match 'AEHD') {
+        # O AEHD travou o computador do projeto na B2 e o Google está aposentando o driver.
+        Anotar 'aviso' 'Aceleração do emulador' "$("$linha".Trim()): troque pelo WHPX (passo 6 do guia)"
+    } elseif ($r.Codigo -eq 0) { Anotar 'ok' 'Aceleração do emulador' "$linha".Trim() }
     else {
         Anotar 'falta' 'Aceleração do emulador' "não funciona: $("$linha".Trim())" 'Ligue a virtualização na BIOS e instale a aceleração do seu sistema (passo 6 do guia).'
     }
