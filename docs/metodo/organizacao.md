@@ -17,6 +17,7 @@ B:\buritelo - livre movimento\
 ├── CLA.md               o acordo de cessão de direitos, ainda rascunho (A2, Q-19)
 ├── DCO.txt              o texto oficial da certificação de origem 1.1 (A2)
 ├── REUSE.toml           a licença dos arquivos que não levam cabeçalho (padrão REUSE)
+├── .gitignore           o que fica fora do git (originais\, menos o LEIA-ME, e docs\captacao\)
 ├── .gitattributes       fim de linha LF para todo texto (A3)
 ├── .editorconfig        as regras de formatação que os editores seguem (A3)
 ├── LICENSES\            os textos das licenças, no padrão REUSE
