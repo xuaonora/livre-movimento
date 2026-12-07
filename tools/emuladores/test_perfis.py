@@ -103,6 +103,16 @@ class Regras(unittest.TestCase):
         p["comum"]["snapshot_limpo"] = "aparelho novo"
         self.tem(p, v, "só letras minúsculas")
 
+    def test_opcoes_que_nao_sao_lista_de_textos(self):
+        p, v = self.pv()
+        p["perfis"]["lm-android10-4gb"]["opcoes"] = "-feature -Wifi"
+        self.tem(p, v, "opcoes devia ser")
+
+    def test_android10_sem_wifi_virtual(self):
+        dados = perfis.resolvidos(P, V)
+        self.assertEqual(dados["perfis"]["lm-android10-4gb"]["opcoes"], ["-feature", "-Wifi"])
+        self.assertEqual(dados["perfis"]["lm-android16-4gb"]["opcoes"], [])
+
     def test_snapshot_repetido(self):
         p, v = self.pv()
         p["comum"]["snapshots_reservados"] = ["aparelho-novo"]

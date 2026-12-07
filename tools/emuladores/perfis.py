@@ -103,6 +103,9 @@ def conferir(p: dict, v: dict) -> list[str]:
             erros.append(f"{nome}: o nome devia ser como 'lm-android10-4gb'")
         elif m.group(1) != imagem or _inteiro(memoria) and int(m.group(2)) * 1024 != memoria:
             erros.append(f"{nome}: o nome não bate com a imagem ({imagem}) e a memória ({memoria} MB)")
+        opcoes = perfil.get("opcoes", [])
+        if not isinstance(opcoes, list) or not all(isinstance(o, str) and o for o in opcoes):
+            erros.append(f"{nome}: opcoes devia ser uma lista de textos (as opções do emulador)")
         combinacoes.add((imagem, memoria))
 
     if not erros and imagens:
@@ -148,7 +151,7 @@ def resolvidos(p: dict, v: dict) -> dict:
     saida = {"comum": p["comum"], "perfis": {}}
     for nome, perfil in p["perfis"].items():
         imagem = v["android"]["imagens"][perfil["imagem"]]
-        saida["perfis"][nome] = {**perfil, **imagem, "config": config(p, v, nome)}
+        saida["perfis"][nome] = {"opcoes": [], **perfil, **imagem, "config": config(p, v, nome)}
     return saida
 
 

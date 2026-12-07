@@ -14,7 +14,7 @@
 #   pwsh tools/emuladores/emuladores.ps1 salvar <perfil> <nome>       guarda o estado de agora num snapshot
 #   pwsh tools/emuladores/emuladores.ps1 parar <perfil|todos>         desliga
 #   pwsh tools/emuladores/emuladores.ps1 apagar <perfil|todos>        desliga e apaga o emulador
-#   pwsh tools/emuladores/emuladores.ps1 provar                       mede o "pronto quando" da B2 nos 4 perfis
+#   pwsh tools/emuladores/emuladores.ps1 provar [perfil|todos]        mede o "pronto quando" da B2 (padrão: os 4)
 #
 # Opções: -Janela (mostra a tela do emulador), -Espera <segundos> (para ligar; padrão 300), -Forcar (deixa
 # regravar o snapshot limpo com "salvar").
@@ -159,7 +159,8 @@ function Esperar-Pronto([string]$Nome, [int]$Segundos, $Processo = $null) {
     $t0 = Get-Date
     while (((Get-Date) - $t0).TotalSeconds -lt $Segundos) {
         Start-Sleep -Seconds 3
-        if ($Processo -and $Processo.HasExited) { return -2 }
+        # O emulator.exe só dá a partida: quem roda o Android é o qemu. Fechou mesmo se nenhum dos dois ficou.
+        if ($Processo -and $Processo.HasExited -and -not (Processo-Do-Perfil $Nome)) { return -2 }
         $b = Adb $Nome @('shell', 'getprop sys.boot_completed') 10
         if ($b -eq '1') {
             $s = Adb $Nome @('shell', 'service check settings') 10
@@ -178,18 +179,47 @@ function Esperar-Desligar([string]$Nome, [int]$Segundos = 90) {
     return $false
 }
 
-function Conferir-Memoria-Livre([string]$Nome) {
+function Falta-Memoria([string]$Nome) {
     # No Windows, o emulador reserva toda a memória do perfil de uma vez na memória virtual (RAM + arquivo de
     # paginação). Se não couber, ele fecha calado logo ao ligar (achado da B2): melhor avisar antes.
-    $precisa = [math]::Ceiling($Perfis[$Nome].memoria_mb / 1024 + 1.5)
-    if ($IsWindows) {
-        $livre = [math]::Round((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory / 1MB, 1)
-        if ($livre -lt $precisa) {
-            Parar ("o $Nome precisa de uns $precisa GB livres na memória virtual do Windows (RAM + arquivo de " +
-                "paginação), e há $livre GB. Feche programas ou aumente o arquivo de paginação (veja " +
-                'docs/guias/limites-do-emulador.md).')
-        }
+    if (-not $IsWindows) { return $null }
+    $so = Get-CimInstance Win32_OperatingSystem
+    # O perfil precisa de um computador com a memória dele e mais 4 GB para o Windows e os programas. Num
+    # computador de 16 GB, o Android 16 de 16 GB esgotou a RAM ao ligar (achado da B2): não se arrisca.
+    $total = [math]::Round($so.TotalVisibleMemorySize / 1MB, 1)
+    $minimo = [math]::Ceiling($Perfis[$Nome].memoria_mb / 1024 + 4)
+    if ($total -lt $minimo) {
+        return "o $Nome precisa de um computador com pelo menos $minimo GB de RAM, e este tem $total GB (com menos, o computador pode travar)"
     }
+    $precisa = [math]::Ceiling($Perfis[$Nome].memoria_mb / 1024 + 1.5)
+    $livre = [math]::Round($so.FreeVirtualMemory / 1MB, 1)
+    if ($livre -ge $precisa) { return $null }
+    return "o $Nome precisa de uns $precisa GB livres na memória virtual do Windows (RAM + arquivo de paginação), e há $livre GB"
+}
+
+function Falta-RAM-Para-Snapshot([string]$Nome) {
+    # Voltar a um snapshot carrega a memória inteira do perfil na RAM do computador de uma vez. Se ela não
+    # couber, o computador fica sem RAM e pode travar de vez (achado da B2: com 16 GB, a RAM livre caiu a
+    # 0,1 GB). Conta a RAM livre mais a que o próprio emulador do perfil já ocupa, se estiver ligado.
+    if (-not $IsWindows) { return $null }
+    $precisa = [math]::Ceiling($Perfis[$Nome].memoria_mb / 1024 + 1)
+    $livre = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB
+    foreach ($p in Processo-Do-Perfil $Nome) {
+        $livre += ((Get-Process -Id $p.ProcessId -ErrorAction SilentlyContinue).WorkingSet64 / 1GB)
+    }
+    $livre = [math]::Round($livre, 1)
+    if ($livre -ge $precisa) { return $null }
+    return "voltar o $Nome a um snapshot precisa de uns $precisa GB de RAM livres no computador, e há $livre GB (com menos, o computador pode travar)"
+}
+
+function Conferir-RAM-Para-Snapshot([string]$Nome) {
+    $falta = Falta-RAM-Para-Snapshot $Nome
+    if ($falta) { Parar "$falta. Feche programas, ou use um perfil com menos memória (veja docs/guias/limites-do-emulador.md)." }
+}
+
+function Conferir-Memoria-Livre([string]$Nome) {
+    $falta = Falta-Memoria $Nome
+    if ($falta) { Parar "$falta. Feche programas ou aumente o arquivo de paginação (veja docs/guias/limites-do-emulador.md)." }
     # A máquina do projeto tem 16 GB: dois perfis de 16 GB juntos não cabem.
     if ($Perfis[$Nome].memoria_mb -lt 16384) { return }
     foreach ($outro in $Perfis.Keys) {
@@ -207,7 +237,10 @@ function Ligar([string]$Nome, [string[]]$Extra) {
     $registros = Join-Path $PastaAvd 'registros'
     New-Item -ItemType Directory -Force -Path $registros | Out-Null
     $janela = if ($Janela) { @() } else { @('-qt-hide-window') }
-    $lista = @('-avd', $Nome, '-port', "$($Perfis[$Nome].porta)", '-no-audio', '-no-boot-anim', '-no-snapshot-save') + $janela + $Extra
+    # Sem estatísticas de uso e sem relatório de falha para o Google: nada sai do computador (ADR-0002).
+    $lista = @('-avd', $Nome, '-port', "$($Perfis[$Nome].porta)", '-no-audio', '-no-boot-anim', '-no-snapshot-save',
+        '-no-metrics', '-crash-report-mode', 'never') + $janela +
+        @($Perfis[$Nome].opcoes) + $Extra
     $proc = Start-Process -FilePath $Emulador -ArgumentList $lista -PassThru -NoNewWindow `
         -RedirectStandardOutput (Join-Path $registros "$Nome.log") -RedirectStandardError (Join-Path $registros "$Nome.erro.log")
     $Script:LigadosAgora += $Nome
@@ -288,11 +321,19 @@ function Ajustar-Lingua-E-Fuso([string]$Nome) {
 
 function Cmd-Criar {
     Precisa-Do-Sdk
+    $pulados = @()
     foreach ($n in Escolher $Perfil -AceitaTodos) {
         Write-Output "== $n"
         if ((Criado $n) -and -not $Recriar) {
             if ((Snapshots $n) -contains $Limpo) { Info "já existe, com o snapshot '$Limpo' (para refazer: -Recriar)"; continue }
             Info "existe, mas sem o snapshot '$Limpo': vou recriar"
+        }
+        $falta = Falta-Memoria $n
+        if ($falta) {
+            # Não para os outros perfis: pula este e diz no fim.
+            Info "pulado: $falta"
+            $pulados += $n
+            continue
         }
         $t0 = Get-Date
         if (Criado $n) {
@@ -315,6 +356,11 @@ function Cmd-Criar {
         Desligar $n
         Info "pronto em $([int]((Get-Date) - $t0).TotalSeconds) s, com o snapshot '$Limpo'"
     }
+    if ($pulados) {
+        Write-Output ''
+        Write-Output "Faltou memória para: $($pulados -join ', ') (o motivo de cada um está acima; veja docs/guias/limites-do-emulador.md)."
+        exit 1
+    }
 }
 
 function Cmd-Subir {
@@ -324,6 +370,7 @@ function Cmd-Subir {
     if (-not (Criado $n)) { Parar "o $n ainda não foi criado: pwsh tools/emuladores/emuladores.ps1 criar $n" }
     if ((Snapshots $n) -notcontains $snap) { Parar "o $n não tem o snapshot '$snap'. Tem: $((Snapshots $n) -join ', ')" }
     if (Ligado $n) { Info "$n já está ligado ($(Serial $n))"; return }
+    Conferir-RAM-Para-Snapshot $n
     $s = Ligar $n @('-snapshot', $snap)
     Info "$n ligado em $s s, no snapshot '$snap' ($(Serial $n))"
 }
@@ -334,6 +381,7 @@ function Cmd-Limpar {
         if (-not (Criado $n) -or (Snapshots $n) -notcontains $Limpo) {
             Parar "o $n não tem o snapshot '$Limpo': pwsh tools/emuladores/emuladores.ps1 criar $n"
         }
+        Conferir-RAM-Para-Snapshot $n
         $t0 = Get-Date
         if (Ligado $n) {
             $r = Adb $n @('emu', 'avd', 'snapshot', 'load', $Limpo) 180
@@ -386,9 +434,16 @@ function Cmd-Provar {
     $linhas = @('| Perfil | Android (API) | Memória vista | Língua e fuso | Subiu em | Voltou ao limpo em | Arquivo sumiu | Ajuste voltou | Resultado |',
         '| --- | --- | --- | --- | --- | --- | --- | --- | --- |')
     $falhas = 0
-    foreach ($n in $Perfis.Keys | Sort-Object) {
+    foreach ($n in Escolher $Perfil -AceitaTodos) {
         Write-Output "== $n"
-        if ((Snapshots $n) -notcontains $Limpo) { Parar "o $n não tem o snapshot '$Limpo': rode 'criar todos' antes." }
+        $motivo = if ((Snapshots $n) -notcontains $Limpo) { "não tem o snapshot '$Limpo' (rode 'criar $n')" } else { Falta-Memoria $n }
+        if (-not $motivo) { $motivo = Falta-RAM-Para-Snapshot $n }
+        if ($motivo) {
+            Info "não deu para provar: $motivo"
+            $linhas += "| $n | — | — | — | — | — | — | — | não provado: $motivo |"
+            $falhas++
+            continue
+        }
         Desligar $n
         $t0 = Get-Date
         $null = Ligar $n @('-snapshot', $Limpo)
@@ -417,8 +472,8 @@ function Cmd-Provar {
     Write-Output ''
     $linhas | ForEach-Object { Write-Output $_ }
     Write-Output ''
-    if ($falhas) { Write-Output "Resultado: $falhas perfil(s) falharam."; exit 1 }
-    Write-Output 'Resultado: os 4 perfis sobem do snapshot limpo e voltam a ele com um comando.'
+    if ($falhas) { Write-Output "Resultado: $falhas perfil(s) não passaram."; exit 1 }
+    Write-Output "Resultado: os perfis provados ($((Escolher $Perfil -AceitaTodos) -join ', ')) sobem do snapshot limpo e voltam a ele com um comando."
 }
 
 switch ($Comando) {
