@@ -78,7 +78,11 @@ Como vai ser medido:
   - **o Android 10 trava sem janela** (`-no-window`) com o emulador 37.3; liga com a janela escondida (`-qt-hide-window`), e só se o emulador ficar no mesmo console (`-NoNewWindow`);
   - **a língua**: o `-change-locale` só funciona na imagem sem Play Store; no Android 16, o script grava a língua nos ajustes e reinicia uma vez;
   - **os perfis de 16 GB não ligam aqui**: o emulador reserva a memória toda de uma vez na memória virtual do Windows, e falta espaço (uns 15 GB livres, precisa de 18). O script avisa antes. **Decisão do dono: fica como limitação** (diário).
-- [ ] Etapa 4 · Os perfis do zero e o "pronto quando" (07/12, em andamento; a sessão foi cortada no meio da 1ª medição e a medição recomeçou do zero).
+- [ ] Etapa 4 · Os perfis do zero e o "pronto quando" (07/12, em andamento). Até agora:
+  - 1ª medição: a sessão foi cortada no meio;
+  - 2ª: os dois perfis de 4 GB foram criados do zero, mas o Android 10 não ligou pelo snapshot: tela parada e `adb` "offline". Causa: o Wi-Fi virtual. O Android 10 passou a ir sem ele (`opcoes` em `perfis.toml`) e então ligou pelo snapshot em 6 s;
+  - achado: o script tomava o fim do `emulator.exe`, que só dá a partida, por um emulador fechado. Corrigido: agora ele olha o processo do qemu. O emulador também passou a ligar sem estatísticas e sem relatório de falha para o Google;
+  - 3ª (12:58): os dois perfis de 4 GB foram criados do zero (77 s e 283 s), e **o computador travou de vez às 13:04:56**, ao ligar o Android 10 pelo snapshot. Provável culpado: o driver AEHD 2.2. **Decisão do dono: trocar pelo hipervisor do Windows (WHPX)**. Ele liga a "Plataforma do Hipervisor do Windows" como administrador e reinicia; depois eu desligo o AEHD e meço de novo, um emulador por vez. Saídas em `evidencias-0.07.0/medicoes.md`.
 - [x] Etapa 5 · Nota de limites (`docs/guias/limites-do-emulador.md`), com os achados desta máquina.
 - [x] Etapa 6 · Documentos: LEIA-ME de `tools/` e de `tools/emuladores/`, guia de instalação (passo 11), organização, LEIA-ME da raiz e de `docs/`. Falta o CLAUDE.md, no fechamento.
 - [ ] Revisão e relatório.

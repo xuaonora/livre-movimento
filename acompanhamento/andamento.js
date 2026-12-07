@@ -741,6 +741,21 @@ window.ANDAMENTO = {
    "verificacao": "Resposta do dono no chat, em 04/12/2026. Medido com Get-CimInstance Win32_OperatingSystem (FreeVirtualMemory).",
    "pendente": "O 'pronto quando' fica provado só nos dois perfis de 4 GB; os de 16 GB ficam como pendência no relatório, para quando houver memória virtual (paginação maior ou outra máquina).",
    "proximo": "Medir do zero os perfis que cabem e seguir o plano."
+  },
+  {
+   "data": "2026-12-07",
+   "versao": "0.07.0",
+   "subfase": "B2",
+   "tipo": "decisão",
+   "titulo": "Trocar o AEHD pelo hipervisor do Windows (WHPX), por causa dos travamentos",
+   "feito": [
+    "O computador do dono travou de vez (só voltou reiniciando na mão). O Windows registrou um desligamento inesperado às 13:04:56 de 07/12/2026, sem tela azul (Kernel-Power 41, BugcheckCode 0), 7 segundos depois de o 'emuladores.ps1 provar' ligar o lm-android10-4gb pelo snapshot. O provável culpado é o AEHD 2.2, o driver de aceleração do Google, que o Google está aposentando.",
+    "Antes disso, a medição do zero criou os dois perfis de 4 GB pelo script (Android 10 em 77 s e Android 16 em 283 s) e pulou os de 16 GB por falta de memória virtual (evidencias-0.07.0/medicoes.md).",
+    "Perguntei ao dono: trocar pelo WHPX, manter o AEHD ou parar a medição. Resposta do dono: 'Trocar pelo WHPX'. Ele também disse que o A71 está ligado ao computador se for preciso e que pode reinstalar programas."
+   ],
+   "verificacao": "Registro de eventos do Windows (System: Kernel-Power 41 e EventLog 6008) e emulator -accel-check ('AEHD (version 2.2) is installed and usable').",
+   "pendente": "O dono liga a 'Plataforma do Hipervisor do Windows' como administrador e reinicia; depois eu desligo o AEHD, confiro com 'emulator -accel-check' e refaço a medição, um emulador por vez. O passo 6 do guia de instalação muda.",
+   "proximo": "Ligar o WHPX e medir de novo."
   }
  ]
 };
