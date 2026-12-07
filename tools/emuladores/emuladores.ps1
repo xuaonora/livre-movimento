@@ -189,6 +189,26 @@ function Falta-Memoria([string]$Nome) {
     return "o $Nome precisa de uns $precisa GB livres na memória virtual do Windows (RAM + arquivo de paginação), e há $livre GB"
 }
 
+function Falta-RAM-Para-Snapshot([string]$Nome) {
+    # Voltar a um snapshot carrega a memória inteira do perfil na RAM do computador de uma vez. Se ela não
+    # couber, o computador fica sem RAM e pode travar de vez (achado da B2: com 16 GB, a RAM livre caiu a
+    # 0,1 GB). Conta a RAM livre mais a que o próprio emulador do perfil já ocupa, se estiver ligado.
+    if (-not $IsWindows) { return $null }
+    $precisa = [math]::Ceiling($Perfis[$Nome].memoria_mb / 1024 + 1)
+    $livre = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB
+    foreach ($p in Processo-Do-Perfil $Nome) {
+        $livre += ((Get-Process -Id $p.ProcessId -ErrorAction SilentlyContinue).WorkingSet64 / 1GB)
+    }
+    $livre = [math]::Round($livre, 1)
+    if ($livre -ge $precisa) { return $null }
+    return "voltar o $Nome a um snapshot precisa de uns $precisa GB de RAM livres no computador, e há $livre GB (com menos, o computador pode travar)"
+}
+
+function Conferir-RAM-Para-Snapshot([string]$Nome) {
+    $falta = Falta-RAM-Para-Snapshot $Nome
+    if ($falta) { Parar "$falta. Feche programas, ou use um perfil com menos memória (veja docs/guias/limites-do-emulador.md)." }
+}
+
 function Conferir-Memoria-Livre([string]$Nome) {
     $falta = Falta-Memoria $Nome
     if ($falta) { Parar "$falta. Feche programas ou aumente o arquivo de paginação (veja docs/guias/limites-do-emulador.md)." }
@@ -342,6 +362,7 @@ function Cmd-Subir {
     if (-not (Criado $n)) { Parar "o $n ainda não foi criado: pwsh tools/emuladores/emuladores.ps1 criar $n" }
     if ((Snapshots $n) -notcontains $snap) { Parar "o $n não tem o snapshot '$snap'. Tem: $((Snapshots $n) -join ', ')" }
     if (Ligado $n) { Info "$n já está ligado ($(Serial $n))"; return }
+    Conferir-RAM-Para-Snapshot $n
     $s = Ligar $n @('-snapshot', $snap)
     Info "$n ligado em $s s, no snapshot '$snap' ($(Serial $n))"
 }
@@ -352,6 +373,7 @@ function Cmd-Limpar {
         if (-not (Criado $n) -or (Snapshots $n) -notcontains $Limpo) {
             Parar "o $n não tem o snapshot '$Limpo': pwsh tools/emuladores/emuladores.ps1 criar $n"
         }
+        Conferir-RAM-Para-Snapshot $n
         $t0 = Get-Date
         if (Ligado $n) {
             $r = Adb $n @('emu', 'avd', 'snapshot', 'load', $Limpo) 180
@@ -407,6 +429,7 @@ function Cmd-Provar {
     foreach ($n in Escolher $Perfil -AceitaTodos) {
         Write-Output "== $n"
         $motivo = if ((Snapshots $n) -notcontains $Limpo) { "não tem o snapshot '$Limpo' (rode 'criar $n')" } else { Falta-Memoria $n }
+        if (-not $motivo) { $motivo = Falta-RAM-Para-Snapshot $n }
         if ($motivo) {
             Info "não deu para provar: $motivo"
             $linhas += "| $n | — | — | — | — | — | — | — | não provado: $motivo |"
