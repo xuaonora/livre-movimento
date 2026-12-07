@@ -207,7 +207,24 @@ def consultar(serial, uri, colunas, onde=None):
     comando = f"content query --uri {uri} --projection {':'.join(colunas)}"
     if onde:
         comando += f" --where {aspas(onde)}"
-    return ler_linhas(shell(serial, comando))
+    saida = shell(serial, comando)
+    if "Exception" in saida or "Error while" in saida:
+        raise RuntimeError(f"o aparelho recusou a leitura de {uri}: {saida.strip().splitlines()[0]}")
+    return ler_linhas(saida)
+
+
+def ler_chamadas(saida_do_telecom):
+    """As chamadas de entrada perdidas no 'dumpsys telecom'.
+
+    O shell do adb não pode ler o registro de chamadas (pede READ_CALL_LOG), então a conferência usa o
+    histórico do serviço de telefonia, que mostra o número mascarado: só os últimos dígitos ficam visíveis.
+    """
+    chamadas = []
+    for bloco in re.split(r"\n(?=\s*CallTC@)", saida_do_telecom):
+        m = re.search(r"To address: tel:\**(\d+)", bloco)
+        if m and "INCOMING_MISSED" in bloco:
+            chamadas.append({"number": m.group(1), "type": "perdida"})
+    return chamadas
 
 
 def carregar_agenda(serial, agenda):
@@ -329,7 +346,7 @@ def conferir_aparelho(contatos, sms, chamadas, agenda, conversas, roteiro):
             erros.append(f"há SMS sem o prefixo {PREFIXO} no aparelho: {s.get('body', '')[:40]}")
     perdidas = [so_digitos(c.get("number", "")) for c in chamadas]
     for numero in esperado_chamadas:
-        if numero not in perdidas:
+        if not any(p and numero.endswith(p) for p in perdidas):
             erros.append(f"a chamada de {numero} não está no registro do aparelho")
     return erros
 
@@ -348,7 +365,7 @@ def ler_aparelho(serial):
     for lin in contatos:
         lin["sync1"] = ids.get(lin["raw_contact_id"])
     sms = consultar(serial, "content://sms/inbox", ["address", "body"])
-    chamadas = consultar(serial, "content://call_log/calls", ["number", "type"])
+    chamadas = ler_chamadas(shell(serial, "dumpsys telecom"))
     return contatos, sms, chamadas
 
 

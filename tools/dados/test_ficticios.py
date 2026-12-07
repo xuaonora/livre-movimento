@@ -156,6 +156,19 @@ class Aparelho(unittest.TestCase):
         self.assertEqual(linhas[0]["data1"], "Ana")
         self.assertEqual(linhas[1]["body"], "LMFIC a, b")
 
+    def test_chamadas_perdidas_do_telecom(self):
+        saida = "\n".join(
+            [
+                "Historical Events:",
+                "  CallTC@1 [7 de dez](MT - incoming)",
+                "  \tTo address: tel:***********01 Presentation: Allowed",
+                "    13:50:12 - SET_DISCONNECTED (Reason: (INCOMING_MISSED))",
+                "  CallTC@2 [7 de dez](MO - outgoing)",
+                "  \tTo address: tel:***********07 Presentation: Allowed",
+            ]
+        )
+        self.assertEqual(f.ler_chamadas(saida), [{"number": "01", "type": "perdida"}])
+
     def test_aspas_para_o_shell(self):
         self.assertEqual(f.aspas("d'Ana"), "'d'\\''Ana'")
 
