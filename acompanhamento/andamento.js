@@ -19,7 +19,7 @@
 // - Escreva em português simples, como para o dono, que não é programador.
 
 window.ANDAMENTO = {
- "atualizado": "2026-12-04",
+ "atualizado": "2026-12-07",
  "versao_atual": "0.06.0",
  "proxima": {
   "subfase": "B2",
@@ -126,12 +126,18 @@ window.ANDAMENTO = {
    "tag": "v0.06.0"
   },
   "B2": {
-   "situacao": "em andamento",
+   "situacao": "em revisão",
    "versao": "0.07.0",
    "inicio": "2026-12-04",
    "branch": "fase/0.07.0-b2",
    "plano": "docs/fases/plano-0.07.0-B2-emuladores.md",
-   "tarefas": []
+   "tarefas": [
+    2,
+    3,
+    4,
+    6
+   ],
+   "relatorio": "docs/fases/relatorio-0.07.0.md"
   }
  },
  "decisoes_abertas": [
@@ -756,6 +762,23 @@ window.ANDAMENTO = {
    "verificacao": "Registro de eventos do Windows (System: Kernel-Power 41 e EventLog 6008) e emulator -accel-check ('AEHD (version 2.2) is installed and usable').",
    "pendente": "O dono liga a 'Plataforma do Hipervisor do Windows' como administrador e reinicia; depois eu desligo o AEHD, confiro com 'emulator -accel-check' e refaço a medição, um emulador por vez. O passo 6 do guia de instalação muda.",
    "proximo": "Ligar o WHPX e medir de novo."
+  },
+  {
+   "data": "2026-12-07",
+   "versao": "0.07.0",
+   "subfase": "B2",
+   "tipo": "andamento",
+   "titulo": "B2 entregue para a revisão do dono",
+   "feito": [
+    "ADR-0025 (versão mínima Android 10), proposto.",
+    "Os 4 perfis em tools/emuladores/perfis.toml (Android 10 sem Google e Android 16 com Play Store, 4 GB e 16 GB) e as imagens fixadas no versoes.toml.",
+    "O script tools/emuladores/emuladores.ps1 (criar, subir, limpar, salvar, parar, apagar, listar, provar), com proteções de memória e sem estatísticas nem relatório de falha para o Google.",
+    "A nota docs/guias/limites-do-emulador.md, o guia de instalação (passo 6 com o WHPX e passo 11 novo), o aviso do AEHD no verificar-ambiente.ps1 e os documentos.",
+    "O dono trocou o AEHD pelo WHPX depois do travamento de 13:04; com o WHPX, nada mais travou."
+   ],
+   "verificacao": "Pronto quando medido do zero (apagar todos, criar todos, provar) às 13:49 de 07/12/2026: os 2 perfis de 4 GB passaram (sobem pelo snapshot em 3 e 6 s e voltam ao limpo em 8 e 7 s); os de 16 GB foram pulados (o computador tem 15,7 GB de RAM). Verificação completa: tudo certo, 183 testes em 10 arquivos; 4 merges de etapa pelo gancho. Evidências em docs/fases/evidencias-0.07.0/.",
+   "pendente": "Aprovação do ADR-0025 pelo dono. Perfis de 16 GB só num computador com 20 GB ou mais de RAM. O snapshot agenda-carregada é da B3. As linhas da captação seguem sem commit.",
+   "proximo": "Aprovação do dono, merge no main e tag v0.07.0."
   }
  ]
 };
