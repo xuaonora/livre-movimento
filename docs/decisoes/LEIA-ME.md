@@ -23,6 +23,7 @@ A numeração segue a seção 22 do Documento de Projeto, que já lista as decis
 | [ADR-0002](ADR-0002-local-primeiro.md) | Local primeiro: tudo no celular, internet só pelo portão externo | aceito |
 | [ADR-0006](ADR-0006-confirmacao-antes-de-enviar.md) | Confirmação antes de enviar: nenhuma mensagem nova sai sem o "sim" | aceito |
 | [ADR-0024](ADR-0024-politica-de-dados.md) | Política de dados de desenvolvimento: só dados fictícios, bases com ficha e licença conferida, voluntários só com protocolo | aceito |
+| [ADR-0025](ADR-0025-versao-minima-android.md) | Versão mínima do app: Android 10 (API 29); o que só existe do Android 11 em diante é opcional | aceito |
 
 ## Perguntas
 

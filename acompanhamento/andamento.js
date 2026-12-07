@@ -19,7 +19,7 @@
 // - Escreva em português simples, como para o dono, que não é programador.
 
 window.ANDAMENTO = {
- "atualizado": "2026-12-04",
+ "atualizado": "2026-12-07",
  "versao_atual": "0.06.0",
  "proxima": {
   "subfase": "B2",
@@ -124,6 +124,21 @@ window.ANDAMENTO = {
    "relatorio": "docs/fases/relatorio-0.06.0.md",
    "fim": "2026-12-04",
    "tag": "v0.06.0"
+  },
+  "B2": {
+   "situacao": "em revisão",
+   "versao": "0.07.0",
+   "inicio": "2026-12-04",
+   "branch": "fase/0.07.0-b2",
+   "plano": "docs/fases/plano-0.07.0-B2-emuladores.md",
+   "tarefas": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "relatorio": "docs/fases/relatorio-0.07.0.md"
   }
  },
  "decisoes_abertas": [
@@ -687,6 +702,98 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido no Windows: os 10 passos do guia numa máquina limpa simulada, na 2ª tentativa (a 1ª achou a mudança das licenças do Android SDK, corrigida). 8 merges de etapa e o merge no main pela verificação completa (11 partes, 3 puladas, 151 testes). conferir.py passa; nenhum link quebrado. Evidências em docs/fases/evidencias-0.06.0/.",
    "pendente": "Linux e macOS só no CI, depois do push (com o dono). B:/maquina-limpa e B:/maquina-limpa-2 ficam para o dono apagar. O JAVA_HOME do Windows segue no Java 25 do Android Studio (o ambiente.ps1 corrige no terminal). As duas linhas da captação seguem sem commit.",
    "proximo": "0.07.0 · B2 · Emuladores de referência"
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.07.0",
+   "subfase": "B2",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.06.0 (máquina de desenvolvimento)",
+   "feito": [
+    "Rodei a verificação completa no main: tudo certo (10 partes, 4 puladas, 151 testes em 8 arquivos).",
+    "Rodei o conferidor da máquina: ambiente certo (depois de '. B:/ferramentas/ambiente.ps1').",
+    "Existe tudo o que o diário diz: versoes.toml, o guia de instalação, o instalador, o conferidor da máquina, a prova de compilação, o workflow ambiente.yml e as evidências (máquina limpa, captura da prova, 8 merges e a verificação final). A tag v0.06.0 aponta para o merge da B1.",
+    "O 'pronto quando' da B1 foi medido: os 10 passos do guia numa máquina limpa simulada no Windows (evidencias-0.06.0/maquina-limpa-windows.md)."
+   ],
+   "verificacao": "pwsh tools/verificar.ps1 e pwsh tools/verificar-ambiente.ps1 no main (1b2ab6b), em 04/12/2026.",
+   "pendente": "Nenhum problema novo. Seguem as pendências da B1: Linux e macOS só no CI depois do push (com o dono) e as duas linhas da captação sem commit no main (guardadas de lado nos commits desta subfase).",
+   "proximo": "Plano da 0.07.0 · B2 · Emuladores de referência."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.07.0",
+   "subfase": "B2",
+   "tipo": "decisão",
+   "titulo": "O dono deu o 'pode ir' no plano da B2",
+   "feito": [
+    "Resposta do dono no chat: 'Pode ir', aceitando o plano como estava, com as duas propostas.",
+    "Snapshot 'agenda carregada': a B2 deixa pronto o comando que salva e volta a qualquer snapshot com nome e reserva o nome; a B3 cria esse snapshot quando a agenda fictícia existir.",
+    "Download: a imagem do Android 10 sem serviços do Google (AOSP x86_64), do site oficial do Google, fora da pasta do projeto."
+   ],
+   "verificacao": "Resposta do dono no chat, em 04/12/2026, sobre docs/fases/plano-0.07.0-B2-emuladores.md.",
+   "pendente": "O ADR-0025 (versão mínima Android 10) entra 'proposto' e espera a aprovação do dono na entrega.",
+   "proximo": "Etapa 1 do plano: o ADR-0025."
+  },
+  {
+   "data": "2026-12-04",
+   "versao": "0.07.0",
+   "subfase": "B2",
+   "tipo": "decisão",
+   "titulo": "Os perfis de 16 GB ficam como limitação nesta máquina",
+   "feito": [
+    "Achado: no Windows, o emulador reserva toda a memória do perfil de uma vez na memória virtual (RAM + arquivo de paginação de 16 GB). O perfil de 16 GB precisa de uns 18 GB livres; havia 14,7 GB. Sem espaço, o emulador fecha calado logo ao ligar.",
+    "Perguntei ao dono: aumentar o arquivo de paginação, fechar programas ou deixar como limitação. Resposta do dono: 'Deixar como limitação'.",
+    "O script passa a avisar antes (quanto precisa e quanto há) e o 'criar todos' pula só o perfil que não cabe."
+   ],
+   "verificacao": "Resposta do dono no chat, em 04/12/2026. Medido com Get-CimInstance Win32_OperatingSystem (FreeVirtualMemory).",
+   "pendente": "O 'pronto quando' fica provado só nos dois perfis de 4 GB; os de 16 GB ficam como pendência no relatório, para quando houver memória virtual (paginação maior ou outra máquina).",
+   "proximo": "Medir do zero os perfis que cabem e seguir o plano."
+  },
+  {
+   "data": "2026-12-07",
+   "versao": "0.07.0",
+   "subfase": "B2",
+   "tipo": "decisão",
+   "titulo": "Trocar o AEHD pelo hipervisor do Windows (WHPX), por causa dos travamentos",
+   "feito": [
+    "O computador do dono travou de vez (só voltou reiniciando na mão). O Windows registrou um desligamento inesperado às 13:04:56 de 07/12/2026, sem tela azul (Kernel-Power 41, BugcheckCode 0), 7 segundos depois de o 'emuladores.ps1 provar' ligar o lm-android10-4gb pelo snapshot. O provável culpado é o AEHD 2.2, o driver de aceleração do Google, que o Google está aposentando.",
+    "Antes disso, a medição do zero criou os dois perfis de 4 GB pelo script (Android 10 em 77 s e Android 16 em 283 s) e pulou os de 16 GB por falta de memória virtual (evidencias-0.07.0/medicoes.md).",
+    "Perguntei ao dono: trocar pelo WHPX, manter o AEHD ou parar a medição. Resposta do dono: 'Trocar pelo WHPX'. Ele também disse que o A71 está ligado ao computador se for preciso e que pode reinstalar programas."
+   ],
+   "verificacao": "Registro de eventos do Windows (System: Kernel-Power 41 e EventLog 6008) e emulator -accel-check ('AEHD (version 2.2) is installed and usable').",
+   "pendente": "O dono liga a 'Plataforma do Hipervisor do Windows' como administrador e reinicia; depois eu desligo o AEHD, confiro com 'emulator -accel-check' e refaço a medição, um emulador por vez. O passo 6 do guia de instalação muda.",
+   "proximo": "Ligar o WHPX e medir de novo."
+  },
+  {
+   "data": "2026-12-07",
+   "versao": "0.07.0",
+   "subfase": "B2",
+   "tipo": "andamento",
+   "titulo": "B2 entregue para a revisão do dono",
+   "feito": [
+    "ADR-0025 (versão mínima Android 10), proposto.",
+    "Os 4 perfis em tools/emuladores/perfis.toml (Android 10 sem Google e Android 16 com Play Store, 4 GB e 16 GB) e as imagens fixadas no versoes.toml.",
+    "O script tools/emuladores/emuladores.ps1 (criar, subir, limpar, salvar, parar, apagar, listar, provar), com proteções de memória e sem estatísticas nem relatório de falha para o Google.",
+    "A nota docs/guias/limites-do-emulador.md, o guia de instalação (passo 6 com o WHPX e passo 11 novo), o aviso do AEHD no verificar-ambiente.ps1 e os documentos.",
+    "O dono trocou o AEHD pelo WHPX depois do travamento de 13:04; com o WHPX, nada mais travou."
+   ],
+   "verificacao": "Pronto quando medido do zero (apagar todos, criar todos, provar) às 13:49 de 07/12/2026: os 2 perfis de 4 GB passaram (sobem pelo snapshot em 3 e 6 s e voltam ao limpo em 8 e 7 s); os de 16 GB foram pulados (o computador tem 15,7 GB de RAM). Verificação completa: tudo certo, 183 testes em 10 arquivos; 4 merges de etapa pelo gancho. Evidências em docs/fases/evidencias-0.07.0/.",
+   "pendente": "Aprovação do ADR-0025 pelo dono. Perfis de 16 GB só num computador com 20 GB ou mais de RAM. O snapshot agenda-carregada é da B3. As linhas da captação seguem sem commit.",
+   "proximo": "Aprovação do dono, merge no main e tag v0.07.0."
+  },
+  {
+   "data": "2026-12-07",
+   "versao": "0.07.0",
+   "subfase": "B2",
+   "tipo": "decisão",
+   "titulo": "O dono aprovou a B2, o ADR-0025, o merge e a tag",
+   "feito": [
+    "Resposta do dono no chat: 'Aprovo, pode fechar', à pergunta 'Aprova o ADR-0025 e a B2 para merge e tag?'.",
+    "ADR-0025 (versão mínima Android 10) passa de proposto a aceito; a tarefa 1 da B2 fica feita."
+   ],
+   "verificacao": "Relatório docs/fases/relatorio-0.07.0.md e as evidências em docs/fases/evidencias-0.07.0/. tools/qualidade/decisoes.py passa com o ADR aceito.",
+   "pendente": "O push do main e da tag fica com o dono.",
+   "proximo": "Merge no main e tag v0.07.0."
   }
  ]
 };
