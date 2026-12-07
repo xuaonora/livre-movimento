@@ -842,6 +842,21 @@ window.ANDAMENTO = {
    "verificacao": "pwsh tools/verificar.ps1 no main, git tag --points-at 1ed9e0f e leitura do relatório e das evidências da 0.07.0.",
    "pendente": "Nenhum problema achado. As linhas da captação (docs/LEIA-ME.md e organizacao.md) seguem sem commit, como o dono deixou. O catálogo da B3 diz data/ficticio/, mas a pasta do ADR-0024 é data/ficticios/: a B3 usa a do ADR.",
    "proximo": "Escrever o plano da B3."
+  },
+  {
+   "data": "2026-12-07",
+   "versao": "0.08.0",
+   "subfase": "B3",
+   "tipo": "andamento",
+   "titulo": "B3 entregue para a revisão do dono",
+   "feito": [
+    "Agenda (8 contatos, as duas Anas), conversas (recado que pede resposta, banco falso, grupo da família) e roteiro em data/ficticios/, todos com o prefixo LMFIC.",
+    "O comando único tools/dados/ficticios.ps1 tudo <perfil>: volta ao aparelho novo, carrega a agenda, manda SMS e chamadas, confere e salva o snapshot agenda-carregada.",
+    "26 testes novos (tools/dados/test_ficticios.py) e os documentos."
+   ],
+   "verificacao": "Pronto quando medido em 07/12/2026: tudo passou no Android 10 de 4 GB (30 s) e no Android 16 de 4 GB (77 s), com 8 contatos, 2 Anas distintas, 4 SMS e 2 chamadas conferidos no aparelho; o snapshot agenda-carregada liga em 3 s e confere. Verificação completa: tudo certo, 209 testes em 11 arquivos; 2 merges de etapa pelo gancho. Evidências em docs/fases/evidencias-0.08.0/.",
+   "pendente": "Aprovação do dono para o merge e a tag. Só SMS recebido; grupo da família só no arquivo até a B4; no Android 16 a chamada é conferida só pela quantidade. As linhas da captação seguem sem commit.",
+   "proximo": "Aprovação do dono, merge no main e tag v0.08.0."
   }
  ]
 };
