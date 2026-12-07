@@ -43,4 +43,5 @@ O nome do contato fica sem o prefixo ("Ana"), porque é o que a assistente vai o
 - **Só SMS recebido.** Gravar um SMS "enviado" exige ser o app de SMS padrão do aparelho; as mensagens de saída ficam no arquivo e o comando as pula.
 - **O grupo da família é do WhatsApp:** fica no arquivo até a B4 instalar o app.
 - **SMS sem acento.** O console do emulador manda só texto simples; o conferidor recusa SMS com acento.
-- **As chamadas são conferidas pelo `dumpsys telecom`.** O shell do `adb` não pode ler o registro de chamadas (pede `READ_CALL_LOG`). O histórico de chamadas da telefonia mostra só os últimos dígitos do número, e é por eles que a conferência é feita.
+- **As chamadas são conferidas pelo `dumpsys telecom`.** O shell do `adb` não pode ler o registro de chamadas (pede `READ_CALL_LOG`). O histórico de chamadas da telefonia esconde o número: no Android 10 mostra os 2 últimos dígitos, e a conferência é por eles; no Android 16 esconde tudo, e a conferência só conta as chamadas perdidas.
+- **Sem dois-pontos nos contatos.** O `content insert` do Android 16 recusa `:` no valor; o conferidor dos arquivos recusa também.

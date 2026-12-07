@@ -28,6 +28,7 @@ $PSNativeCommandUseErrorActionPreference = $false
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 $env:PYTHONIOENCODING = 'utf-8'
+$env:PYTHONUNBUFFERED = '1'
 
 $Raiz = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $Py = Join-Path $PSScriptRoot 'ficticios.py'
