@@ -20,10 +20,10 @@
 
 window.ANDAMENTO = {
  "atualizado": "2026-12-07",
- "versao_atual": "0.06.0",
+ "versao_atual": "0.07.0",
  "proxima": {
-  "subfase": "B2",
-  "versao": "0.07.0",
+  "subfase": "B3",
+  "versao": "0.08.0",
   "prompt": "entregue no chat; cópia em docs/metodo/proxima-sessao.md"
  },
  "subfases": {
@@ -126,7 +126,7 @@ window.ANDAMENTO = {
    "tag": "v0.06.0"
   },
   "B2": {
-   "situacao": "em revisão",
+   "situacao": "feito",
    "versao": "0.07.0",
    "inicio": "2026-12-04",
    "branch": "fase/0.07.0-b2",
@@ -138,7 +138,9 @@ window.ANDAMENTO = {
     4,
     6
    ],
-   "relatorio": "docs/fases/relatorio-0.07.0.md"
+   "relatorio": "docs/fases/relatorio-0.07.0.md",
+   "fim": "2026-12-07",
+   "tag": "v0.07.0"
   }
  },
  "decisoes_abertas": [
@@ -794,6 +796,24 @@ window.ANDAMENTO = {
    "verificacao": "Relatório docs/fases/relatorio-0.07.0.md e as evidências em docs/fases/evidencias-0.07.0/. tools/qualidade/decisoes.py passa com o ADR aceito.",
    "pendente": "O push do main e da tag fica com o dono.",
    "proximo": "Merge no main e tag v0.07.0."
+  },
+  {
+   "data": "2026-12-07",
+   "versao": "0.07.0",
+   "subfase": "B2",
+   "tipo": "entrega",
+   "titulo": "Emuladores de referência",
+   "feito": [
+    "ADR-0025 aceito: a versão mínima do app é o Android 10 (API 29); o que só existe do Android 11 em diante é opcional.",
+    "Os 4 perfis em tools/emuladores/perfis.toml: Android 10 sem Google (AOSP) e Android 16 com a Play Store, cada um com 4 GB e 16 GB, tela do Galaxy A71; as imagens fixadas em versoes.toml ([android.imagens]).",
+    "O script tools/emuladores/emuladores.ps1: criar (do zero, em pt-BR e no fuso de Brasília, com o snapshot aparelho-novo), subir, limpar (volta ao aparelho novo com um comando), salvar, parar, apagar, listar e provar; com proteções de memória e sem estatísticas nem relatório de falha para o Google.",
+    "A nota docs/guias/limites-do-emulador.md; o guia de instalação com o WHPX (passo 6) e os emuladores (passo 11); o aviso do AEHD no verificar-ambiente.ps1; o instalador grava o ANDROID_AVD_HOME.",
+    "Esta máquina: WHPX ligado e AEHD desativado (pelo dono, depois do travamento de 13:04 de 07/12); os dois emuladores de 4 GB em B:/ferramentas/avd.",
+    "Merge no main aprovado pelo dono (passou pelo gancho com a verificação completa) e tag v0.07.0."
+   ],
+   "verificacao": "Pronto quando medido do zero em 07/12/2026: os 2 perfis de 4 GB criados pelo script (56 s e 154 s), sobem pelo snapshot (3 e 6 s) e voltam ao limpo com um comando (8 e 7 s). Verificação completa: tudo certo, 183 testes em 10 arquivos; 4 merges de etapa e o merge no main pelo gancho. Evidências em docs/fases/evidencias-0.07.0/.",
+   "pendente": "Os perfis de 16 GB só num computador com 20 GB ou mais de RAM (limitação aceita pelo dono). O snapshot agenda-carregada é da B3. Linux e macOS sem prova. As linhas da captação seguem sem commit. O push fica com o dono.",
+   "proximo": "0.08.0 · B3 · Dados fictícios"
   }
  ]
 };
