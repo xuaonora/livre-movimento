@@ -132,6 +132,7 @@ window.ANDAMENTO = {
    "branch": "fase/0.07.0-b2",
    "plano": "docs/fases/plano-0.07.0-B2-emuladores.md",
    "tarefas": [
+    1,
     2,
     3,
     4,
@@ -779,6 +780,20 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido do zero (apagar todos, criar todos, provar) às 13:49 de 07/12/2026: os 2 perfis de 4 GB passaram (sobem pelo snapshot em 3 e 6 s e voltam ao limpo em 8 e 7 s); os de 16 GB foram pulados (o computador tem 15,7 GB de RAM). Verificação completa: tudo certo, 183 testes em 10 arquivos; 4 merges de etapa pelo gancho. Evidências em docs/fases/evidencias-0.07.0/.",
    "pendente": "Aprovação do ADR-0025 pelo dono. Perfis de 16 GB só num computador com 20 GB ou mais de RAM. O snapshot agenda-carregada é da B3. As linhas da captação seguem sem commit.",
    "proximo": "Aprovação do dono, merge no main e tag v0.07.0."
+  },
+  {
+   "data": "2026-12-07",
+   "versao": "0.07.0",
+   "subfase": "B2",
+   "tipo": "decisão",
+   "titulo": "O dono aprovou a B2, o ADR-0025, o merge e a tag",
+   "feito": [
+    "Resposta do dono no chat: 'Aprovo, pode fechar', à pergunta 'Aprova o ADR-0025 e a B2 para merge e tag?'.",
+    "ADR-0025 (versão mínima Android 10) passa de proposto a aceito; a tarefa 1 da B2 fica feita."
+   ],
+   "verificacao": "Relatório docs/fases/relatorio-0.07.0.md e as evidências em docs/fases/evidencias-0.07.0/. tools/qualidade/decisoes.py passa com o ADR aceito.",
+   "pendente": "O push do main e da tag fica com o dono.",
+   "proximo": "Merge no main e tag v0.07.0."
   }
  ]
 };

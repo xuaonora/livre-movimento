@@ -2,11 +2,11 @@
 
 | Campo | Valor |
 | --- | --- |
-| Situação | proposto |
+| Situação | aceito |
 | Data | 2026-12-04 |
 | Dono | João Pedro Nora Bueno, o autor |
 | Perguntas | [Q-29](perguntas/Q-29.md) |
-| Aprovação | — |
+| Aprovação | 2026-12-07, pelo autor no chat da sessão da B2 (diário da 0.07.0) |
 
 Nasce na B2 (0.07.0), que pede "propor ao autor a versão mínima do Android e registrar em ADR". O autor já respondeu no ajuste de 01/12/2026 à Q-29; este ADR só registra a resposta e o que muda por causa dela. Não está entre as ADR00 a ADR23 da seção 22 do Documento de Projeto.
 
