@@ -814,6 +814,21 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido do zero em 07/12/2026: os 2 perfis de 4 GB criados pelo script (56 s e 154 s), sobem pelo snapshot (3 e 6 s) e voltam ao limpo com um comando (8 e 7 s). Verificação completa: tudo certo, 183 testes em 10 arquivos; 4 merges de etapa e o merge no main pelo gancho. Evidências em docs/fases/evidencias-0.07.0/.",
    "pendente": "Os perfis de 16 GB só num computador com 20 GB ou mais de RAM (limitação aceita pelo dono). O snapshot agenda-carregada é da B3. Linux e macOS sem prova. As linhas da captação seguem sem commit. O push fica com o dono.",
    "proximo": "0.08.0 · B3 · Dados fictícios"
+  },
+  {
+   "data": "2026-12-07",
+   "versao": "0.08.0",
+   "subfase": "B3",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.07.0 (B2) antes da B3",
+   "feito": [
+    "Verificação completa no main (26b3c6d): tudo certo, 10 partes, 183 testes em 10 arquivos.",
+    "Conferido que existe o que o diário diz: ADR-0025 aceito, tools/emuladores/ (perfis.toml, emuladores.ps1 e testes), a nota de limites, as evidências (medicoes.md, verificacao.md) e a tag v0.07.0 no merge 1ed9e0f.",
+    "O pronto quando da B2 foi medido (medicoes.md): os 2 perfis de 4 GB passaram; os de 16 GB ficaram como limitação aceita pelo dono."
+   ],
+   "verificacao": "pwsh tools/verificar.ps1 no main, git tag --points-at 1ed9e0f e leitura do relatório e das evidências da 0.07.0.",
+   "pendente": "Nenhum problema achado. As linhas da captação (docs/LEIA-ME.md e organizacao.md) seguem sem commit, como o dono deixou. O catálogo da B3 diz data/ficticio/, mas a pasta do ADR-0024 é data/ficticios/: a B3 usa a do ADR.",
+   "proximo": "Escrever o plano da B3."
   }
  ]
 };
