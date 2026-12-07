@@ -141,6 +141,19 @@ window.ANDAMENTO = {
    "relatorio": "docs/fases/relatorio-0.07.0.md",
    "fim": "2026-12-07",
    "tag": "v0.07.0"
+  },
+  "B3": {
+   "situacao": "em andamento",
+   "versao": "0.08.0",
+   "inicio": "2026-12-07",
+   "branch": "fase/0.08.0-b3",
+   "plano": "docs/fases/plano-0.08.0-B3-dados-ficticios.md",
+   "tarefas": [
+    1,
+    2,
+    4,
+    5
+   ]
   }
  },
  "decisoes_abertas": [
@@ -814,6 +827,49 @@ window.ANDAMENTO = {
    "verificacao": "Pronto quando medido do zero em 07/12/2026: os 2 perfis de 4 GB criados pelo script (56 s e 154 s), sobem pelo snapshot (3 e 6 s) e voltam ao limpo com um comando (8 e 7 s). Verificação completa: tudo certo, 183 testes em 10 arquivos; 4 merges de etapa e o merge no main pelo gancho. Evidências em docs/fases/evidencias-0.07.0/.",
    "pendente": "Os perfis de 16 GB só num computador com 20 GB ou mais de RAM (limitação aceita pelo dono). O snapshot agenda-carregada é da B3. Linux e macOS sem prova. As linhas da captação seguem sem commit. O push fica com o dono.",
    "proximo": "0.08.0 · B3 · Dados fictícios"
+  },
+  {
+   "data": "2026-12-07",
+   "versao": "0.08.0",
+   "subfase": "B3",
+   "tipo": "auditoria",
+   "titulo": "Auditoria da 0.07.0 (B2) antes da B3",
+   "feito": [
+    "Verificação completa no main (26b3c6d): tudo certo, 10 partes, 183 testes em 10 arquivos.",
+    "Conferido que existe o que o diário diz: ADR-0025 aceito, tools/emuladores/ (perfis.toml, emuladores.ps1 e testes), a nota de limites, as evidências (medicoes.md, verificacao.md) e a tag v0.07.0 no merge 1ed9e0f.",
+    "O pronto quando da B2 foi medido (medicoes.md): os 2 perfis de 4 GB passaram; os de 16 GB ficaram como limitação aceita pelo dono."
+   ],
+   "verificacao": "pwsh tools/verificar.ps1 no main, git tag --points-at 1ed9e0f e leitura do relatório e das evidências da 0.07.0.",
+   "pendente": "Nenhum problema achado. As linhas da captação (docs/LEIA-ME.md e organizacao.md) seguem sem commit, como o dono deixou. O catálogo da B3 diz data/ficticio/, mas a pasta do ADR-0024 é data/ficticios/: a B3 usa a do ADR.",
+   "proximo": "Escrever o plano da B3."
+  },
+  {
+   "data": "2026-12-07",
+   "versao": "0.08.0",
+   "subfase": "B3",
+   "tipo": "andamento",
+   "titulo": "B3 entregue para a revisão do dono",
+   "feito": [
+    "Agenda (8 contatos, as duas Anas), conversas (recado que pede resposta, banco falso, grupo da família) e roteiro em data/ficticios/, todos com o prefixo LMFIC.",
+    "O comando único tools/dados/ficticios.ps1 tudo <perfil>: volta ao aparelho novo, carrega a agenda, manda SMS e chamadas, confere e salva o snapshot agenda-carregada.",
+    "26 testes novos (tools/dados/test_ficticios.py) e os documentos."
+   ],
+   "verificacao": "Pronto quando medido em 07/12/2026: tudo passou no Android 10 de 4 GB (30 s) e no Android 16 de 4 GB (77 s), com 8 contatos, 2 Anas distintas, 4 SMS e 2 chamadas conferidos no aparelho; o snapshot agenda-carregada liga em 3 s e confere. Verificação completa: tudo certo, 209 testes em 11 arquivos; 2 merges de etapa pelo gancho. Evidências em docs/fases/evidencias-0.08.0/.",
+   "pendente": "Aprovação do dono para o merge e a tag. Só SMS recebido; grupo da família só no arquivo até a B4; no Android 16 a chamada é conferida só pela quantidade. As linhas da captação seguem sem commit.",
+   "proximo": "Aprovação do dono, merge no main e tag v0.08.0."
+  },
+  {
+   "data": "2026-12-07",
+   "versao": "0.08.0",
+   "subfase": "B3",
+   "tipo": "decisão",
+   "titulo": "O dono aprovou a B3, o merge e a tag",
+   "feito": [
+    "Resposta do dono no chat: 'Aprovo, pode fechar', à pergunta 'Aprova a B3 para o merge no main e a tag v0.08.0?'."
+   ],
+   "verificacao": "Relatório docs/fases/relatorio-0.08.0.md e as evidências em docs/fases/evidencias-0.08.0/.",
+   "pendente": "O push do main e da tag fica com o dono.",
+   "proximo": "Merge no main e tag v0.08.0."
   }
  ]
 };

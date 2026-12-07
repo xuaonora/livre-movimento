@@ -1,0 +1,12 @@
+{
+ "aviso": "Roteiro fictício de SMS e chamadas de entrada do Livre Movimento (B3, 0.08.0).",
+ "prefixo": "LMFIC",
+ "regras": "Os passos rodam em ordem pelo console do emulador. 'sms' manda as mensagens de entrada de uma conversa de conversas.json (sms send). 'chamada' faz o contato ligar (gsm call) e desliga depois de 'toque_s' segundos, sem atender: fica uma chamada perdida.",
+ "passos": [
+  {"tipo": "sms", "conversa": "LMFIC-V01"},
+  {"tipo": "sms", "conversa": "LMFIC-V02"},
+  {"tipo": "sms", "conversa": "LMFIC-V03"},
+  {"tipo": "chamada", "de": "LMFIC-C01", "toque_s": 4},
+  {"tipo": "chamada", "de": "LMFIC-C02", "toque_s": 4}
+ ]
+}

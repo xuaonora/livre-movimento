@@ -1,0 +1,15 @@
+{
+ "aviso": "Agenda fictícia do Livre Movimento (B3, 0.08.0). Nenhum nome ou número é de uma pessoa real.",
+ "prefixo": "LMFIC",
+ "regras": "Tudo leva o prefixo LMFIC (no id, na nota do contato e no começo de cada SMS). Os números usam o DDD 14 com o bloco 9 0000-0xxx, escolhido para não ser de ninguém; cada linha com número diz 'fictício'. O nome é só o que a pessoa ouviria ('Ana'), sem prefixo.",
+ "contatos": [
+  {"id": "LMFIC-C01", "nome": "Ana", "rotulo": "filha", "relacao": "filha", "empresa": "", "telefone": "+5514900000101", "nota": "LMFIC contato fictício, Ana, a filha"},
+  {"id": "LMFIC-C02", "nome": "Ana", "rotulo": "farmácia", "relacao": "", "empresa": "Farmácia", "telefone": "+5514900000102", "nota": "LMFIC contato fictício, Ana, da farmácia"},
+  {"id": "LMFIC-C03", "nome": "Amanda", "rotulo": "amiga", "relacao": "amiga", "empresa": "", "telefone": "+5514900000103", "nota": "LMFIC contato fictício, Amanda, nome parecido com Ana"},
+  {"id": "LMFIC-C04", "nome": "Marta", "rotulo": "esposa", "relacao": "esposa", "empresa": "", "telefone": "+5514900000104", "nota": "LMFIC contato fictício, Marta, a esposa"},
+  {"id": "LMFIC-C05", "nome": "João", "rotulo": "", "relacao": "", "empresa": "", "telefone": "+5514900000105", "nota": "LMFIC contato fictício, João"},
+  {"id": "LMFIC-C06", "nome": "Pedro", "rotulo": "", "relacao": "", "empresa": "", "telefone": "+5514900000106", "nota": "LMFIC contato fictício, Pedro"},
+  {"id": "LMFIC-C07", "nome": "Lucas", "rotulo": "", "relacao": "", "empresa": "", "telefone": "+5514900000107", "nota": "LMFIC contato fictício, Lucas"},
+  {"id": "LMFIC-C08", "nome": "Cida", "rotulo": "irmã", "relacao": "irmã", "empresa": "", "telefone": "+5514900000108", "nota": "LMFIC contato fictício, Cida, a irmã"}
+ ]
+}

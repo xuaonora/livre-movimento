@@ -11,4 +11,12 @@ Regras (da [política de dados de desenvolvimento](../../docs/decisoes/ADR-0024-
 
 A barreira de commit e o conferidor `python tools/qualidade/dados.py` recusam o que estiver fora disso.
 
-Ainda vazia: os primeiros dados fictícios nascem na B3 (dados fictícios).
+## O que tem aqui (B3, 0.08.0)
+
+| Arquivo | O que é |
+| --- | --- |
+| `agenda.json` | Os 8 contatos: Ana (filha), Ana (farmácia), Amanda, Marta (esposa), João, Pedro, Lucas e Cida (irmã) |
+| `conversas.json` | O recado que pede resposta, o recado da outra Ana, a notificação bancária falsa (SMS) e o grupo da família (WhatsApp, para a B4) |
+| `roteiro.json` | A ordem dos SMS e das chamadas de entrada no emulador |
+
+Tudo leva o prefixo **`LMFIC`**, que nunca aparece em dado real. Para pôr no emulador: `pwsh tools/dados/ficticios.ps1 tudo <perfil>` ([tools/dados/](../../tools/dados/LEIA-ME.md)).
