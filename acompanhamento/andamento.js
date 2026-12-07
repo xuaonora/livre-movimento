@@ -20,10 +20,10 @@
 
 window.ANDAMENTO = {
  "atualizado": "2026-12-07",
- "versao_atual": "0.07.0",
+ "versao_atual": "0.08.0",
  "proxima": {
-  "subfase": "B3",
-  "versao": "0.08.0",
+  "subfase": "B4",
+  "versao": "0.09.0",
   "prompt": "entregue no chat; cópia em docs/metodo/proxima-sessao.md"
  },
  "subfases": {
@@ -143,7 +143,7 @@ window.ANDAMENTO = {
    "tag": "v0.07.0"
   },
   "B3": {
-   "situacao": "em andamento",
+   "situacao": "feito",
    "versao": "0.08.0",
    "inicio": "2026-12-07",
    "branch": "fase/0.08.0-b3",
@@ -870,6 +870,22 @@ window.ANDAMENTO = {
    "verificacao": "Relatório docs/fases/relatorio-0.08.0.md e as evidências em docs/fases/evidencias-0.08.0/.",
    "pendente": "O push do main e da tag fica com o dono.",
    "proximo": "Merge no main e tag v0.08.0."
+  },
+  {
+   "data": "2026-12-07",
+   "versao": "0.08.0",
+   "subfase": "B3",
+   "tipo": "entrega",
+   "titulo": "Dados fictícios",
+   "feito": [
+    "data/ficticios/: agenda.json (8 contatos: Ana filha, Ana farmácia, Amanda, Marta esposa, João, Pedro, Lucas, Cida irmã), conversas.json (recado que pede resposta, recado da farmácia, banco falso, grupo da família) e roteiro.json (SMS e 2 chamadas perdidas), tudo com o prefixo LMFIC e números do bloco +55 14 9 0000-0xxx.",
+    "tools/dados/ficticios.ps1 e ficticios.py: o comando único 'tudo <perfil>' volta ao aparelho novo, carrega a agenda pelo provedor de contatos, manda SMS e chamadas pelo console, confere o aparelho e salva o snapshot agenda-carregada.",
+    "26 testes (test_ficticios.py), os JSON no REUSE.toml e os documentos (LEIA-ME, organização, limites do emulador).",
+    "Merge no main aprovado pelo dono (passou pelo gancho com a verificação completa) e tag v0.08.0."
+   ],
+   "verificacao": "Pronto quando medido em 07/12/2026: tudo passou no Android 10 de 4 GB (30 s) e no Android 16 de 4 GB (77 s), conferindo 8 contatos, 2 Anas distintas, 4 SMS e 2 chamadas; o agenda-carregada liga em 3 s e confere. Verificação completa: tudo certo, 209 testes em 11 arquivos; 2 merges de etapa e o merge no main pelo gancho. Evidências em docs/fases/evidencias-0.08.0/.",
+   "pendente": "Só SMS recebido e sem acento. O grupo da família fica no arquivo até a B4. No Android 16 a chamada é conferida só pela quantidade. Perfis de 16 GB fora deste computador. As linhas da captação seguem sem commit. O push fica com o dono.",
+   "proximo": "0.09.0 · B4 · Apps-alvo no emulador"
   }
  ]
 };

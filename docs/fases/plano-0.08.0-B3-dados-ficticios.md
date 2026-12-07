@@ -61,4 +61,4 @@ Como vai ser medido: nos 2 perfis de 4 GB, `pwsh tools/dados/ficticios.ps1 tudo 
 - [ ] Etapa 3 · Snapshot e prova.
 - [x] Etapa 4 · Documentos (07/12).
 - [ ] Revisão e relatório.
-- [ ] Aprovação do dono, merge e tag `v0.08.0`.
+- [x] Aprovação do dono ('Aprovo, pode fechar'), merge e tag `v0.08.0` (07/12/2026).
