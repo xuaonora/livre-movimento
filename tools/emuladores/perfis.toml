@@ -29,15 +29,20 @@ snapshots_reservados = ["agenda-carregada"]
 # Cada perfil: a imagem (uma chave de [android.imagens] no versoes.toml), a memória em MB e a porta do
 # console do emulador (par, de 5554 a 5584). Com portas fixas, o nome do aparelho no adb é sempre o
 # mesmo: emulator-<porta>.
+# "opcoes": opções a mais do emulador para o perfil. O Android 10 vai sem o Wi-Fi virtual: com ele, o
+# Android 10 trava ao ligar sem janela e ao ligar pelo snapshot, com o emulador 37.3 (achado da B2). A
+# internet continua pelos dados móveis do emulador.
 [perfis.lm-android10-4gb]
 imagem = "android10"
 memoria_mb = 4096
 porta = 5570
+opcoes = ["-feature", "-Wifi"]
 
 [perfis.lm-android10-16gb]
 imagem = "android10"
 memoria_mb = 16384
 porta = 5572
+opcoes = ["-feature", "-Wifi"]
 
 [perfis.lm-android16-4gb]
 imagem = "android16"

@@ -208,7 +208,8 @@ function Ligar([string]$Nome, [string[]]$Extra) {
     $registros = Join-Path $PastaAvd 'registros'
     New-Item -ItemType Directory -Force -Path $registros | Out-Null
     $janela = if ($Janela) { @() } else { @('-qt-hide-window') }
-    $lista = @('-avd', $Nome, '-port', "$($Perfis[$Nome].porta)", '-no-audio', '-no-boot-anim', '-no-snapshot-save') + $janela + $Extra
+    $lista = @('-avd', $Nome, '-port', "$($Perfis[$Nome].porta)", '-no-audio', '-no-boot-anim', '-no-snapshot-save') + $janela +
+        @($Perfis[$Nome].opcoes) + $Extra
     $proc = Start-Process -FilePath $Emulador -ArgumentList $lista -PassThru -NoNewWindow `
         -RedirectStandardOutput (Join-Path $registros "$Nome.log") -RedirectStandardError (Join-Path $registros "$Nome.erro.log")
     $Script:LigadosAgora += $Nome
