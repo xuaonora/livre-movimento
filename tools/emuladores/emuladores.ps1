@@ -159,7 +159,8 @@ function Esperar-Pronto([string]$Nome, [int]$Segundos, $Processo = $null) {
     $t0 = Get-Date
     while (((Get-Date) - $t0).TotalSeconds -lt $Segundos) {
         Start-Sleep -Seconds 3
-        if ($Processo -and $Processo.HasExited) { return -2 }
+        # O emulator.exe só dá a partida: quem roda o Android é o qemu. Fechou mesmo se nenhum dos dois ficou.
+        if ($Processo -and $Processo.HasExited -and -not (Processo-Do-Perfil $Nome)) { return -2 }
         $b = Adb $Nome @('shell', 'getprop sys.boot_completed') 10
         if ($b -eq '1') {
             $s = Adb $Nome @('shell', 'service check settings') 10
@@ -208,7 +209,9 @@ function Ligar([string]$Nome, [string[]]$Extra) {
     $registros = Join-Path $PastaAvd 'registros'
     New-Item -ItemType Directory -Force -Path $registros | Out-Null
     $janela = if ($Janela) { @() } else { @('-qt-hide-window') }
-    $lista = @('-avd', $Nome, '-port', "$($Perfis[$Nome].porta)", '-no-audio', '-no-boot-anim', '-no-snapshot-save') + $janela +
+    # Sem estatísticas de uso e sem relatório de falha para o Google: nada sai do computador (ADR-0002).
+    $lista = @('-avd', $Nome, '-port', "$($Perfis[$Nome].porta)", '-no-audio', '-no-boot-anim', '-no-snapshot-save',
+        '-no-metrics', '-crash-report-mode', 'never') + $janela +
         @($Perfis[$Nome].opcoes) + $Extra
     $proc = Start-Process -FilePath $Emulador -ArgumentList $lista -PassThru -NoNewWindow `
         -RedirectStandardOutput (Join-Path $registros "$Nome.log") -RedirectStandardError (Join-Path $registros "$Nome.erro.log")
